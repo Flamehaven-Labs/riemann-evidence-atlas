@@ -1,5 +1,7 @@
 # Riemann Evidence Atlas
 
+<!-- MICA:INVOKE manifest="mica.yaml" -->
+
 [![CI](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/workflows/checks.yml)
 [![Release](https://img.shields.io/github/v/release/Flamehaven-Labs/riemann-evidence-atlas)](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/latest)
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
@@ -10,11 +12,27 @@
 
 Atlas studies individual steps in Alpöge’s Lean formalization of the Riemann hypothesis and Masullo’s separate trace-formula approach to Hecke GRH. It records the exact claims a calculation or proof check supports, from fixed Landau tail integrals to a conditional theorem about exterior zeros over the rationals.
 
-**Start here** · [After the Proof](docs/writing/after-the-proof/README.md) · [PDF](docs/writing/after-the-proof/after-the-proof.pdf) · [Research case study](docs/RESEARCH_CASE_STUDY.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+**Start here** · [Documentation index](docs/README.md) · [After the Proof](docs/writing/after-the-proof/README.md) · [PDF](docs/writing/after-the-proof/after-the-proof.pdf) · [Research case study](docs/RESEARCH_CASE_STUDY.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+[Mathematical findings](#mathematical-findings-and-proof-work) · [Research principles](docs/RESEARCH_PRINCIPLES.md) · [Connection to Navier–Stokes](#connection-to-navierstokes-research)
+
+**v0.4.0 research checkpoint.** For the fixed real-place Step III model,
+Atlas establishes an exact support criterion for the projected space and
+certifies two reflected logarithmic branches of its Mellin numerator.
+The signed Euler limit and the two trace identifications remain open.
+[Release notes](docs/RELEASE_V0.4.0.md) · [Current proof obligations](docs/ROADMAP.md#next-research-question)
+
+## MICA and research maintenance
+
+**Atlas MICA package v1.0.0** uses contract `mica_spec 0.2.9`. The manifest
+selects the archive and playbook for each session. The maintenance guide
+defines the standing audit, the next proof obligations, and the evidence
+required to update their status. [Manifest](mica.yaml) ·
+[Maintenance guide](docs/MAINTENANCE.md)
 
 ## Quick start
 
-From a checkout, run the standalone numerical baseline with Python 3.10 or later. It uses the standard library and exercises 51 regression tests, the ten stored numerical cases, and the original notebook's code cells.
+From a checkout, run the standalone numerical baseline with Python 3.10 or later. It uses the standard library and exercises 52 regression tests, the ten stored numerical cases, and the original notebook's code cells.
 
 ~~~sh
 python -E -S tools/verify_baseline.py
@@ -73,14 +91,17 @@ flowchart TD
 
 Atlas adapts two MIT-licensed arithmetic and reporting modules from Navier–Stokes Research Workbench. The [NSRW evidence directory](docs/evidence/nsrw/README.md) identifies the upstream inputs and historical cross-checks. [Code attribution and license](NOTICE.md) · [Verification method](docs/CROSS_REPO_WORKFLOW_AND_VERIFICATION_SPEC.md)
 
-## What the evidence supports
+## Mathematical findings and proof work
 
-| Research question | What Atlas established | Evidence |
+| Topic | What Atlas found or checked | Evidence |
 | --- | --- | --- |
-| Does the numerical interval enclose the real Landau tail? | Lean confirms the exact value and enclosure for two fixed cases. A close comparison remains undecided at 128 bits and passes at 256 bits in the second case. | [First case](docs/P3_LANDAU_TAIL.md) · [Second case](docs/LANDAU_SECOND_CASE.md) |
-| Does the cutoff schedule change the unfolded limit? | Yes, for the fixed test studied in NR-01. The quadratic schedule gives zero and the balanced schedule gives a certified positive interval. NR-02 records a separate Schwartz–Bruhat domain obstruction. | [Negative results](docs/masullo/NEGATIVE_RESULT_REGISTER.md) |
-| Can the existing Dirichlet theorem supply the exterior-zero step? | The conditional Lean application compiled in Colab 4.36.0. Direct use of the original Alpöge proof term in the same environment remains open. | [Lean declaration](docs/evidence/rational-exterior/ConditionalApplication.lean) · [Replay and import records](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
-| Does the weighted trace agree with the manuscript’s Step III diagonal? | Atlas constructed the fixed-cutoff trace density for the studied sector. The Step III identification and joint cutoff limit remain open. | [Weighted quotient](docs/masullo/S_LOCAL_WEIGHTED_QUOTIENT.md) · [Next research question](docs/ROADMAP.md#next-research-question) |
+| Landau tail integrals | Lean proves the exact value and rational enclosure for two fixed cases. The second case’s close threshold is undecided at 128 bits, certified at 256 bits, and covered by the real-integral proof. | [First case](docs/P3_LANDAU_TAIL.md) · [Second case](docs/LANDAU_SECOND_CASE.md) |
+| An assumption in the RH reflection step | For $\operatorname{Re}s<2$, the cosine factor vanishes exactly at $0,-2,-4,\ldots$. It is nonzero on $0<\operatorname{Re}s<2$ and vanishes at $s=2$. The full reflection step uses $\operatorname{Re}s<1/2$ to apply right-half-plane nonvanishing. | [Cosine factor analysis](docs/RH_REFLECTION_COS.md) |
+| Coalescing modes in a weighted space | At fixed positive strip width, the two-mode limit retains a term proportional to the derivative of the Mellin multiplier. The limiting local matrix has a nontrivial Jordan block when that derivative is nonzero. | [Positive-width limit](docs/masullo/POSITIVE_STRIP_GRAM.md) · [Mode confluence](docs/masullo/MODE_CONFLUENCE.md) |
+| Cutoff dependence and loss of regularity | In NR-01, the unfolded two-sided model adds a lower-frequency cutoff absent from the printed Step II mask. The quadratic schedule has limit $0$ and the balanced limit lies in $(2.68,13.14)$. NR-02 gives a separate example of a product-norm frequency cutoff leaving Schwartz–Bruhat space. | [Negative results](docs/masullo/NEGATIVE_RESULT_REGISTER.md) |
+| Weighted quotient trace | At fixed real-place cutoffs the orbit sum of the displayed Step II kernel equals the ambient trace. Its difference from the weighted compression trace is a scalar correction whose value is open. | [Fixed-cutoff comparison](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md) |
+| Reflected Mellin singularities | Two reflected zeros give nonzero logarithmic branches for the fixed projected numerator. The location of the leftmost singularity and the hypotheses needed to infer signed divergence remain open. | [Branch certificates](docs/masullo/S_LOCAL_REFLECTED_BRANCH.md) · [Leftmost boundary analysis](docs/masullo/S_LOCAL_LEFTMOST_SINGULARITY.md) |
+| Rational exterior-zero theorem | Atlas matched the archived Dirichlet nonvanishing premise and compiled its conditional application to the upstream theorem in Colab. The compact edition is the selected proof source for the open direct composition. | [Lean declaration](docs/evidence/rational-exterior/ConditionalApplication.lean) · [Replay and next composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
 
 <details>
 <summary>View the cutoff comparison chart</summary>
@@ -89,7 +110,20 @@ Atlas adapts two MIT-licensed arithmetic and reporting modules from Navier–Sto
 
 </details>
 
-The Lean CI job replays the baseline and 28 additional declarations with Lean 4.33.1 and pinned Mathlib. The separate Colab 4.36.0 evidence covers the rational exterior-zero application. [CI workflow](.github/workflows/checks.yml) · [Mathlib lock](formal/landau/lake-manifest.json) · [Archived Colab evidence](docs/evidence/rational-exterior/)
+The Lean CI job replays the baseline, 28 model declarations, and two
+factorization-obstruction declarations with Lean 4.33.1. The research-model job
+replays the interval certificates and numerical notebook cells. Archived Lean
+4.36.0 Colab runs cover the conditional rational exterior-zero application and
+the reduced projected-kernel import. [CI workflow](.github/workflows/checks.yml) ·
+[Mathlib lock](formal/landau/lake-manifest.json) ·
+[Exterior-zero replay](docs/evidence/rational-exterior/) ·
+[Projected-kernel receipt](docs/evidence/projected-kernel-colab-fixed.json)
+
+## Connection to Navier–Stokes research
+
+Atlas already uses NSRW’s exact rational arithmetic and verification methods. The shared mathematical question is how to preserve domain, normalization, and limit assumptions when moving from a source expression to a certified bound. The Landau work connects a tail enclosure to an exact real integral. [Existing code and MB-06 evidence](docs/evidence/nsrw/README.md)
+
+After the fixed-cutoff checkpoint, the first candidate for transfer is to connect the saved MB-06 enclosure to an inequality for NSRW’s real-valued Lean definition. The existing shifted-interval case supplies a negative control for the numeric check. [Proposed NSRW comparison](docs/ROADMAP.md#longer-term-connections)
 
 ## Repository guide
 

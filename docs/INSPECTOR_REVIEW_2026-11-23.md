@@ -1,5 +1,8 @@
 # Inspector Review and P0–P3 Acceptance Decisions
 
+This dated review records the initial P0–P3 decisions.
+See the [current roadmap](ROADMAP.md) for subsequent research.
+
 | Review | Evidence identifier | Focus |
 | --- | --- | --- |
 | INSP-01 | Attachment `1aa46712-df13-415a-8aeb-7de0b3756b79` | Repository name, independence, and criteria. |

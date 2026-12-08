@@ -1,0 +1,26 @@
+{
+  "mica_spec": "0.2.9",
+  "package_version": "1.0.0",
+  "project": {
+    "name": "riemann-evidence-atlas"
+  },
+  "decisions": [
+    {
+      "id": "independent-research-target",
+      "remember": "State the intended mathematical conclusion and hypotheses before selecting an external proof or calculation. Record which evidence supports that exact claim.",
+      "references": ["docs/RESEARCH_PRINCIPLES.md"]
+    },
+    {
+      "id": "preferred-external-lean-source",
+      "remember": "Start new RH and Dirichlet-GRH proof reuse from the audited compact edition. Use the research principles for the source pin and scope. Preserve the original archive's role in proof-lineage studies.",
+      "origin": "Atlas research decision, 2026-12-03",
+      "references": ["docs/RESEARCH_PRINCIPLES.md", "docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md"]
+    },
+    {
+      "id": "standing-research-maintenance",
+      "remember": "Use the maintenance guide for alignment and audit work. Read the roadmap for current targets and check the declaration or execution receipt before changing a research verdict.",
+      "origin": "Atlas MICA package v1.0.0, 2026-12-03",
+      "references": ["docs/MAINTENANCE.md", "docs/ROADMAP.md"]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # Independent P0–P3 Audit · 2026-11-23
 
+This dated audit preserves the environment blockers observed at the time.
+See the [current roadmap](ROADMAP.md) for later replays.
+
 **Decision** — BOUNDED ACCEPT / GLOBAL ACCEPTANCE HELD.
 
 This report preserves the November 23 observations. The [current P3 procedure](P3_LANDAU_TAIL.md) describes cache configuration and receipt comparison.

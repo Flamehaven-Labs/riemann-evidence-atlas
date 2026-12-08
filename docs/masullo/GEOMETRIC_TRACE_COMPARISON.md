@@ -56,7 +56,7 @@ The manuscript locations were checked by extracting pp. 514 and 519–520 from t
 
 Lean verifies the exact product of the shell coefficient from the manuscript's Haar normalization and the fixed test. The follow-up derives that coefficient from the unfolded Fourier integral and bounds its one-sided cutoff error. The local trace calculation still requires identifying the actual quotient kernel and justifying its diagonal and cutoff limit. The global comparison uses the same test at a fixed $0<\alpha<1/2$. Exterior-zero cancellation remains a separate proof obligation. [Sharp cutoff calculation](S_LOCAL_SHARP_CUTOFF.md) · [S-local kernel and trace obligations](https://github.com/mccorvie/riemann-masullo/issues/7354)
 
-At fixed cutoffs the trivial-angular weighted compression has an integrable trace density, with the descended smooth frequency gate and both orthogonal projection legs. Its joint cutoff limit and identification with the manuscript's Step III regularization remain open. [Weighted S-local quotient](S_LOCAL_WEIGHTED_QUOTIENT.md)
+At fixed cutoffs the trivial-angular weighted compression has an integrable trace density, with the descended smooth frequency gate and both orthogonal projection legs. The real-place comparison now shows that the spatially cut output can leave the weighted Paley-Wiener level. The Step III trace transfer and joint cutoff limit remain open. [Fixed-cutoff comparison](S_LOCAL_STEP_III_FIXED_CUTOFF.md)
 
 ### Replay
 

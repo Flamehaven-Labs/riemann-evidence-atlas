@@ -1,6 +1,8 @@
 # Equation to Artifact: Proof Dependencies and Reproducibility Across RH, NSRW, and TOE
 
-**As of 2026-11-22.** This report records research design and static inspection.
+**Historical snapshot, 2026-11-22.** This report records research design and
+static inspection. Filenames and case counts below describe the original
+package. The [documentation index](README.md) links the current replay entry points.
 
 **Workspace inspected** `D:\Sanctum\research-sidequests\riemann-lean-2026-11-22`, read-only through Flamehaven MCP.
 The evidence consists of directly observed workspace files, external primary verification records, and research proposals awaiting implementation and verification.

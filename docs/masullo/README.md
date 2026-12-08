@@ -1,4 +1,21 @@
-# Masullo Manuscript and Prime-2 Baseline
+# Masullo Manuscript and Research Index
+
+## Current work
+
+- [Step III at fixed cutoffs](S_LOCAL_STEP_III_FIXED_CUTOFF.md) gives the
+  real-place operator obstruction and the remaining trace transfer.
+- [Reflected logarithmic branch](S_LOCAL_REFLECTED_BRANCH.md) gives the
+  certified local coefficient and the signed contribution in prime-size order.
+- [Spectral remainder](S_LOCAL_SPECTRAL_REMAINDER.md) gives the uniform
+  Euler estimates, certified low window, and remaining contour bound.
+- [Leftmost scalar singularity](S_LOCAL_LEFTMOST_SINGULARITY.md) gives
+  the exact rate and the distinction between the two strip-boundary cases.
+- [Negative results](NEGATIVE_RESULT_REGISTER.md) records the cutoff,
+  domain, and weighted integrability obstructions.
+- [Exterior-zero composition](RH_PROOF_COMPOSITION_REPLAY.md#next-composition-with-the-compact-proof)
+  gives the earlier conditional replay and the next Lean input.
+
+## Pinned manuscript and prime-2 baseline
 
 **Alessandro Maria Masullo, *The Music of the Primes***, 2026-11-20 edition, 940 pages. [Original PDF](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf) · [Public announcement](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/)
 

@@ -1,113 +1,257 @@
 # Riemann Evidence Atlas Research Roadmap
 
-Status as of 2026-11-28
+Reviewed on 2026-12-08. Start with [the checklist](#next-research-question).
+The [v0.4.0 release notes](RELEASE_V0.4.0.md) give the scope and replay
+commands for this checkpoint.
 
-## Research Aim
+## North Star
 
-**Read and compare the formal proof of the Riemann hypothesis and an alternative proof approach step by step. Identify the assumptions that enable each conclusion and test the lemmas or models suggested by the comparison.**
-
-Progress means explaining a step's mathematical role and giving another researcher the information needed to check its assumptions and conclusion. Turn connections from the comparison into lemmas or test them with counterexamples. Record unread proof terms, gaps in the manuscript, and refuted statements according to the evidence for each.
-
-Read the primary sources, understand why the assumptions are used, and compare the approaches. Test the resulting questions with proofs, counterexamples, or calculations and record their scope and replay instructions. Return to the sources with the next question.
-
-## Sources Under Comparison
-
-- **Alpöge's Lean proof.** Lean FRO and Mathlib Initiative verified the standard RH statement and proof. Andrew Sutherland's November 24 report records a rebuild, statement comparison, and kernel check for standard RH and the Dirichlet $L$-function result. Atlas follows the available proof terms to learn what each auxiliary theorem does. [Lean and Mathlib joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Independent verification record](https://math.mit.edu/~drew/grh/)
-- **Masullo's approach to Hecke GRH.** The draft treats Hecke $L$-functions over all number fields and was under revision at public release. The follow-up formalization tracks open proof obligations and counterexamples to printed claims. The first comparison concerns a local term over `F = ℚ` that can be expressed with Dirichlet characters. [Draft announcement](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/) · [Formalization and errata](https://github.com/mccorvie/riemann-masullo)
+Understand which hypotheses and lemmas drive selected steps in Alpöge’s Lean
+proof and Masullo’s trace-formula approach. Use that comparison to pose exact
+mathematical questions and answer them with proofs, counterexamples, or certified
+calculations. State each target before selecting a proof to reuse.
+[Research principles](RESEARCH_PRINCIPLES.md) ·
+[Alpöge proof audit](https://math.mit.edu/~drew/grh/) ·
+[Masullo formalization and errata](https://github.com/mccorvie/riemann-masullo)
 
 ## Current Baseline
 
-| Topic | Evidence | Open question or follow-up |
-| --- | --- | --- |
-| Fixed Landau tail in public `v0.2.0` | Lean proves the real integral identity and rational enclosure. Windows, Colab, and GitHub Actions replayed the proof. [Proof and replay record](P3_LANDAU_TAIL.md) | The second Landau case establishes the corresponding link for a different window and decay rate. |
-| Second Landau case, v0.3.0 | The 128-bit enclosure was inconclusive at the close threshold. The 256-bit enclosure passed. Windows and Colab Linux replayed the Lean proof linking the real integral to the enclosure and threshold. [Execution and exact endpoints](LANDAU_SECOND_CASE.md) | The second case also replayed in [GitHub Actions on the pinned commit](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/45417852314). |
-| Original Lean proof terms | Checked type and proof-term references for seven declarations in five preserved modules. [Original reference record](rh-next-layer-module-set.json) | `VwinOfRow.olean`, full transitive dependencies, and an original RH kernel recheck remain open. |
-| Prime-2 local term | Compared four characters in exact rational arithmetic and checked how the level and conductor affect the result. [Calculation and source locations](masullo/P2_CHARACTER_COMPARISON.md) | The analytic link from the manuscript's principal value to the Euler factor remains open. |
+| Research checkpoint | Result |
+| --- | --- |
+| Fixed Landau tails | Lean proves the real integral identities and rational enclosures for two fixed cases. The second case resolves a close threshold at 256 bits. [First case](P3_LANDAU_TAIL.md) · [Second case](LANDAU_SECOND_CASE.md) |
+| Radial spectral trace | A conditional trace construction includes the sum over characters in the radial model. Identifying it with the idelic quotient uses the manuscript's density input. [All-character trace](masullo/GLOBAL_CHARACTER_TRACE.md) |
+| S-local trace analysis | NR-01 records schedule dependence for the unfolded two-sided Fourier model. NR-02 gives a Schwartz–Bruhat domain obstruction. The fixed-cutoff weighted quotient has an integrable trace density in the studied sector. Its joint limit remains open. [Negative results](masullo/NEGATIVE_RESULT_REGISTER.md) · [Weighted quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md) |
+| Rational exterior zeros | The archived Dirichlet premise matched definitionally in Lean 4.33.1 and 4.36.0. The conditional application compiled in Colab on 4.36.0. The compact edition has been selected as the proof source for a new composition. Shared-environment composition remains open. [Proof replay](masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
 
 ## Next Research Question
 
-The mathematical aim remains to understand what each proof uses and what the comparison
-reveals about the original problem. Reusing a checked Lean theorem can resolve a specific
-obligation when its assumptions and conclusion match. Track the mathematical consequence
-and the replay required to use an external proof.
+**Start with the first unchecked item in the primary comparison.** Each checked
+item has scoped evidence. An unchecked item is open. When a check changes the
+status, update the item here and put the proof, execution evidence, or first
+blocker in the linked research note and dated log.
 
-| Research line | Current assessment |
-| --- | --- |
-| Rational exterior zeros | The pinned Masullo formalization and Atlas's application to the archived Dirichlet nonvanishing premise passed in Colab on Lean 4.36.0. The premise matched definitionally under Lean 4.33.1 and 4.36.0. The actual Alpöge proof remains to be imported in a shared environment. The 4.36.0 source probe stopped at `Supplements.Kernels.MainTheoremsCritical`. [Source, signatures, and replay](masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
-| Spectral trace | The radial fixed-character and all-character formulas retain the generator, basis, summability, and quotient density inputs documented in their derivations. [Fixed character](masullo/FIXED_CHARACTER_TRACE.md) · [All characters](masullo/GLOBAL_CHARACTER_TRACE.md) |
-| Geometric trace | The fixed-cutoff weighted quotient has a trace density in the trivial-angular sector. NR-01 concerns schedule dependence of the unfolded integral, and NR-02 concerns preservation of the original Schwartz–Bruhat domain. The comparison with the manuscript's Step III diagonal and the joint weighted trace limit remain open. [Weighted quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md) · [Negative results](masullo/NEGATIVE_RESULT_REGISTER.md) |
-| Numerical estimates | Reject the current first-pair norm-product certificate as sufficient for the remaining error budget. The bound is 65.23790 against 0.7551450173. The signed infinite-dimensional error remains open. Use numerical diagnostics when they test a specific analytic estimate. [First Fourier pair](masullo/S_LOCAL_FIRST_HARMONIC.md) |
+### Primary comparison at fixed cutoffs
 
-1. **Identify the Step III operator at fixed cutoffs.** Start from the locally preserved
-   manuscript, pp. 514–519, and the pinned formalization. For the G1 test over
-   $\mathbb Q$ in the trivial-angular sector, match the operator order, projection,
-   Haar normalization, diagonal regularization, and upper and lower cutoff parameters.
-   Record an exact identity or the first unmapped term. The manuscript's editorial
-   note leaves the lower spatial endpoint independent. Check which Atlas schedules
-   a proposed comparison actually covers. [Projected density](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md) · [Manuscript PDF](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf)
-2. **Target one moving-window estimate.** Use the identified operator on the quadratic
-   schedule $(L^2,L)$ when the source permits it. The polar correction tends to zero on
-   that schedule. If the comparison uses the two-sided band, start with its projected
-   lower-frequency trace difference. The unfolded lower-frequency difference tends to
-   $-\log 2/(4\sqrt{2})$ even as the lower cutoff shrinks. Seek a signed limit or an
-   error estimate uniform along this schedule, or exhibit a counterexample to a
-   proposed estimate. The fixed-window limit leaves this step open. [Upper and lower terms](masullo/S_LOCAL_TRACE_SPLIT.md)
-3. **Keep the Alpöge import investigation bounded.** Start at the proof body of the
-   archived `allChi` and identify the first directly reusable declaration and its
-   definition dependencies. The original `Main` source transitively imports all
-   175,187 project modules, so a smaller declaration-level dependency set needs its
-   own evidence. Promote the full rational exterior-zero composition only after the
-   actual proof enters a shared kernel-checked declaration with its axiom audit.
-   [Composition replay](masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+- [x] Establish an integrable trace density for the Atlas weighted compression
+  at fixed cutoffs for the rational, trivial-angular test. [Weighted quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md)
+- [x] Compare the Step II operator and Step III diagonal to Atlas at a fixed
+  cut. The order agrees before the Atlas output projection. The upper
+  frequency gate printed in Step II allows frequencies down to zero.
+  [Comparison table](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#source-to-operator-comparison)
+- [x] Prove that the literal spatially cut action can leave the weighted
+  Paley-Wiener level at the real place.
+  [Operator obstruction](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-spatial-mask-can-leave-the-level)
+- [x] Identify the literal Step II orbit sum at the real place with the
+  ambient trace for both the upper-only and compact-log spatial masks.
+  The difference from the Atlas trace is the trace of a nonzero
+  complementary operator. [Real-place trace](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-real-place-orbital-diagonal)
+- [x] Check the term-by-term use of Proposition 12.2.2.2 for the displayed
+  real-place kernel. Its two orbit values have opposite signs near zero,
+  which excludes the common quotient diagonal with a nonnegative lift.
+  [Lift obstruction](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-lift-required-by-the-nuclear-trace-reduction)
+- [x] Identify the real-place polar-free theta image in the source
+  factorization. The literal upper-only action has an output with
+  nonzero second derivative at zero and cannot factor through that
+  inclusion. The input satisfies the manuscript's Paley–Wiener core
+  conditions. [Source-domain witness](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#an-output-outside-the-stated-factorization-space)
+- [x] Trace the printed truncations from the global condensation to the
+  Step II local product. The global-to-local section is a placeholder
+  in the pinned draft. [Source map](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#where-the-source-specifies-the-truncation)
+- [x] Construct a nuclear factorization for the real-place compact-log
+  mask through the polar-free theta image and locate the Atlas input
+  projection in the resulting trace series. [Compact-mask factorization](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#nuclear-factorization-with-a-compact-spatial-mask)
+- [x] Match the public Lean range obstruction and projected kernel to
+  their hypotheses. [External declarations and scope](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#related-results-in-the-masullo-formalization)
+- [x] Prove that the fixed test $D=A_kK_q$ preserves the real-place
+  and two-place weighted levels before spatial multiplication.
+  [Level preservation](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#level-preservation-before-the-spatial-cutoff)
+- [x] Remove the left global geometric projection by theta-submodule
+  invariance. Establish the conditional trace comparison with a local
+  geometric projection that fixes the local level.
+  [Trace reduction](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#trace-reduction-with-the-two-projections)
+- [x] Identify the real-place Euler-factor degeneration on the source
+  core and exhibit a fixed-level input with divergent uncut weighted norm.
+  [Convergence and obstruction](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#where-the-euler-factor-degeneration-converges)
+- [x] Check the analytic hypotheses of the public projected-kernel
+  theorem for the fixed real-place Atlas operator.
+  [Kernel and trace](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#projected-kernel-at-the-real-place)
+- [x] Identify the actual rank-one pairings at the fixed compact cutoff
+  and isolate the smooth frequency-gate correction.
+- [x] Prove termwise convergence and a uniform nuclear tail for centered
+  source columns with their local input projection.
+  [Projected centered transfer](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#projected-trace-transfer-at-a-fixed-compact-cutoff)
+- [x] Obtain finite-head convergence for the pre-cutoff Euler
+  trace in a global PW core basis, with an explicit trace-class dual-row
+  candidate for the limit.
+- [x] Test uniform control of localized global rows. Their norms grow
+  without bound on a nested exhaustive prime schedule.
+- [x] Express the signed projected trace comparison as a scalar
+  Mellin integral. Test absolute domination at the summed level.
+  The prime-block obstruction holds for a nonzero amplitude, and the
+  identity-projection control has an exactly constant eventual signed trace.
+  [Scalar Mellin representation](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#scalar-mellin-representation-of-the-projected-traces)
+- [x] Carry zeta zero multiplicities through the global weighted
+  closure and obtain rapid decay of the quotient inside the Mellin strip.
+  [Holomorphic quotient](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#removing-zeta-zeros-from-the-global-amplitude)
+- [x] Derive the shifted-trace bound and the compensated counting
+  identity for the signed Euler error. The part below the moving cutoff
+  tends to zero on cofinal prime sets.
+  [Counting identity](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#shifted-traces-and-a-weighted-count-of-integers)
+- [x] Recover the additive Fourier profiles of the actual global
+  columns and express the positive tail through their low frequencies.
+  Constant origin terms cancel in the row formula. Boundedness near
+  zero fails on the full global level.
+  [Recovered Fourier profiles](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#recovering-the-low-frequencies-of-the-actual-global-columns)
+- [x] Derive the conditional signed limit for a finite exponential
+  tail with an integrable remainder. A two-term control has a nonzero
+  leading coefficient and zero limiting error.
+  [Tail coefficients](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#conditional-limits-for-several-tail-terms)
+- [x] Prove narrower-level orthogonality of the projected compact
+  columns and the weighted Poisson pairing. Use the orthogonality
+  to continue the genuine quotient along the real axis and exclude
+  real exponential terms in the specified finite decomposition.
+  [Projected Mellin continuation](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#narrower-level-orthogonality-and-the-projected-mellin-transform)
+- [x] Derive a Dini sufficient condition and the conditional
+  single-column formula for each real-power coefficient.
+  [Origin estimates](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#dini-remainder-and-conditional-single-column-coefficients)
+- [x] Derive the reflected-zero monodromy formula and reduce
+  simple-zero cancellation to the mask overlap of an explicit
+  projected probe. Keep the higher-order principal part separate.
+  [Monodromy and support criterion](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#monodromy-at-a-reflected-zeta-zero)
+- [x] Characterize the smaller closed global PW level by exact
+  support. Apply it at the mask endpoint and identify the canonical
+  normalized projection energy for a simple reflected zero.
+  [Support theorem and energy](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#exact-support-of-the-closed-global-pw-levels)
+- [x] Certify strictly positive normalized energy at the simple
+  critical-line zero near ordinate $14.134725$. A smooth primal
+  witness and a truncated Mellin annihilator establish nonzero
+  monodromy at its reflected point.
+  [Projection energy certificate](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-certified-positive-projection-energy)
+- [x] Exclude weighted absolute integrability of the actual $B_g$ and
+  $F_g$ at exponents above $1/4$, including the summed Dini route.
+  [Proof](masullo/S_LOCAL_REFLECTED_BRANCH.md#weighted-integrability-fails-beyond-the-reflected-line)
+- [x] Verify nonvanishing of the zeta and Mellin factors and of the
+  projected pairing at the certified point. The logarithmic coefficient
+  has order one. [Local coefficient](masullo/S_LOCAL_REFLECTED_BRANCH.md#exact-logarithmic-coefficient)
+- [x] Isolate the conjugate pair and show that its signed contribution
+  is unbounded along a subsequence in prime-size order.
+  [Arithmetic contribution](masullo/S_LOCAL_REFLECTED_BRANCH.md#signed-contribution-in-prime-size-order)
+- [x] Prove the exact logarithmic growth rate of the first conjugate
+  pair and separate finite higher or rightward contributions.
+  [Rate comparison](masullo/S_LOCAL_REFLECTED_BRANCH.md#exact-exponential-rate-and-separation)
+- [x] Derive conditional full divergence under a stronger weighted
+  remainder bound. Certify a distinct branch near ordinate 21.022039
+  that rules out that bound for the actual remainder.
+  [Conditional divergence](masullo/S_LOCAL_REFLECTED_BRANCH.md#conditional-divergence-from-a-weighted-remainder-bound) ·
+  [Actual remainder](masullo/S_LOCAL_REFLECTED_BRANCH.md#a-distinct-branch-in-the-actual-remainder)
+- [x] Determine the exact whole-line Euler-product supremum and
+  prove a uniform Euler-logarithm bound through polynomial height.
+  [Euler-product estimates](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#euler-logarithm-on-moving-height-intervals)
+- [x] Certify the zeta zero count in $|\Im s|\le20$ and deform
+  the low remainder segment. Bound the far original-line tail and
+  the horizontal connections and derive the finite cut-contour
+  representation. [Actual remainder contour](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#the-actual-low-contour)
+- [x] Stop the contour at $3/4-1/(10\log X)$ on intervals
+  without new leftward candidates. Bound their combined boundary
+  contributions at rate $\exp(1/10)/19<c_0$ and account for the
+  shared horizontal terms.
+  [Regular interval estimate](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#sum-of-the-regular-boundary-contributions)
+- [x] Derive divergence along the aligned subsequence under the
+  exclusion of zeta zeros in $1/2<\Re\rho<3/4$.
+  [Conditional theorem](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#conditional-divergence-and-the-exceptional-sum)
+- [x] Keep the fixed dual term on the original line and deform
+  only the numerator integral. This gives conditional divergence
+  under the narrower zero exclusion $1/2<\Re\rho\le5/8$.
+  [Numerator reduction](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#reduce-the-moving-integral-to-the-numerator)
+- [x] Bound the forcing pole order by one at $\Re s=5/8$.
+  [Boundary proof](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#forcing-poles-at-the-mellin-boundary)
+- [x] Choose a stopped line separated from reflected candidates
+  and restrict the exceptional sum to intervals where the actual
+  scalar numerator fails to extend, with an error rate below $c_0$.
+  [Refined exceptional sum](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#retain-only-singularities-of-the-actual-numerator)
+- [x] Classify the actual local scalar singularities and derive
+  the Euler actions of poles, logarithms, and mixed terms.
+  [Local classification](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#local-principal-part-and-logarithm) ·
+  [Exact actions](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#exact-actions-of-the-localized-terms)
+- [x] If the actual strip boundary has a singularity, prove
+  the exact exponential rate and positive subsequence divergence.
+  If every boundary point extends locally, prove a zero
+  logarithmic rate on the infimum scale.
+  [Attained case](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#dominance-when-a-boundary-singularity-exists) ·
+  [Nonattained case](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#when-no-boundary-point-is-singular)
+- [ ] Determine whether the fixed actual numerator has an
+  attained left boundary. In the nonattained case, control the
+  signed contributions on a scale that resolves convergence.
+  [Remaining estimate](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#when-no-boundary-point-is-singular)
+- [ ] Control the remaining signed counting tail, or prove the
+  actual paired diagonal tail bound, for the prime schedule in
+  the global-to-local comparison.
+- [ ] Compare the dual trace separately with the original global
+  trace and with the local projected trace including the smooth gate.
+- [x] Compile the conditional real-place projected-kernel application
+  on Colab under the upstream lock with the reduced import tree,
+  and check the axiom lists.
+- [ ] Replay the application with the full upstream import tree.
+  The Windows import path has read errors and a monitored timeout.
+  [Candidate and replay boundary](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#projected-kernel-at-the-real-place)
+- [ ] Determine the scalar correction for the fixed real-place test if
+  the identified comparison requires it.
+  [First remaining obligation](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#first-remaining-obligation)
+- [x] Identify the two-place literal orbit sum with the ambient trace for
+  the compact-log spatial mask. [Two-place kernel](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#two-place-orbit-sum-with-a-compact-spatial-window)
+- [ ] Establish trace-norm convergence for the two-place upper-only
+  mask. Its literal diagonal is integrable and agrees with the limit
+  of compact-window traces.
 
-Use Lean and Colab when an exact new claim or negative control is ready to replay.
-Transfer to Navier–Stokes or TOE remains a later research decision tied to a specific
-mathematical obligation.
+### Parallel Lean composition for exterior zeros
 
-## Research Sequence
+- [x] Replay the conditional application of Masullo's rational exterior-zero
+  theorem in Colab with Lean 4.36.0. This check takes the Dirichlet premise as
+  input. [Conditional replay](masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+- [x] Select the pinned compact edition and compare the source propositions,
+  including the exception `(χ ≠ 1 ∨ s ≠ 1)`. [Source and lock](RESEARCH_PRINCIPLES.md#preferred-lean-source-for-proof-reuse)
+- [x] Write the rational exterior-zero `HasSum … 0` target independently.
+  Retain the norm section and its right-inverse property, the Bruhat
+  compact-support test, vanishing on norm-one classes, and positive width.
+  [Lean candidate](evidence/rational-exterior/ComposeCompactExteriorZeros.lean)
+- [ ] Replay the compact declaration under its own Lean 4.35.0 pin and
+  test the smallest needed import path under Masullo's 4.36.0 lock. Record
+  the first import or type mismatch if one occurs. The current Colab
+  runtime has 12.67 GB RAM and no verified import cache was found.
+  [Compact replay plan](masullo/RH_PROOF_COMPOSITION_REPLAY.md#next-composition-with-the-compact-proof)
+- [ ] Apply the actual proof of `LFunction_ne_zero_of_half_lt_re` from
+  `New.grh` to discharge the Dirichlet premise and compile the independent
+  target under one shared lock. Save the exact declaration, axiom output,
+  source hashes, and replay command.
 
-1. **Connect the Landau calculation to a proof.** Local Lean connects the integral at $k=1$, $s=2$, and excluded window $[1/2,2]$ to the saved 256-bit interval. It uses the same close threshold. [Declarations and replay](LANDAU_SECOND_CASE.md#lean-proof-of-the-real-integral)
-2. **Read the mathematics of a Lean declaration.** Locate the cosine zero theorem in `Formalism.VW.rh_of_right`. Distinguish the real-part condition on the cosine factor from the condition for applying the right-half-plane nonvanishing hypothesis. Local Lean checks the boundary example $s=2$. [Cosine factor analysis](RH_REFLECTION_COS.md)
-3. **Compare a prime-2 local term in both sources.** Use the manuscript's principal-value definition and unit Haar measure to compute $-a\log 2$ for a local character of conductor exponent $a$. The manuscript's vanishing condition on norm-one classes makes the unit contribution zero. A full comparison with the Euler factor must match the test function, non-unit shells, and Mellin normalization. [Unit-shell analysis](masullo/P2_UNIT_SHELL.md)
-4. **Check Masullo's biorthogonal norm bound.** Identify the common constant introduced after (10.3.1.18) and its role in Schatten convergence and lifts. Lean formalizes the gap-dependent lower bound and the positive separation a uniform bound would force. The results replayed on Windows and Colab. [Manuscript comparison and Lean results](masullo/BIORTHOGONAL_GAP.md)
-5. **Verify the matrix for two nearby zeros.** Compute the matrix for two unit eigenvectors with inner product $e^{-\delta}$. Lean shows that its off-diagonal entry tends to zero under a multiplier difference bounded by $K\delta$ and diverges when the difference stays at 1. Proof and axiom records match on Windows and Colab. [Two-zero model and replay](masullo/TWO_ZERO_BLOCK.md)
-6. **Check the change in decay order at fixed positive width.** Lean proves that the second moment is finite and positive and that the cosine integral's decrement is quadratic in the gap. The off-diagonal limit for a differentiable multiplier and the two counterexamples replayed on Windows and Colab. [Positive strip width](masullo/POSITIVE_STRIP_GRAM.md)
-7. **Identify the second basis vector as two modes coalesce.** At fixed positive width, the divided difference converges to $ixv_t$ and the second Gram vector converges to $ixv_t/\sqrt{M_2}$ in weighted $L^2$. The multiplier derivative determines the Jordan term of the local matrix. Seven Lean declarations replayed on Windows and Colab. [Mode confluence and Jordan structure](masullo/MODE_CONFLUENCE.md)
-8. **Compare the local model with the manuscript's Mellin action.** Lean verifies translation integral formulas for the base and derivative modes, differentiation of the multiplier, the weighted $L^2$ limit of the mode sequence, and bounds on individual translations. The formulas match the cited interior multiplicity condition and logarithmic moment coefficient. [Mellin multiplier and derivative modes](masullo/MELLIN_TRANSLATION.md)
-9. **Apply the model to the idelic quotient's radial component.** Compare the manuscript's reciprocal weight and sign. Lean verifies the quotient norm, dual action, binomial translation of zero modes, and orthogonal compression. The density statement is an input to the analytic invariance argument for the fixed trivial character. [Idelic quotient and zero modes](masullo/ADELIC_QUOTIENT.md)
-10. **Estimate the resolvent column sum.** Lean verifies summability of squared column norms using generator energy, the Laplace diagonal coefficient, and dyadic counts. The radial application uses the generator and basis construction. The idelic quotient application also requires the manuscript's density input. [Resolvent and Hilbert–Schmidt estimate](masullo/RESOLVENT_HILBERT_SCHMIDT.md)
-11. **Derive the trace of a fixed-character radial model.** Pinned Lean on Windows and Colab verifies kernel differentiation, two-resolvent factorization, the rank-one expansion, and the absolutely summable Mellin diagonal. Standard operator theory gives the trace identity and trace norm convergence of orthogonal compressions. [Fixed-character trace](masullo/FIXED_CHARACTER_TRACE.md)
-12. **Sum trace norms over all characters in the radial model.** Fourier decay on the compact Lie quotient and the Hecke zero count give trace norm summability. Three Lean theorems on coefficient cancellation and summability passed on Windows and Colab. The idelic quotient application retains the density input. [All-character trace](masullo/GLOBAL_CHARACTER_TRACE.md)
-13. **Compare with the geometric trace.** Seven declarations for the fixed rational-field test replayed on Windows and Colab. The unfolded S-local Fourier integral gives the prime-2 contribution with a one-sided cutoff error bound. In the symmetric two-sided calculation, the quadratic schedule has limit zero and validated quadrature gives a positive limit for the balanced schedule. The difference persists for the specified smoothing of the bands. The weighted quotient kernel and diagonal trace formula remain open. [Geometric trace comparison](masullo/GEOMETRIC_TRACE_COMPARISON.md) · [Two-sided cutoff limits](masullo/S_LOCAL_BAND_LIMITS.md) · [Negative result register](masullo/NEGATIVE_RESULT_REGISTER.md)
+### Follow-up after the fixed-cutoff comparison
 
-14. **Construct the weighted S-local compression.** At fixed cutoffs in the trivial angular type the descended smooth frequency gate is bounded and the weighted compression has an integrable trace density. The next comparison concerns the two simultaneous-cutoff limits and the manuscript's Step III diagonal. [Weighted S-local quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md)
-15. **Separate the lower frequency and polar terms.** One origin condition survives weighted closure. Its rank-one contribution tends to zero on the quadratic schedule, and the low frequency gate has zero limiting polar contribution on both schedules. The balanced upper polar scalar, the unpolarized moving-window limits, and the Step III comparison remain open. [Trace split and moving-window estimates](masullo/S_LOCAL_TRACE_SPLIT.md)
-16. **Measure basis and quadrature sensitivity of the lower trace.** At $L=4$ the order of the two finite schedule values reverses between 64 and 128 cells across three integration settings. The added modes contribute mainly in the outer spatial strip of the quadratic window. The exact Galerkin compressions converge at fixed cutoffs. An error enclosure at the tested basis sizes and a uniform estimate as the window grows remain open. [Lower trace diagnostic](masullo/S_LOCAL_LOW_GALERKIN.md)
-17. **Bound the full projection using exterior frequencies.** Explicit orthogonal test vectors give certified upper bounds on four constant outgoing row norms at $L=4$. A joint trial residual separates the missing basis from the outside-space error. The remaining nuclear rows and the trace error bound are open. [Projection bounds](masullo/S_LOCAL_PROJECTION_BOUNDS.md)
-18. **Enclose the weighted Gram matrices for the exterior trials.** Arb integration, positive semidefinite tail bounds, and interval solves improve all four outgoing projection estimates. The gain brackets show that tighter integration alone has little room to improve the two outer-row bounds for these packet spans. The joint primal and dual residual and full trace error remain open. [Weighted Gram bounds](masullo/S_LOCAL_DUAL_GRAM.md)
-19. **Bound the missing 128-cell components of four outgoing rows.** Fixed dyadic trial coefficients and scalar Arb integrals give four lower bounds on the finite projection. Combined with the weighted Gram results, they bound the four omitted-basis squared norms. The two-place outer row still has a substantial dyadic tail allowance. The other rows, Fourier tail, and trace ordering remain open. [Primal projection bounds](masullo/S_LOCAL_PRIMAL_RESIDUAL.md)
-20. **Bound the first Fourier term of the trace approximation error.** The flat low-gate projection bounds the four constant incoming vectors. An in-band trial gives a positive finite-projection lower bound for each. The sum of the four constant rank-one error bounds is below 0.4503 for the period-two expansion. The nonconstant terms, Fourier tail, and trace ordering remain open. [Constant incoming rows](masullo/S_LOCAL_CONSTANT_TERM.md)
-21. **Check the first conjugate Fourier pair against the error budget.** The coefficient magnitude is between 2.02129 and 2.02253. Certified incoming and outgoing residual bounds give a norm-product sum of at most 65.23790, above the remaining budget of 0.7551450173. The Arb report is byte-identical on Windows and Colab. On both hosts, Lean checks the signed polarization, nested projection lower bound, and exact budget arithmetic. The signed mixed-projection values and full trace ordering remain open. [First Fourier pair](masullo/S_LOCAL_FIRST_HARMONIC.md)
-22. **Test the exterior-zero implication using the archived Dirichlet theorem.** Colab Lean checks that open-strip membership and zero transfer into Alpöge's Dirichlet statement imply an empty exterior index and a zero sum. The upstream source gives a strict-strip argument for the completed divisor. This first bridge takes the completed-Hecke-to-Dirichlet zero transfer as an assumption. The next entry uses the upstream implementation of that transfer. The weighted quotient and joint trace limit have their own analytic obligations. [Dirichlet exterior-zero bridge](masullo/RH_EXTERIOR_ZERO_BRIDGE.md)
-23. **Apply the verified rational exterior-zero theorem to the archived premise.** The fixed Masullo source compiled under Lean 4.36.0 and its axiom audit passed. The archived GRH premise matched definitionally in both toolchains, and the 4.36.0 conditional application replayed with the original test-function and strip-width assumptions. Direct use of Alpöge's proof remains AMBER at the shared-environment import closure. [Composition and reproducibility record](masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+- [ ] If Step III permits $(L^2,L)$, seek a signed limit or uniform error
+  bound for the projected lower-frequency contribution. In the unfolded
+  model the upper and lower-frequency terms both tend to
+  $C=-\log 2/(4\sqrt2)$, so the full band tends to zero. The polar correction
+  for the weighted compression tends to zero on this schedule. The projected
+  lower-frequency limit is open. [Trace split](masullo/S_LOCAL_TRACE_SPLIT.md)
+- [ ] Compare the applicable geometric cutoff limit with the spectral trace
+  only after establishing the operator correspondence and the required
+  limit estimates. Record any remaining edge-zero obligations separately.
+
+The first Fourier-pair norm-product bound is 65.23790 against a provisional
+budget of 0.7551450173. The signed error remains undetermined. Use this record
+when evaluating a new estimate. [First Fourier-pair bounds](masullo/S_LOCAL_FIRST_HARMONIC.md)
 
 ## Replay at Phase Transitions
 
-- **Check the environment early.** When a new Mathlib module, original `.olean`, or runtime dependency is needed, try reading or compiling it first. Record missing inputs and timeouts separately from a failed proof check.
-- **Compile new statements in pinned Lean.** Record exact declarations, axiom output, and commands. Before using new calculations or formal results in the next stage, replay the same inputs and toolchain on Colab Linux and compare them with the local baseline. Replay numerical calculations and negative controls at numerical stages and the relevant Lean declarations at formal stages. Record evidence from source reading and documentation when obtained.
-- **Tie a public release to GitHub Actions evidence for its commit.** Record Colab as cross-environment replay. Record a separate researcher's independent verification as its own run.
+Pin mathematical inputs and record the toolchain, replay command, and observed outcome. Keep kernel acceptance, archived Colab replay, and the current GitHub CI result attached to the claims each check covers. Record an unavailable import separately from a failed proof check.
 
-On 2026-11-24, Colab Linux replayed four second Landau theorems and four RH reflection cosine theorems with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Axiom records matched Windows. Python 3.13.18 passed 51 regression tests, and five prime-2 unit-shell inputs at eight truncation depths matched the Windows results.
+| Record | Scope |
+| --- | --- |
+| [November 24 Colab replay](RESEARCH_LOG.md#november-24-2026-colab-replay) · [CI `45417852314`](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/45417852314) | Historical evidence for the second Landau case and auxiliary results. |
+| [v0.3.0 notes](RELEASE_V0.3.0.md) · [CI `46115618904`](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/46115618904) | Research checkpoint `3803d50` archived in *After the Proof*. The separate conditional application replay used Colab and Lean 4.36.0. |
+| [v0.3.1 release](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.3.1) · [CI `46149032628`](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/46149032628) | Repository and documentation checkpoint `78a054b`. All six jobs passed, including Lean 4.33.1 with pinned Mathlib. |
 
-The run bundled files selected from the working tree based on `5cea957` with comparison logs. The input ZIP SHA-256 is `686a2f54843f2b9f9fd33e9d72dd1f9ac387f3a928ca7adc5ef7ebe8cda54537`. [Original Landau receipt](landau-second-case-colab-replay.json) · [Colab replay procedure](LEAN_MATCH_AND_COLAB.md)
+See the [research log](RESEARCH_LOG.md) for the sequence of results and their original replay records.
 
 ## Longer-Term Connections
 
-Connect to Navier–Stokes when there is a specific proof obligation. For example, an explicit tail bound beyond a finite window first requires boundary and decay assumptions supported by the source solution. TOE is a longer-term research direction. Design a comparison only when the candidate model's equations, assumptions, observables, and falsifying outcomes can be specified.
-
-## Research Record
-
-- Before a run, specify the source location, assumptions, pinned inputs, comparison method, expected result, and rejection condition. Record the reason if a criterion changes after observing the result.
-- Record replay commands and actual observations. Distinguish successful proof compilation, independent arithmetic comparison, missing data, and insufficient precision.
-- Treat each audit finding as a claim to check against the source, locked inputs, and available evidence. Report **ACCEPT** for findings supported at their stated scope, **AMBER** when evidence is incomplete or the scope needs qualification, and **REJECT** when verified evidence contradicts the finding or the stated inference fails. Record the reason and any correction. An audit judgment may change when better evidence becomes available.
-- Add terminology or diagrams only when they clarify assumptions or observations. Use runnable code for capabilities and link the corresponding result artifact or proof for claims.
+Navier–Stokes Research Workbench supplied arithmetic and verification code already used in Atlas. After the fixed-cutoff checkpoint, one candidate for a controlled transfer is a Lean check tying the saved MB-06 ratio enclosure to NSRW’s exact `mbRepairRatio` definition. That check would address a fixed scalar inequality. [MB-06 provenance and negative control](evidence/nsrw/README.md)

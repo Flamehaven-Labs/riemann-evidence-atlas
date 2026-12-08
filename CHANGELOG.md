@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.0 — 2026-12-08
+
+- Publish the fixed-cutoff Step III analysis, the exact support criterion for
+  nested Paley–Wiener spaces, and two certified reflected branches of the
+  projected Mellin numerator.
+- Record the range and lift obstructions as NR-03 and NR-04. State the
+  attained-boundary and nonattained-boundary results separately, with the
+  actual signed Euler limit and both trace identifications still open.
+- Archive the reduced upstream projected-kernel Lean 4.36.0 Colab receipt
+  and the source of the compact exterior-zero composition candidate.
+  The direct compact GRH composition remains AMBER.
+- Replay the new interval certificates and the rational factorization
+  obstruction in CI. Keep fresh Lean runs and archived Colab runs identifiable
+  by their toolchain, inputs, and execution environment.
+- Add the documentation index, research principles, and MICA maintenance
+  guide. Mark older audits and plans as dated records.
+
+See the [v0.4.0 release notes](docs/RELEASE_V0.4.0.md).
+
 ## v0.3.1 — 2026-11-28
 
 - Group the numerical baselines, source indexes, and historical NSRW MB-06

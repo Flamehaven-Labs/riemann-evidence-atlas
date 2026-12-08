@@ -21,3 +21,34 @@ The unfolded schedule comparison uses a lower frequency cutoff in addition to th
 For $S=\{\infty,2\}$, take $f=a\otimes\mathbf1_{\mathbb Z_2^\times}$, with $a$ an even, nonzero real smooth bump supported away from zero. Its finite Fourier factor is $1/2$ on $\mathbb Z_2$. For every proposed common dyadic depth $N$, there is a real frequency $x=2^Nr$ with $\widehat a(x)\ne0$ and with $q(r)\ne q(0)$. This holds for the upper masks and symmetric bands described in the weighted construction. The values of the masked Fourier transform at $(x,0)$ and $(x,2^N)$ differ. A Schwartz–Bruhat function has a common finite dyadic depth of local constancy in the finite coordinate, uniform over the real coordinate. Thus the masked transform falls outside that space, even for the displayed input from $\mathcal S_{00}$.
 
 The tensor and Fourier arguments supply the analytic counterexample. Two Lean declarations certify the dyadic norm and witness argument in Windows and Colab Linux. The fixed-band core and its weighted completion admit the separately constructed descended gate. [Counterexample and evidence](S_LOCAL_WEIGHTED_QUOTIENT.md#why-the-printed-additive-multiplier-needs-a-domain-argument)
+
+## NR-03 — The literal spatial truncation can leave the real-place Paley-Wiener level
+
+For the fixed rational test and upper frequency gate at level $Y=4$, a
+nonzero real-place Paley-Wiener input has nonzero output after the
+spatially cut action. The output has bounded spatial support. Membership
+in the same weighted level would force compact Fourier support and an
+entire representative, which is impossible for this output. Thus the
+literal action on level inputs and the weighted compression differ as
+operators. The existence or value of the scalar trace correction remains
+open. [Analytic argument](S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-spatial-mask-can-leave-the-level)
+
+## NR-04 — Weighted absolute integrability fails in the fixed real-place model
+
+The actual global compact-log projection has nonzero logarithmic
+monodromy at the reflected zero $3/4-i\gamma$ with
+$\gamma\approx14.134725$. Holomorphic continuation excludes
+$e^{\eta x}B_g,e^{\eta x}F_g\in L^1(0,\infty)$ for every
+$\eta>1/4$. This excludes the summed Dini sufficient conditions
+for the fixed rows. The localized conjugate pair has an unbounded
+signed contribution along a subsequence in prime-size order.
+The total signed Euler error also contains the remaining positive
+tail, whose contribution is open.
+[Proof and replay](S_LOCAL_REFLECTED_BRANCH.md)
+
+A distinct certified reflected branch near ordinate 21.022039
+extends the weighted integrability obstruction to the actual
+remainder after subtracting the first localized conjugate pair.
+Its localized contribution has a smaller prime-size growth rate
+than the first pair on the latter's aligned subsequence.
+[Actual remainder and rate comparison](S_LOCAL_REFLECTED_BRANCH.md#a-distinct-branch-in-the-actual-remainder)

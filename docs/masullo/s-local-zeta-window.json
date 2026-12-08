@@ -1,0 +1,25 @@
+{
+  "source_sha256": "ba971ee4d0b07aefbd0fa9c536127d268109928c8ad4eab19cdf05a30c489916",
+  "python_flint_version": "0.9.0",
+  "precision_bits": 128,
+  "rectangle_re_min_re_max_im_min_im_max": [
+    -1,
+    2,
+    -20,
+    20
+  ],
+  "segments_counterclockwise_from_bottom": [
+    25,
+    22,
+    25,
+    522
+  ],
+  "maximum_depth_by_edge": [
+    6,
+    5,
+    6,
+    10
+  ],
+  "winding_enclosure": "[2.00000000000000000000000000000000000 +/- 4.47e-36]",
+  "zeros_counted_with_multiplicity": 2
+}

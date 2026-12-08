@@ -4,7 +4,9 @@ The target is the rational exterior-zero sum from the Masullo formalization's
 `traceFormula_exteriorZeros_rat_of_dirichletGRH`. The checked conditional declaration
 takes the archived Dirichlet nonvanishing proposition as an input. It retains the upstream
 norm section, test-function vanishing, and positive-width assumptions. Binding that input
-to Alpöge's actual proof remains **AMBER**.
+to an actual proof of the Dirichlet premise remains **AMBER**. Start new
+composition work with the compact edition. The execution records below
+document the original-source route and the checked conditional application.
 
 | Check | Colab Linux result |
 | --- | --- |
@@ -13,6 +15,52 @@ to Alpöge's actual proof remains **AMBER**.
 | Fixed Masullo source replay and axiom audit under 4.36.0 | PASS using verified cached imports |
 | Application to the archived GRH premise under 4.36.0 | PASS with the GRH hypothesis |
 | Composition with the actual Alpöge theorem | AMBER, first missing shared-environment dependency below |
+
+## Next composition with the compact proof
+
+Use `grh-compact` at upstream revision
+`72fead102f663d5c7a407964a13dc0cf9d977207`. Its
+`LFunction_ne_zero_of_half_lt_re` is proved by `New.grh`. The compact
+source proposition matches the Masullo premise, including the exception
+`(χ ≠ 1 ∨ s ≠ 1)`. This is a source-level match.
+[Source, toolchain and Mathlib pin](../RESEARCH_PRINCIPLES.md#preferred-lean-source-for-proof-reuse)
+
+Write the independent rational exterior-zero `HasSum … 0` statement first.
+The [candidate source](../evidence/rational-exterior/ComposeCompactExteriorZeros.lean)
+now writes out the exterior index, its zero-divisor coefficient and Mellin
+test, with the norm-section, vanishing-test and strip-width hypotheses.
+Its proof term applies the Masullo theorem to `New.grh`.
+
+The 2026-12-04 local preflight found the compact source and its pinned
+Lean 4.35.0 lock, and the Masullo source and its 4.36.0 lock. The
+available Windows replay executable is Lean 4.33.1. The compact build
+cache is absent, and the Masullo cache was generated for the prior Linux
+replay. In this environment the native compact replay and shared
+compilation are blocked before import elaboration. The candidate has no
+new kernel acceptance or axiom output.
+
+The Colab Linux preflight on 2026-12-04 connected to a runtime with
+12.67 GB of RAM. The pinned compact README recommends 24 GB for a full
+source build. Following local import lines from the public entry point
+`Main` reached all 794 compact source modules, including 219 `New` and
+573 `Lib` modules. This is a source scan. The upstream GitHub releases
+and Actions artifact listings were empty. The MIT audit publishes
+independent replay and export logs for this revision. Its listed
+files do not supply importable compiled modules for the Atlas replay.
+The full compact build was left unstarted on this runtime. No Atlas
+replay or shared 4.36.0 elaboration result was obtained from this
+preflight.
+[Compact build requirements](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#build) ·
+[MIT verification records](https://math.mit.edu/~drew/shortgrh/)
+
+Replay the compact declaration on its Lean 4.35.0 lock, then build the
+needed imports from source under the pinned Masullo Lean 4.36.0
+environment. Preserve the first import or type mismatch if the probe
+stops. To close the task, compile the independent target with the
+actual proof term and record `#print axioms`, the source hashes, the
+shared lock, and the replay command. [Active checklist](../ROADMAP.md#parallel-lean-composition-for-exterior-zeros)
+
+## Recorded original-source attempts
 
 - Alpöge original Lean 4.33.1 commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and Mathlib
   `0df444a360eaa60ab8c11dca51a86af692955474`.
@@ -51,7 +99,7 @@ unavailable compiled dependency, `Supplements.Kernels.MainTheoremsCritical`
 `5f214228ec675c676eb54481dad2f6ef5042941d70bd5abc07ad2de331a4d982`).
 The dependency count above explains the scope of rebuilding this module path.
 
-The full composition remains **AMBER**. The local candidate uses the isolated
+The original-source composition attempt remains **AMBER**. Its local candidate uses the isolated
 `AtlasAlpoge.Main` module name so that Lake cannot silently take a same-named module
 from the Masullo project. The imported Alpöge module must be built from the hash-verified
 original `Main.lean` under the same Lean and Mathlib as the rational reduction.
@@ -126,7 +174,8 @@ lake build +RiemannMasullo.Ch13_ZerosHecke.RationalExteriorZeros
 lake env lean -j1 MasulloAudit.lean
 ```
 
-After building both source closures under a shared lock, put the isolated Alpöge build
+For a replay of the original-source composition candidate, build both source
+closures under a shared lock, put the isolated Alpöge build
 directory first on the Lean search path and run
 `lean -j1 ComposeExteriorZerosIsolated.lean` within that environment. Keep the final
 signature and axiom output with the two source hashes and Lake lock. The isolation

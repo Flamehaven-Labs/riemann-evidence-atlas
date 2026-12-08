@@ -1,5 +1,8 @@
 # Riemann Lean Evidence — Local Development Validation on 2026-11-23
 
+This dated validation records its original input and execution scope.
+See the [current roadmap](ROADMAP.md) for later evidence.
+
 **Status** — LOCAL_DEVELOPMENT_VALIDATION / claim_authority: NONE
 **Baseline** — v0.1.0 annotated tag → 8192cf0923995e200185f271fba76b2387db9d67.
 **Development objective** — Strengthen verification of the v0.2.0 proof-reference pilot. Release acceptance was pending at this snapshot.

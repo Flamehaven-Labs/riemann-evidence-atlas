@@ -1,0 +1,14 @@
+{
+  "kind": "reduced upstream import",
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "compiler_exit": 0,
+  "source_sha256": "f6bd1649631612e557d7f6051bebe20bfb02a1fe5d6880ef94fbc171bd3882bc",
+  "lock_sha256": "cd7d2b7afecd00b17f4465bb2b939ac29d21f7a276556e10e94984e8a827941e",
+  "upstream_original_source_sha256": "722f418ec2694c037b5845863a9070fd807d50612da928bd2b1ec5f64855a7bc",
+  "upstream_recompiled_source_sha256": "09b0cebc68e2c70991384c25f4a11fc9f77735dbbc3af86b29ad91a9eb12d983",
+  "upstream_recompiled_olean_sha256": "17fe8f9ad4c552e7c3be22fccd05263f5301ed4138072a9f619a378cdc8f5990",
+  "lean_stdout": "'RiemannMasullo.Isolated.sLocalTrace_projectedCutoffKernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Atlas.realProjectedCutoffKernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "process_stderr": "",
+  "elapsed_seconds": 6.121400313999402,
+  "peak_child_rss_kib": 3480700
+}

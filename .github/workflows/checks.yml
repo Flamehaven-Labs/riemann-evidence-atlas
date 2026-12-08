@@ -33,7 +33,7 @@ jobs:
   research-models:
     name: Research models and Colab notebook cells
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,8 +41,6 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: Check archived Colab evidence bytes
-        run: sha256sum --check docs/evidence/rational-exterior/SHA256SUMS
       - name: Execute Colab notebook source on this runner
         shell: bash
         env:
@@ -69,6 +67,28 @@ jobs:
           python -E -S tools/verify_research_models.py --output outputs/model-repeat.json
           cmp "$ATLAS_REPLAY_OUTPUT/numerical-models.json" outputs/model-repeat.json
           sha256sum "$ATLAS_REPLAY_OUTPUT/numerical-models.json" > "$ATLAS_REPLAY_OUTPUT/receipt-sha256.txt"
+      - name: Replay reflected-branch and zero-window interval certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=outputs/ci/models/arb
+          mkdir -p "$evidence"
+          python -m pip install python-flint==0.9.0 2>&1 | tee "$evidence/setup.log"
+          sha256sum tools/s_local_{projection_energy,reflected_factors,reflected_pairing,remainder_branch,zeta_window}.py \
+            > "$evidence/input-sha256.txt"
+          replay() {
+            local record="$1"
+            shift
+            python "$@" > "$evidence/$record.json" 2> >(tee "$evidence/$record.stderr" >&2)
+            cmp "docs/masullo/$record.json" "$evidence/$record.json"
+          }
+          replay s-local-projection-energy tools/s_local_projection_energy.py
+          replay s-local-projection-energy-160 tools/s_local_projection_energy.py --precision 160 --cutoff 256 --subdivisions 2
+          replay s-local-reflected-factors tools/s_local_reflected_factors.py
+          replay s-local-reflected-pairing tools/s_local_reflected_pairing.py
+          replay s-local-remainder-branch tools/s_local_remainder_branch.py
+          replay s-local-zeta-window tools/s_local_zeta_window.py
+          sha256sum "$evidence/"*.json > "$evidence/receipt-sha256.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -90,10 +110,19 @@ jobs:
           mkdir -p outputs/ci
           git rev-parse HEAD > outputs/ci/source-commit.txt
           sha256sum lean-toolchain formal/landau/lean-toolchain formal/landau/lake-manifest.json \
-            tools/verify_model_proofs.py tests/lean/E2A*.lean \
+            tools/ProofCatalog.lean tools/verify_lean_match.py tools/verify_landau_tail.py \
+            tools/verify_model_proofs.py tests/lean/E2A*.lean tests/lean/ChoiceDependenceFixture.lean \
             docs/landau-second-case-*-replay.json docs/masullo/*-replay.json \
             > outputs/ci/input-sha256.txt
           cmp lean-toolchain formal/landau/lean-toolchain
+      - name: Verify archived Lean 4.36.0 evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check docs/evidence/rational-exterior/SHA256SUMS \
+            | tee outputs/ci/archived-lean-4.36.log
+          sha256sum --check docs/evidence/projected-kernel-SHA256SUMS \
+            | tee -a outputs/ci/archived-lean-4.36.log
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
@@ -109,6 +138,7 @@ jobs:
       - name: Replay core Lean declarations and rational tail
         shell: bash
         run: |
+          set -euo pipefail
           elan toolchain install "$(cat lean-toolchain)"
           LEAN_BIN="$(elan which lean)"
           "$LEAN_BIN" --version > outputs/ci/lean-version.txt
@@ -118,6 +148,12 @@ jobs:
             2> >(tee outputs/ci/lean-fixture.stderr >&2)
           python -E -S tools/verify_landau_tail.py --lean "$LEAN_BIN" \
             > outputs/ci/landau-rational.json 2> >(tee outputs/ci/landau-rational.stderr >&2)
+          "$LEAN_BIN" -j 1 tests/lean/E2ASLocalFactorizationObstruction.lean \
+            2>&1 | tee outputs/ci/factorization-obstruction.log
+          grep -Fx "'E2ASLocalFactorizationObstruction.second_jet_mellin_factor' depends on axioms: [propext, Classical.choice, Quot.sound]" \
+            outputs/ci/factorization-obstruction.log
+          grep -Fx "'E2ASLocalFactorizationObstruction.no_factorization_of_nonzero_jet' does not depend on any axioms" \
+            outputs/ci/factorization-obstruction.log
       - name: Restore pinned Mathlib inputs
         working-directory: formal/landau
         shell: bash
@@ -141,7 +177,14 @@ jobs:
           python -E -S tools/verify_model_proofs.py --lean "$(elan which lean)" \
             --mathlib-project formal/landau --output-dir outputs/ci/model-proofs \
             2>&1 | tee outputs/ci/model-proofs.log
-          find outputs/ci -type f -name '*.json' -print0 | sort -z | xargs -0 sha256sum \
+      - name: Hash replay outputs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/ci
+          find outputs/ci -type f \( -name '*.json' -o -name '*.log' \) -print0 \
+            | sort -z | xargs -0 -r sha256sum \
             > outputs/ci/receipt-sha256.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

@@ -64,16 +64,21 @@ at the original import closure. [Upstream Lean theorem](https://github.com/mccor
   frequency mask can leave the stated Schwartz–Bruhat domain.
   [Two negative results](masullo/NEGATIVE_RESULT_REGISTER.md)
 - The fixed-cutoff weighted quotient has an integrable trace density in the studied
-  trivial-angular sector. Its identification with Step III and its simultaneous
-  cutoff limits remain open. [Weighted quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md)
+  trivial-angular sector. The real-place comparison shows that spatial truncation
+  can leave the weighted Paley-Wiener level. [Fixed-cutoff comparison](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md)
+- Two interval certificates detect reflected logarithmic branches in the fixed
+  projected Mellin numerator. The actual leftmost boundary and the unconditional
+  signed Euler limit remain open. [Reflected branch analysis](masullo/S_LOCAL_REFLECTED_BRANCH.md) ·
+  [Leftmost boundary alternatives](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md)
 
 For AI and software researchers, this case exposes concrete tasks that can be measured
 without solving the full problem. Can a system retrieve a theorem with the right
 hypotheses, reject a changed normalization, distinguish a missing import from a failed
 proof, and preserve the evidence for its decision? For mathematicians, the same records
-point to a precise next question. The roadmap starts with the Step III operator at
-fixed cutoffs, then targets the signed low-frequency contribution on a moving window
-if the source comparison permits that schedule. [Next research steps](ROADMAP.md#next-research-question) ·
+point to a precise next question. The orbit diagonal in Step III computes the
+ambient trace at fixed real-place cutoffs. Determine the correction for the
+projected trace, and establish the signed Euler limit with the actual leftmost
+singularities of its scalar numerator. [Next research steps](ROADMAP.md#next-research-question) ·
 [Detailed proof-composition case study](WHEN_VERIFICATION_HITS_A_WALL_PROOF_ARTIFACT_COMPOSITION.md)
 
 ## Related reading

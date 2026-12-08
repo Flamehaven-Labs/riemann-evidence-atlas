@@ -2,6 +2,9 @@
 
 2026-11-23 · Execution order and acceptance criteria
 
+This is the original P0–P3 plan. The [current roadmap](ROADMAP.md)
+tracks the later research obligations.
+
 This document records the implementation context and criteria for P0–P3. The [research roadmap](ROADMAP.md) tracks later priorities.
 
 Pin the P0 baseline, then trace original Lean references in P1 and verify the common local term in P2. P1 and P2 can proceed in parallel after P0. P3 connects the formal results and evaluates the verification tools in Atlas. Transfer back to NSRW is a later study.

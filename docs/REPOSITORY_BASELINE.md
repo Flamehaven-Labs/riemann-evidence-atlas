@@ -2,6 +2,9 @@
 
 2026-11-23 · Numerical replay scope
 
+This document describes the v0.1.0 baseline. The [documentation index](README.md)
+links the current entry points and release scope.
+
 ## Baseline Decision
 
 Commit `8192cf0923995e200185f271fba76b2387db9d67` on local `main` was

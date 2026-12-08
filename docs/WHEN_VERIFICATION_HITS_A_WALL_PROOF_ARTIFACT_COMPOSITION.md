@@ -8,6 +8,9 @@ it to the archived GRH premise under Lean 4.36.0. The premise also matched under
 import closure. The sections below preserve the original investigation and proposed
 methodology. [Current source, Lean output, and blockers](masullo/RH_PROOF_COMPOSITION_REPLAY.md)
 
+For the current path, see the [compact proof source](masullo/RH_PROOF_COMPOSITION_REPLAY.md#next-composition-with-the-compact-proof)
+and the [Step III operator comparison](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md).
+
 ## Abstract
 
 A reproducible calculation can be correct, well tested, and rigorously enclosed without resolving the mathematical obligation that motivated it. The Riemann Evidence Atlas encountered precisely this distinction in its investigation of weighted S-local traces in Alessandro Maria Masullo's alternative approach to the generalized Riemann hypothesis (GRH). A sequence of increasingly disciplined Galerkin, primal–dual, and ball-arithmetic experiments established local bounds but did not certify the infinite-dimensional trace ordering or the joint cutoff limit. The first nonconstant Fourier pair alone produced a valid error bound more than 86 times the remaining budget.

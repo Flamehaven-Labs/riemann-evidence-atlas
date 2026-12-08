@@ -16,6 +16,74 @@ HISTORICAL_SHA256 = "fc7ab07321c299d2f0adf921e07d8e3ecf0494b8da5e0f73ee14009bba8
 
 
 class ReplayTests(unittest.TestCase):
+    def test_reflected_branch_receipts_bind_to_sources_and_strict_bounds(self):
+        def source_digest(name):
+            return hashlib.sha256((ROOT / "tools" / name).read_bytes()).hexdigest()
+
+        def decimal_ball(text):
+            midpoint, radius = text.removeprefix("[").removesuffix("]").split(" +/- ")
+            return Fraction(midpoint), Fraction(radius)
+
+        evidence = ROOT / "docs" / "masullo"
+        energy_name = "s-local-projection-energy"
+        energy_digest = source_digest("s_local_projection_energy.py")
+        for suffix, parameters, threshold in (
+            ("", (128, 192, 1), Fraction("1.24")),
+            ("-160", (160, 256, 2), Fraction("1.41")),
+        ):
+            with self.subTest(precision=parameters[0]):
+                raw = (evidence / f"{energy_name}{suffix}.json").read_bytes()
+                energy = json.loads(raw)
+                self.assertEqual(energy["source_sha256"], energy_digest)
+                self.assertEqual(energy["python_flint_version"], "0.9.0")
+                self.assertEqual(
+                    tuple(energy[key] for key in ("precision_bits", "cutoff", "subdivisions")),
+                    parameters,
+                )
+                midpoint, radius = decimal_ball(energy["normalized_projection_energy_lower"])
+                self.assertGreater(midpoint - radius, threshold)
+
+        factors = json.loads((evidence / "s-local-reflected-factors.json").read_bytes())
+        factors_digest = source_digest("s_local_reflected_factors.py")
+        self.assertEqual(factors["source_sha256"], factors_digest)
+        self.assertEqual(factors["zero_reproducer_sha256"], energy_digest)
+        for field, threshold in (
+            ("reflected_zeta_abs_lower", Fraction("0.179")),
+            ("mellin_multiplier_abs_lower", Fraction("3.25")),
+        ):
+            midpoint, radius = decimal_ball(factors[field])
+            self.assertGreater(midpoint - radius, threshold)
+
+        pairing = json.loads((evidence / "s-local-reflected-pairing.json").read_bytes())
+        refined = (evidence / f"{energy_name}-160.json").read_bytes()
+        self.assertEqual(pairing["source_sha256"], source_digest("s_local_reflected_pairing.py"))
+        self.assertEqual(pairing["energy_source_sha256"], energy_digest)
+        self.assertEqual(pairing["transition_source_sha256"], factors_digest)
+        self.assertEqual(pairing["energy_receipt_sha256"], hashlib.sha256(refined).hexdigest())
+        midpoint, radius = decimal_ball(pairing["raw_real_pairing_upper"])
+        self.assertLess(midpoint + radius, Fraction("-0.041"))
+        self.assertEqual(pairing["logarithmic_order_with_nonzero_factors"], 1)
+
+        branch = json.loads((evidence / "s-local-remainder-branch.json").read_bytes())
+        self.assertEqual(branch["source_sha256"], source_digest("s_local_remainder_branch.py"))
+        self.assertEqual(branch["projection_reproducer_sha256"], energy_digest)
+        self.assertEqual(branch["python_flint_version"], "0.9.0")
+        for field, threshold in (
+            ("reflected_zeta_abs_lower", Fraction("0.245")),
+            ("normalized_projection_energy_lower", Fraction("0.75")),
+        ):
+            midpoint, radius = decimal_ball(branch[field])
+            self.assertGreater(midpoint - radius, threshold)
+
+        window = json.loads((evidence / "s-local-zeta-window.json").read_bytes())
+        self.assertEqual(window["source_sha256"], source_digest("s_local_zeta_window.py"))
+        self.assertEqual(window["python_flint_version"], "0.9.0")
+        self.assertEqual(window["rectangle_re_min_re_max_im_min_im_max"], [-1, 2, -20, 20])
+        self.assertEqual(window["zeros_counted_with_multiplicity"], 2)
+        midpoint, radius = decimal_ball(window["winding_enclosure"])
+        self.assertGreater(midpoint - radius, Fraction(3, 2))
+        self.assertLess(midpoint + radius, Fraction(5, 2))
+
     def test_standalone_matches_colab_inputs_endpoints_and_decisions(self):
         raw = (BASELINE / "window-results.json").read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(), HISTORICAL_SHA256)
@@ -99,6 +167,12 @@ class ReplayTests(unittest.TestCase):
         check("tools/ProofCatalog.lean", frontier["extractor_sha256"])
         check(helper, frontier["seed_report_sha256"])
 
+        projected_path = "docs/evidence/projected-kernel-colab-fixed.json"
+        projected = load(projected_path)
+        check(projected_path, "33030993f424d8829ba91dc338b0f6a42bcac73d972ea78dc5652c08942e3e8e")
+        check("docs/evidence/AtlasRealProjectedKernel.lean", projected["source_sha256"])
+        self.assertEqual(projected["compiler_exit"], 0)
+
         landau = load("docs/landau-tail-lean-replay.json")
         for section, module in (("endpoints", "E2ATailEndpointAlgebra"),
                                 ("rational", "E2ALandauTailRational"),
@@ -114,6 +188,46 @@ class ReplayTests(unittest.TestCase):
         colab = "docs/landau-tail-colab-replay.json"
         check(colab, "45fb8d94c5969278472f0c9b828d21dd7f97db81edf7ab898e989fed8cbd975e")
         require_receipt_match(load(colab), landau)
+
+        for target, module in (
+            ("adelic-quotient", "E2AAdelicQuotient"),
+            ("biorthogonal-gap", "E2ABiorthogonalGap"),
+            ("fixed-character-trace", "E2AFixedCharacterTrace"),
+            ("geometric-trace-test", "E2AGeometricTraceTest"),
+            ("global-character-trace", "E2AGlobalCharacterTrace"),
+            ("mode-confluence", "E2AModeConfluence"),
+            ("positive-strip-gram", "E2APositiveStripGram"),
+            ("resolvent-hilbert-schmidt", "E2AResolventHilbertSchmidt"),
+            ("s-local-cutoff-schedule", "E2ASLocalCutoffSchedule"),
+            ("s-local-quotient-core", "E2ASLocalQuotientCore"),
+            ("s-local-trace-split", "E2ASLocalTraceSplit"),
+            ("two-zero-block", "E2ATwoZeroBlock"),
+        ):
+            with self.subTest(target=target):
+                windows = load(f"docs/masullo/{target}-windows-replay.json")
+                colab = load(f"docs/masullo/{target}-colab-replay.json")
+                require_receipt_match(windows, colab)
+                check(lock, windows["dependency_lock_sha256"])
+                check(f"tests/lean/{module}.lean", windows["source_sha256"])
+
+        confluence = load("docs/masullo/mode-confluence-windows-replay.json")
+        check("tests/lean/E2APositiveStripGram.lean", confluence["base_proof_sha256"])
+
+        mellin = load("docs/masullo/mellin-translation-windows-replay.json")
+        require_receipt_match(mellin, load("docs/masullo/mellin-translation-colab-replay.json"))
+        check(lock, mellin["dependency_lock_sha256"])
+        for module in ("E2AMellinTranslation", "E2AModeConfluence", "E2APositiveStripGram"):
+            filename = f"{module}.lean"
+            check(f"tests/lean/{filename}", mellin["source_sha256"][filename])
+
+        first_harmonic = load("docs/masullo/s-local-first-harmonic-windows-lean-replay.json")
+        require_receipt_match(first_harmonic, load("docs/masullo/s-local-first-harmonic-colab-lean-replay.json"))
+        check(lock, first_harmonic["dependency_lock_sha256"])
+        check("tests/lean/E2AFirstHarmonicAudit.lean", first_harmonic["source_sha256"])
+
+        bridge = load("docs/masullo/dirichlet-exterior-bridge-replay.json")
+        check(lock, bridge["dependency_lock_sha256"])
+        check("tests/lean/E2ADirichletExteriorBridge.lean", bridge["bridge_sha256"])
 
     def test_landau_receipt_replay_allows_host_variance_only(self):
         raw = (ROOT / "docs/landau-tail-lean-replay.json").read_bytes()

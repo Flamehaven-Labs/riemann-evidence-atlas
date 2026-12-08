@@ -1,0 +1,17 @@
+{
+  "source_sha256": "0ecad3139d99332a516c92125c271577c8e0e05a1916c165b5c03ddb3a15c213",
+  "energy_source_sha256": "7dc04510ac9a4c4735c74d389645def0f6221003f29199a9464970a55739a8b6",
+  "transition_source_sha256": "eb115cffcc575deb2df91e9246dcfbc30292d94d812b55b467f65997894bf8a2",
+  "energy_receipt_sha256": "6abd59f787fd45064f316cc6bda5cc534421eab1462df38c476d902821b93b40",
+  "python_flint_version": "0.9.0",
+  "precision_bits": 160,
+  "cutoff": 256,
+  "subdivisions": 4,
+  "panels": 81204,
+  "core_center": "[-1e+0 +/- 0.238]",
+  "center_error_upper": "[0.0024050132328987348436433325641392979535638723565 +/- 2.09e-51]",
+  "mask_residual_norm_upper": "[0.71119759364755054768207336435900157428857844078 +/- 8.00e-49]",
+  "projection_error_upper": "[0.93359016784138295030996557914800843980297539709 +/- 3.07e-48]",
+  "raw_real_pairing_upper": "[-0.041880591166241445876032674363051902209048776613 +/- 4.51e-49]",
+  "logarithmic_order_with_nonzero_factors": 1
+}
