@@ -21,7 +21,7 @@ J_b(r)=\int k(t)e^{-t/2} K_r(e^{-t}-b)\,dt.
 $$
 Both transformations are justified by compact support of $f$ and the integrability of the Fourier weight over $[-r,r]$.
 
-For each S-unit, summation by parts in the shell index replaces $c_j=B_j-B_{j-1}$ by a difference of consecutive real integrals. The endpoint at $j\to-\infty$ vanishes by $I_a(r)=O_f(\sqrt r)$. At $A=1$ the result is
+For each S-unit, summation by parts in the original shell index $m\le1$ replaces $B_m-B_{m-1}$ by a difference of consecutive real integrals. At $A=1$ the radius $2^{-m}$ tends to infinity at the lower endpoint. The estimate $|I_a(r)|\ll_f\sqrt r$ holds for every $r>0$, so $|B_{m-1}(a)J_b(2^{-m})|\ll_f 2^{m/2}$ tends to zero. Reindex the remaining terms with $m\le0$ by $k=-m$ to obtain
 $$
 d(1)=\sum_{b=\pm1}\bigl(J_b(1/2)-J_b(1)\bigr)
 +\frac12\sum_{n\in\mathbb Z,\ \sigma=\pm1}
@@ -60,9 +60,19 @@ The four breakpoints and the possible zero of $e^{-t}-b$ at $t=\log2$ are trimme
 uv run --no-project --python 3.14 --with python-flint==0.9.0 python tools/s_local_equal_ratio.py
 ~~~
 
-[Validated quadrature code](../../tools/s_local_equal_ratio.py) · [Enclosure record](s-local-equal-ratio-enclosure.json)
+For byte-for-byte replay of the original report, run the command from
+the `v0.4.0` checkout. The report records its driver digest.
+[Original quadrature code](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/blob/v0.4.0/tools/s_local_equal_ratio.py) · [Enclosure record](s-local-equal-ratio-enclosure.json)
 
 The saved enclosure was generated on Windows on 2026-11-26. Its SHA-256 is `731c9a53e3892cb559c5032c54e26751114617a9196773b4112725a9be455f6d`. The run checked the G1 Lean source digest before and after integration and recorded the quadrature source digest. The finite-ratio limit uses the earlier Lean-replayed implication and this new numerical enclosure.
+
+## Refined enclosure
+
+At \(K=14\), \(N=12\), and trim \(2^{-36}\), the same argument and
+598 retained kernels give \(7.877108<C-2d(1)<7.942102\).
+The original and refined certificates were both replayed in Linux CI.
+[Refined record](s-local-equal-ratio-refined-enclosure.json) ·
+[Replay guide](../papers/s-local-cutoffs/README.md)
 
 ## Consequence for the quotient comparison
 

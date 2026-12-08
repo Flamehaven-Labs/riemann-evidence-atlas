@@ -31,6 +31,9 @@ this checkpoint and their execution records.
 
 ## Dated records and writing
 
+- The [research papers index](papers/README.md) links the cutoff manuscript,
+  its LaTeX source, quantitative replay, and the plan for versioned publication.
+
 - The [P0–P3 patch sequence](PATCH_SEQUENCE_P0_P3.md), [independent audit](P0_P3_INDEPENDENT_AUDIT_2026-11-23.md),
   and [local validation](LOCAL_VALIDATION_2026-11-23.md) describe earlier checkpoints.
 - The [v0.3.0 release notes](RELEASE_V0.3.0.md) and [After the Proof](writing/after-the-proof/README.md)

@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Cutoff Dependence in an Unfolded S-Local Trace Model},
+  pdfauthor={Yun Kwansub}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\AtlasTag}{v0.4.0}
+\newcommand{\PaperVersion}{1.2}
+\newcommand{\RefinedCommit}{e4a2e953fb8ef2b73d5600893c107e91597888c5}
+\newcommand{\AtlasURL}{https://github.com/Flamehaven-Labs/riemann-evidence-atlas}
+\newcommand{\artifact}[2]{\href{\AtlasURL/blob/\AtlasTag/#1}{#2}}
+\newcommand{\lp}{\log_+}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\Qp}{\mathbb Q_2}
+\newcommand{\Zp}{\mathbb Z_2}
+\setlength{\emergencystretch}{2em}
+
+\title{Cutoff Dependence in an Unfolded \(S\)-Local Trace Model\\[4pt]
+\large Certified separation of balanced and quadratic cutoff limits}
+\author{Yun Kwansub}
+\date{9 December 2026 \quad\textbar\quad Manuscript \PaperVersion{} \quad\textbar\quad Atlas \AtlasTag}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a fixed radial test in the unfolded \(S\)-local Fourier integral
+arising from Masullo's geometric trace calculation over \(\mathbb Q\).
+The two-sided model uses symmetric bands in the product norm at the real
+place and at \(2\). The balanced schedule has a limit in \((7.877108,7.942102)\),
+while the quadratic schedule has limit zero. The one-sided comparison
+has the exact limit \(-\log 2/(4\sqrt 2)\). The proof combines explicit
+dyadic shell estimates with validated ball quadrature for one finite cutoff,
+the cutoff product \(A=1\). We also show why the additive mask
+can leave Schwartz--Bruhat space and document a separate Lean application
+of an upstream kernel theorem to the fixed weighted compression.
+The simultaneous limit for that compression and its identification with
+the global trace remain open.
+\end{abstract}
+
+\section{The mathematical question}
+
+Masullo's geometric trace calculation uses a multiplicative cutoff and
+an unfolded additive Fourier integral \cite{masullo}. A proof involving
+two cutoffs must specify how both grow. We ask whether the two-sided
+unfolded calculation retains the same limit under balanced and
+unbalanced schedules, using a test for which the expected finite-place
+signal can be calculated exactly. This model adds a lower frequency
+cutoff to the upper cutoff in the printed Step II calculation. The
+distinction matters when comparing the result with the manuscript's
+weighted operator or the unresolved global-to-local comparison
+\cite{global,quotient}.
+
+The main result is a certified separation of two cutoff schedules
+in this unfolded model. The separation persists under symmetric smoothing
+and constrains the correction in a comparison with the weighted quotient
+trace. Atlas supplies the fixed radial test and its certified cutoff
+comparison. The fixed projected kernel theorem used later comes from
+the Riemann--Masullo formalization \cite{kernel}.
+
+For the standard smooth transition \(p\), set \(p(u)=0\) for \(u\le 0\),
+\(p(u)=1\) for \(u\ge1\), and
+\[
+ p(u)=\frac{\exp(-1/u)}{\exp(-1/u)+\exp(-1/(1-u))}
+ \quad (0<u<1).
+\]
+Write \(t_0=\log 2\) and define
+\[
+ h(t)=p\bigl(2-32(t-t_0)^2\bigr),\qquad
+ k(t)=h''(t)-\tfrac14 h(t).
+\]
+The support lies in \([t_0-1/4,t_0+1/4]\subset(0,\log 3)\).
+The plateau gives \(k(t_0)=-1/4\). Integration by parts gives
+\[
+ M_k(z)=\int_{\mathbb R} k(t)e^{zt}\,dt=(z^2-\tfrac14)M_h(z).
+\]
+Thus \(M_k(\pm1/2)=0\). Among finite-place shells with log norms
+\(-m\log p\) for primes \(p\) and \(m\in\mathbb Z\), only
+\((p,m)=(2,-1)\) can contribute. The test isolates a genuine prime
+term while eliminating both polar Mellin moments.
+
+\section{The unfolded integral}
+
+For \(S=\{\infty,2\}\) use \(\Gamma_S=\{\pm 2^n:n\in\mathbb Z\}\)
+acting diagonally on \(\mathbb R^\times\times\Qp^\times\).
+A fundamental domain is \(\mathbb R_{>0}\times\Zp^\times\).
+Normalize additive Haar measure at \(2\) by
+\(\operatorname{vol}(\Zp)=1\) and use multiplicative measure \(2\,du/|u|_2\),
+so that the angular factor has mass one. For \(S=\{\infty\}\) use
+\(\Gamma_S=\{\pm 1\}\) and \(\mathbb R_{>0}\).
+The lift of the radial test on the fundamental domain is
+\(\widetilde\varphi(g)=k(\log g_\infty)\), extended by zero elsewhere.
+As in the unfolded expression in \cite[eqs.~(12.4.1.16)--(12.4.1.24)]{masullo},
+the substitution \(1+z=g\xi\) gives
+\[
+ \eta_\xi(z)=|1+z|_S^{-1/2}\,\widetilde\varphi\bigl(\xi/(1+z)\bigr).
+\]
+Here \(|\,\cdot\,|_S\) is the product of the local absolute values, and
+\(\eta_\xi\) is extended by zero off its support. We use the additive Fourier
+transform with the positive sign, Lebesgue measure at the real place and a
+character of conductor \(\Zp\) at \(2\).
+
+For one-sided cutoffs \(|x|_S\le\lambda,\ |u|_S\le\lambda'\), put
+\(w=xu\). Integrating \(d\log |x|_S\) from \(|w|_S/\lambda'\) to
+\(\lambda\), when the interval is nonempty, yields the logarithmic weight
+\(\lp(A/|w|_S)\), where \(A=\lambda\lambda'\) and \(\lp(v)=\max(0,\log v)\).
+Define
+\begin{align*}
+ D_{S,\xi}(A)&=\int_{\prod_{v\in S}\mathbb Q_v}
+                 \widehat{\eta_\xi}(w)\lp(A/|w|_S)\,dw,\qquad
+ D_S(A)=\sum_{\xi\in\Gamma_S}D_{S,\xi}(A),\\
+ d(A)&=D_{\{\infty,2\}}(A)-D_{\{\infty\}}(A).
+\end{align*}
+The integral is formed for each \(\xi\) before summing. The estimates below
+give absolute summability of the resulting terms.
+
+Put \(f(x)=(1+x)^{-1/2}k(-\log(1+x))\) for \(x>-1\) and extend it
+by zero. Then \(f\in C_c^\infty((-1,0))\). Use \(g=\widehat f\) and
+\[
+ I_a(r)=\int_{\mathbb R}g(s)e^{2\pi ias}\lp(r/|s|)\,ds.
+\]
+For \(\xi=1\) the finite test factor is \(\mathbf 1_{2\Zp}\), with transform
+\(\tfrac12\mathbf 1_{\{|v|_2\le2\}}\). Changing variables by the \(S\)-unit
+\(\xi\) in Fourier space adds the phase \(a=1-\xi^{-1}\). Character
+orthogonality on the \(2\)-adic ball gives
+\[
+ B_j(a)=\int_{|u|_2\le 2^j}\psi_2(au)\,du
+       =2^j\mathbf 1_{\{|a|_2\le2^{-j}\}},\qquad
+ c_j(a)=B_j(a)-B_{j-1}(a).
+\]
+The two-place terms are
+\(\tfrac12\sum_{j\le 1}c_j(a) I_a(A2^{-j})\).
+The real-place terms are \(I_a(A)\) for \(\xi=\pm1\).
+
+For \(\lambda,\lambda'\ge1\), each symmetric band is an upper-cutoff
+indicator minus the indicator below its lower threshold. The log-coordinate
+length for upper thresholds \((\Lambda,\Lambda')\) depends on their product
+\(\Lambda\Lambda'\). Inclusion--exclusion gives the following
+difference with \(P=\lambda\lambda'\) and \(R=\lambda/\lambda'\).
+\begin{equation}
+ Q(\lambda,\lambda')=d(P)-d(R)-d(R^{-1})+d(P^{-1}).
+ \label{eq:band}
+\end{equation}
+
+\section{Analytic bounds and limiting schedules}
+
+\begin{proposition}\label{prop:one-sided}
+The extension of \(d\) by \(d(0)=0\) is continuous on \([0,\infty)\).
+For \(A>0\), with constants depending on \(f\),
+\[
+ |d(A)|\ll_f\sqrt A,\qquad |d(A)-C|\ll_f A^{-1},
+ \qquad C=-\frac{\log 2}{4\sqrt2}.
+\]
+\end{proposition}
+\begin{proof}
+The estimate \(\lp(v)\le 2\sqrt v\) for all \(v>0\) gives
+\(\lvert I_a(r)\rvert\ll_f\sqrt r\) for all \(r>0\), uniformly in \(a\).
+For \(a\ne0\), write \(I_a(r)=\int_0^r
+(\int_{-u}^{u}g(s)e^{2\pi ias}\,ds)\,du/u\).
+The inner integral is bounded both by \(2u\|g\|_\infty\) and, by
+integration by parts, by
+\((2\|g\|_\infty+\|g'\|_1)/(2\pi |a|)\).
+Their geometric mean gives \(\lvert I_a(r)\rvert\ll_f\sqrt{r/|a|}\).
+In the shell formula, the sum
+\(\sum_{j\le1}|c_j(a)|2^{-j/2}\) is \(O(2^{-n/2})\) for
+\(\xi=\pm2^n\) with \(n\ge1\), and \(O(1)\) for \(n\le-1\).
+For the latter indices \(|a|\ge 2^{-n-1}\) in the real norm.
+These bounds follow by summing the geometric shell masses up to the last
+nonzero ball term and including the next shell with its negative sign.
+The two terms at \(n=0\) are finite, including the zero phase.
+The logarithmic weights for \(r,r'>0\) differ in absolute value by at
+most \(|\log r-\log r'|\), so each \(I_a(r)\) is continuous since
+\(g\in L^1(\mathbb R)\). The majorants above are summable uniformly for
+\(A\) in bounded intervals. This gives continuity on \((0,\infty)\), and
+the square-root bound gives continuity at zero.
+
+For the large-\(A\) limit, the constant \(\log A\) integrates to zero in
+each Fourier term because \(\eta_\xi(0)=\widetilde\varphi(\xi)=0\).
+Subtract the weight \(\log A-\log|w|_S\). In shell \(j\le1\) the
+error weight is \(\lp(2^j|s|/A)\). It is locally Lipschitz, bounded
+by \(2|s|/A\), with weak derivative \(1/s\) on
+\(|s|>A2^{-j}\) and zero elsewhere. Its derivative is therefore bounded
+in absolute value by \(2/A\) almost everywhere. Each real integral
+in the error is \(O_f(A^{-1})\), and absolute continuity and Schwartz
+decay justify integration by parts to give
+\(O_f(A^{-1}|a|^{-1})\) for \(a\ne0\). The absolute shell mass
+\(\tfrac12\sum_{j\le1}|c_j(a)|\) is \(2^{-n}\) for \(n\ge1\) and one
+for \(n\le-1\). The corresponding error estimates sum absolutely.
+The \(n=0\) and real-place errors are \(O_f(A^{-1})\) as well.
+
+In the limiting expression, the real logarithm has weight
+\(\tfrac12 B_1(a)\), which retains exactly \(\xi=\pm1\) with unit
+weight and cancels the real-place terms. The finite logarithm contributes
+\[
+ -\tfrac{\log 2}{2}\, f(-a)\sum_{j\le1}j c_j(a).
+\]
+By support, only \(\xi=2\) remains. For \(a=1/2\),
+\(B_j(a)=2^j\) for \(j\le-1\) and is zero otherwise, so
+\(\sum_{j\le1}j c_j(a)=-1\). Finally
+\(f(-1/2)=\sqrt2\,k(\log 2)\), giving \(C\).
+\end{proof}
+
+\begin{theorem}\label{thm:schedule}
+For the fixed test above the sharp two-sided difference satisfies
+\[
+ \lim_{L\to\infty}Q(L^2,L)=0,\qquad
+ \lim_{L\to\infty}Q(L,L)=C-2d(1)\in(7.877108,7.942102).
+\]
+Both conclusions hold for symmetric bands smoothed in each threshold.
+For \(L\ge2\), replace each sharp band by the average of
+\(\mathbf 1_{[u^{-1},u]}\) against a nonnegative
+\(\rho_U\in C_c^\infty((U-U^{-2},U))\) with \(\int\rho_U=1\).
+Here \(U\) is the corresponding sharp threshold \(L\) or \(L^2\).
+\end{theorem}
+
+\begin{proof}
+When both cutoffs tend to infinity and their ratio tends to a positive
+\(q\), \eqref{eq:band} tends to \(C-d(q)-d(1/q)\).
+For the quadratic schedule \(P=L^3\) and \(R=L\). The two large-cutoff
+terms have the same limit and the two small-cutoff terms vanish.
+The proposition bounds the quadratic error by \(O_f(L^{-1/2})\).
+For the balanced schedule \(R=1\) identically.
+The interval computation in Section~\ref{sec:verification} verifies the
+positive enclosure.
+
+At a product norm \(x>0\), the averaged mask is the integral of
+\(\rho_U\) from \(\max(x,x^{-1})\) to infinity. It is smooth away
+from \(x=1\) and is constant near \(1\) because \(U-U^{-2}>1\).
+The mask has compact support in \((0,\infty)\).
+For each fixed pair of smoothing intervals the shell and \(S\)-unit sums
+are absolutely summable uniformly in the thresholds by the majorants
+in Proposition~\ref{prop:one-sided}. This permits averaging the four
+one-sided terms in \eqref{eq:band}. The threshold products tend uniformly
+to infinity, the balanced ratios tend uniformly to one, and the quadratic
+ratios stay comparable to \(L\). The endpoint bounds and continuity
+thus give the same limits after averaging.
+\end{proof}
+
+The cancellation in the quadratic schedule can also be seen by separating
+the upper frequency term from the part removed by the lower cutoff
+\cite{tracesplit}. With the same position band, these terms are
+\(d(P)-d(R^{-1})\) and \(d(R)-d(P^{-1})\), respectively. For
+\((L^2,L)\) they both tend to \(C\). For \((L,L)\) they tend to
+\(C-d(1)\) and \(d(1)\), respectively. These statements concern
+the unfolded terms.
+
+\section{Quantitative verification}\label{sec:verification}
+
+Integration by parts in the real Fourier weight yields
+\[
+ K_r(y)=\frac{\Si(2\pi r y)}{\pi y}\ (y\ne0),\qquad K_r(0)=2r,\qquad
+ J_b(r)=I_{1-b}(r)=\int k(t)e^{-t/2}K_r(e^{-t}-b)\,dt .
+\]
+For the last equality use Fourier inversion with the positive sign and
+\(1+x=e^{-t}\). The compact test and the integrable frequency weight
+justify interchanging the integrals. Write \(m\le1\) for the original
+shell index. The lower boundary term in summation by parts is bounded
+in absolute value by \(2^{m-1}|J_b(2^{-m})|\ll_f 2^{m/2}\).
+The radius \(2^{-m}\) tends to infinity and the global square-root
+bound on \(I_a\) applies. Summing the differences \(B_m-B_{m-1}\) and
+then reindexing the remaining \(m\le0\) terms by \(j=-m\) gives
+\begin{align}
+ d(1)={}&\sum_{b=\pm1}\bigl[J_b(1/2)-J_b(1)\bigr]\notag\\
+ &+\tfrac12\sum_{n\in\mathbb Z}\sum_{\sigma=\pm1}
+    \sum_{j\ge\max(0,n)} 2^{-j}
+    \bigl[J_{\sigma2^{-n}}(2^j)-J_{\sigma2^{-n}}(2^{j-1})\bigr].
+ \label{eq:d1}
+\end{align}
+The first line is the endpoint term from \(B_1\) minus the real-place
+subtraction.
+
+We retain \(n\ge -8\) and \(j<10\) in \eqref{eq:d1}, then collect
+identical kernels with exact rational weights. There are 306 distinct
+nonzero weights. For \(y\ne0\), integration by parts in the tail of
+\(\Si\) gives \(\lvert K_r(y)-K_{r/2}(y)\rvert\le 1/(3r y^2)\).
+On the test support, \(e^{-t}\in[3/8,2/3]\). For \(n\ge0\) the
+nonstationary values of \(b=\sigma2^{-n}\) have separation at least
+\(1/8\), and for \(n=-m<0\) the separation is at least \(2^{m-1}\).
+For \(b=1/2\) use the inverse-square bound off
+\(\lvert e^{-t}-b\rvert\le1/24\). On this neighborhood the bump is
+constant and \(|f|\le1/2\). For \(|y|\le1/r\) the difference kernel
+is bounded by \(3r\), while outside this interval the sharper
+\(3/(\pi^2 r y^2)\) bound gives a whole-line absolute integral at most
+\(6+6/\pi^2<7\). The near-stationary integral is therefore at most
+\(7/2\) before its shell weight.
+
+For the norm bound used in the sum, the transition satisfies
+\(\lvert p'\rvert\le8,\ \lvert p''\rvert\le155\).
+On \(0<u\le1/2\) use the odds
+\(\exp(-1/u+1/(1-u))\le e^{2-1/u}\) in the two derivative formulas,
+and on the other half use \(p(u)=1-p(1-u)\).
+This gives \(|k|\le41000\) and
+\(\|f\|_1=\int |k(t)|e^{-t/2}\,dt<6100\), since the two transition
+intervals have total length below \(3/20\), and the plateau contributes
+at most \(1/8\). In the high-shell tail the nonstationary inverse-square
+factors sum to \(64(2j+1)+8/3\). The far stationary factor is at most
+\(24^2\). For \(K=10,\ N=8\) put \(B=64(2K+1)+8/3+24^2\).
+Summing the resulting geometric bounds for high shells and the negative
+unit tail gives
+\[
+ \frac{6100}{6}4^{-K}\left(\frac{4B}{3}+\frac{512}{9}\right)
+ +\frac72\,2^{-K}
+ +\frac{6100}{6}\frac{32}{9}\,4^{-N}
+ =\frac{383279}{147456}.
+\]
+
+The finite part is enclosed by FLINT ball quadrature \cite{johansson}.
+We use 106-bit precision and version 0.9.0 of \texttt{python-flint}.
+The integration
+splits the plateau and transition formulas and trims endpoints by
+\(\varepsilon=2^{-32}\), including the possible zero of the displayed
+kernel denominator. Rounding each integration endpoint inward to
+a dyadic removes at most \(2^{-96}\) further length in total per kernel.
+The contribution of the omitted pieces is bounded using
+\(|k|\le41000,\ e^{-t/2}\le1,\ |K_r|\le 2r\). The code checks the
+total omitted length bound \(8\varepsilon+2^{-96}\) and the strict
+rational thresholds. Numerical results are summarized in Table~\ref{tab:results}.
+The software and complete output are available in the pinned artifact \cite{atlas}.
+
+\begin{table}[ht]
+\centering
+\caption{Validated calculation for the fixed test at \(A=1\). The
+two error allowances are added to the finite-part enclosure.}
+\label{tab:results}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Enclosure or bound \\
+\midrule
+Finite part of \(d(1)\), 306 kernels & \([-4.02\pm 0.00539]\) (reported ball) \\
+Omitted shell and \(S\)-unit mass & \(\le 383279/147456\) \\
+Excluded real integration pieces & \(<0.0133\) \\
+\(d(1)\), with all allowances & \(-6.63<d(1)<-1.4\) \\
+Balanced limit \(C-2d(1)\) & \(2.68<C-2d(1)<13.14\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reference enclosure comes from the unrounded ball for \(d(1)\)
+and a separate ball for \(C\). The coarser displayed bounds for \(d(1)\)
+are for reporting the individual quantity.
+
+For the refinement we retain \(n\ge-12\) and \(j<14\), which
+gives 598 kernels. We use \(\varepsilon=2^{-36}\) and the same
+106-bit precision. The exact series allowance is \(54271/4194304\).
+The endpoint allowance follows from
+\(\sum_{b,j}|c_{b,j}|2^j=327/2\), where \(c_{b,j}\) are the
+collected coefficients of \(J_b(2^j)\) in the truncated expression.
+The allowance \(82000(8\varepsilon+2^{-96})\sum_{b,j}|c_{b,j}|2^j\)
+is less than \(0.001561\). All 3,588 subintegrals are finite and the
+inward endpoint rounding meets the same \(2^{-96}\) cap.
+After adding both allowances to the finite-part ball and applying
+the affine map \(d(1)\mapsto C-2d(1)\), outward rounding gives
+\[
+ 7.877108<C-2d(1)<7.942102 .
+\]
+The reported width is \(0.064994\), including finite quadrature
+and final rounding. The refinement is recorded in a
+\href{\AtlasURL/blob/\RefinedCommit/docs/masullo/s-local-equal-ratio-refined-enclosure.json}{separate certificate}.
+
+\section{Operator boundaries}
+
+\begin{proposition}
+Let \(q\) be a continuous nonconstant mask on \([0,\infty)\).
+The multiplier \(q(|s||v|_2)\) can send the Fourier transform of a
+Schwartz--Bruhat test on \(\mathbb R\times\Qp\) outside that space,
+even up to equality almost everywhere.
+\end{proposition}
+\begin{proof}
+Choose a nonzero even real \(a\in C_c^\infty(\mathbb R\setminus\{0\})\)
+and the test \(a\otimes\mathbf 1_{\Zp^\times}\).
+The finite Fourier factor equals \(1/2\) on \(\Zp\). The masked
+transform is continuous. If it agreed almost everywhere with a
+Schwartz--Bruhat function, continuity and full support of Haar
+measure would give equality everywhere. Local constancy in the finite
+coordinate would then hold at a common depth \(N\ge0\), uniform over
+the real coordinate. There is an open interval of positive \(r\)
+with \(q(r)\ne q(0)\). For the proposed \(N\), choose \(r\) there
+so that \(\widehat a(2^N r)\ne0\), using the isolated zeros of the
+nonzero entire transform. At real frequency \(2^N r\) the masked
+values at \(v=0\) and \(v=2^N\) differ. This contradicts uniform
+depth \(N\).
+\end{proof}
+
+For the actual weighted quotient, write \(H(\lambda,\lambda')\)
+for a proposed normalized difference of trace values using the same
+two thresholds, and put \(\mathcal E=H-Q\). If \(H\) tends to a common
+limit on the two schedules, then
+\[
+ \lim_{L\to\infty}\mathcal E(L^2,L)-
+ \lim_{L\to\infty}\mathcal E(L,L)
+ =C-2d(1)\in(7.877108,7.942102).
+\]
+Thus an identification of the form \(H=Q+o(1)\) along both schedules
+would force different limits. This is a necessary condition on any
+such comparison. Determining \(H\) requires the operator and its
+actual domain. The weighted compression and the printed Step III
+global-to-local comparison retain separate proof obligations.
+
+\section{From paper to executable evidence}\label{sec:artifacts}
+
+\paragraph{What Lean checks.}
+The fixed-test module \texttt{E2AGeometricTraceTest.lean} proves the
+support statements, the polar moments and the value of the prime term
+with its stated shell coefficient. The cutoff module
+\texttt{E2ASLocalCutoffSchedule.lean} proves the limit implications
+from analytic inputs, including the finite-ratio limit and the zero
+quadratic limit. The Fourier estimates above and the ball calculation
+are separate parts of the proof. Both Lean modules have archived
+Windows and Colab Linux receipts using Lean 4.33.1 and pinned Mathlib.
+The \artifact{tests/lean/E2ASLocalTraceSplit.lean}{trace-split module}
+checks the algebraic upper-minus-lower identity. The
+\artifact{tests/lean/E2ASLocalQuotientCore.lean}{quotient-core module}
+checks the dyadic norm and pointwise witness used in the domain argument.
+The cutoff module's axiom output lists \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Using an external theorem as code.}
+The upstream kernel theorem constructs a trace formula for a fixed
+projected compression from a bounded continuous evaluation family,
+a square-integrable cutoff and a bounded level operator \cite{kernel}.
+Its Lean name is \texttt{sLocalTrace\_\allowbreak projectedCutoffKernel}.
+Atlas states its own positive-ray target for \(PMDP\) on
+\(L^2((0,\infty),\mu)\) with the weight measure supplied as an input.
+Here \(P\) is orthogonal projection onto the closed level subspace,
+\(M\) is multiplication by \(c^2\), and \(D\) is a bounded operator
+preserving that level. The application supplies the restricted \(D\)
+to the upstream declaration and identifies the two expressions for the
+compression. In Lean, the trace is evaluated on a subtype carrying
+nuclearity. An explicit \texttt{Subtype.ext} equality transports the
+upstream trace between the two packaged operators. The resulting
+declaration establishes nuclearity, a continuous kernel, an integrable
+diagonal and the fixed trace identity under its listed hypotheses.
+It leaves the evaluation and invariance assumptions as explicit inputs.
+
+The archived Colab compilation used Lean 4.36.0 in a reduced upstream
+import tree. The replay removed the single public import described in the
+\artifact{docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md}{replay record}
+and retained the upstream theorem statement and proof.
+Both the upstream and Atlas declarations report the same three standard
+axioms as above. Direct full-import replay and a fresh native Windows
+replay remain open. The mathematical use of the imported code is
+concrete. The exact theorem type exposes which properties must be
+supplied by the local model and which conclusion can be reused.
+It also exposes the mismatch in the representation of the trace
+before that mismatch enters a larger proof. The separate attempt to
+supply an archived exterior-zero premise directly from the Alp\"oge
+proof has a conditional application and an unresolved shared build.
+Its \artifact{docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md}{replay record}
+belongs to that separate question.
+
+\paragraph{What the code rejects.}
+The ball runner checks the fixed Lean test source hash, constructs the
+finite weights exactly, and requires finite enclosures and the stated
+strict inequalities. A ball overlapping zero cannot certify a positive
+balanced limit. The Lean replay checks named propositions under their
+formal hypotheses, while saved source and lock hashes identify which
+inputs were checked. These checks follow the source-linked research
+practice documented in Navier--Stokes Research Workbench \cite{nsrw}.
+The arithmetic used here is supplied by FLINT. The cutoff conclusion
+depends on the \(S\)-local analysis in this paper.
+
+\section{From executable evidence to a practical tool}
+
+The current code answers a concrete question for a proof author working
+with this fixed test: can two specified cutoff schedules be certified
+to disagree? A potential next use is a cutoff-sensitivity diagnostic
+for a second, independently specified Fourier comparison.
+Its inputs would be explicit masks, a test function, a finite integral
+formula and a justified tail bound. Its results could distinguish a
+certified difference, an inconclusive enclosure and a failure of an
+input assumption. A changed proof definition or normalization would
+require redoing the correspondence with the new mathematical model.
+
+A controlled evaluation would compare the diagnostic with a baseline
+that samples the same cutoffs by ordinary quadrature. It would include
+the fixed separating case, an agreeing control such as the manufactured
+function \(d(A)=CA/(1+A)\), and a case whose precision budget leaves
+the answer undecided. Relevant measurements
+would include false conclusions, unresolved cases and run time.
+The present paper establishes the fixed case. Transfer to another
+mathematical domain and any improvement in workflow or computation
+require new evidence. Navier--Stokes Research Workbench's application
+plan provides the model for that later comparison \cite{nsrw}.
+
+\section*{Code, evidence and versioning}
+
+The original proof inputs and reference computation are in Atlas
+\AtlasTag{}, commit
+\href{\AtlasURL/commit/3ed13c12b6839944ec586683364cff18be0a9d5b}{\texttt{3ed13c1}}.
+The archive contains the
+\artifact{tools/s_local_equal_ratio.py}{ball quadrature driver},
+\artifact{docs/masullo/s-local-equal-ratio-enclosure.json}{enclosure record},
+\artifact{tests/lean/E2AGeometricTraceTest.lean}{test-function proof},
+\artifact{tests/lean/E2ASLocalCutoffSchedule.lean}{cutoff implications},
+\artifact{docs/evidence/AtlasRealProjectedKernel.lean}{projected-kernel application},
+and \artifact{docs/evidence/projected-kernel-colab-fixed.json}{Colab receipt}.
+The companion reproduction guide gives the exact replay and typesetting
+commands. On 9 December 2026 the 306-kernel quadrature matched the tagged
+record byte for byte. Two Windows runs of the 598-kernel
+\href{\AtlasURL/blob/\RefinedCommit/tools/s_local_equal_ratio.py}{refined driver}
+matched each other byte for byte. The two certificates retain
+separate source identities.
+\href{\AtlasURL/actions/runs/48120783586}{GitHub Actions on Linux}
+recomputed both certificates and produced the same JSON bytes.
+The saved Lean replays identify their own execution environments.
+AI assistance contributed to code, investigation and manuscript preparation.
+
+The plan is to archive the manuscript and the software as related
+Zenodo records. Future evidence-supported revisions will identify
+their exact software and proof inputs. Each versioned record will
+preserve the files cited by that edition.
+
+\begin{thebibliography}{9}
+\bibitem{masullo} A. M. Masullo.
+\emph{The Music of the Primes}. Manuscript, 20 November 2026,
+Secs.~9.3.3, 12.3--12.5.
+\href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf}{Pinned manuscript PDF}.
+
+\bibitem{global} Riemann--Masullo formalization project.
+\emph{Comparison of the global trace with the \(S\)-local trace}.
+\href{https://github.com/mccorvie/riemann-masullo/issues/7353}{Issue \#7353}.
+
+\bibitem{quotient} Riemann--Masullo formalization project.
+\emph{Nuclearity and quotient kernel}.
+\href{https://github.com/mccorvie/riemann-masullo/issues/7354}{Issue \#7354}.
+
+\bibitem{kernel} Riemann--Masullo formalization project.
+\emph{Construct a fixed-level quotient kernel for the cutoff compression}.
+\href{https://github.com/mccorvie/riemann-masullo/pull/7498}{Pull request \#7498},
+merged 25 November 2026.
+
+\bibitem{tracesplit} Riemann Evidence Atlas.
+\emph{Lower frequency cutoffs and the polar projection}.
+\artifact{docs/masullo/S_LOCAL_TRACE_SPLIT.md}{Research note in Atlas \AtlasTag}.
+
+\bibitem{johansson} F. Johansson.
+\emph{Numerical integration in arbitrary-precision ball arithmetic}.
+ICMS 2018. \href{https://arxiv.org/abs/1802.07942}{arXiv:1802.07942}.
+
+\bibitem{atlas} Riemann Evidence Atlas.
+\emph{Software and research evidence \AtlasTag}.
+\href{\AtlasURL/releases/tag/\AtlasTag}{Source release}, 8 December 2026.
+
+\bibitem{nsrw} Yun Kwansub.
+\emph{Navier--Stokes Research Workbench}.
+\emph{Source-bound reproducibility case study}.
+\href{https://doi.org/10.5281/zenodo.23835112}{DOI 10.5281/zenodo.23835112}.
+See also the
+\href{https://github.com/flamehaven01/NavierStokes-Research-Workbench/blob/6119a2208e1992c1ecea5c9862eac712d604e77f/docs/NSRW_RESEARCH_GUIDE.md}{research guide}
+and
+\href{https://github.com/flamehaven01/NavierStokes-Research-Workbench/tree/6119a2208e1992c1ecea5c9862eac712d604e77f/docs/Flamehaven-Applied-Scientific-Computing}{application research plan}.
+\end{thebibliography}
+\end{document}
