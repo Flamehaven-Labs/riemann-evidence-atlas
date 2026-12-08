@@ -1,0 +1,30 @@
+{
+  "balanced_limit_arb": "[7.9 +/- 0.0422]",
+  "balanced_limit_lower": "[7.877108340958005781548435145865 +/- 4.58e-32]",
+  "balanced_limit_rational_enclosure": [
+    "1969277/250000",
+    "3971051/500000"
+  ],
+  "balanced_limit_rational_width": "32497/500000",
+  "balanced_limit_upper": "[7.942101149927697177308017665396 +/- 2.05e-31]",
+  "cutoff_input_A": 1,
+  "d1_arb": "[-4.0 +/- 0.0324]",
+  "d1_rational_enclosure": [
+    "-4032317/1000000",
+    "-199991/50000"
+  ],
+  "endpoint_rounding_total_cap": "1/79228162514264337593543950336",
+  "endpoint_trim": "1/68719476736",
+  "finite_integral_arb": "[-4.02 +/- 5.68e-3]",
+  "flint_precision_bits": 106,
+  "negative_s_unit_depth": 12,
+  "omitted_endpoint_error": "15457218612263997408907875/9903520314283042199192993792",
+  "omitted_series_error": "54271/4194304",
+  "proof_source_sha256": "a3ec4fc5e93c99937315a55144822c477f4a4d7f2d35869b7d2ccb07cdb086c0",
+  "python_flint_version": "0.9.0",
+  "quadrature_calls": 3588,
+  "quadrature_source_sha256": "5cd5ae8c1543f2a3c38831655de15944034de92f9d6d98e84bb0b4b8c6c6d153",
+  "retained_kernels": 598,
+  "shell_depth": 14,
+  "status": "POSITIVE_BALANCED_UNFOLDED_LIMIT"
+}

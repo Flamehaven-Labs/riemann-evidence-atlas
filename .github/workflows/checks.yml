@@ -89,6 +89,40 @@ jobs:
           replay s-local-remainder-branch tools/s_local_remainder_branch.py
           replay s-local-zeta-window tools/s_local_zeta_window.py
           sha256sum "$evidence/"*.json > "$evidence/receipt-sha256.txt"
+      - name: Check out the original balanced-cutoff inputs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 3ed13c12b6839944ec586683364cff18be0a9d5b # v0.4.0
+          path: outputs/ci/paper-reference
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/s_local_equal_ratio.py
+            /tests/lean/E2AGeometricTraceTest.lean
+            /docs/masullo/s-local-equal-ratio-enclosure.json
+      - name: Replay the original and refined balanced-cutoff certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          reference=outputs/ci/paper-reference
+          evidence=outputs/ci/models/paper
+          driver=tools/s_local_equal_ratio.py
+          proof=tests/lean/E2AGeometricTraceTest.lean
+          original=docs/masullo/s-local-equal-ratio-enclosure.json
+          refined=docs/masullo/s-local-equal-ratio-refined-enclosure.json
+          mkdir -p "$evidence"
+          git -C "$reference" rev-parse HEAD > "$evidence/reference-commit.txt"
+          sha256sum "$reference/$driver" "$reference/$proof" "$reference/$original" \
+            "$driver" "$proof" "$refined" > "$evidence/input-sha256.txt"
+          cmp "$reference/$original" "$original"
+          { time python "$reference/$driver" --report "$evidence/reference.json"; } \
+            2>&1 | tee "$evidence/reference.log"
+          cmp "$reference/$original" "$evidence/reference.json"
+          { time python "$driver" --refined --report "$evidence/refined.json"; } \
+            2>&1 | tee "$evidence/refined.log"
+          cmp "$refined" "$evidence/refined.json"
+          sha256sum "$evidence/reference.json" "$evidence/refined.json" \
+            > "$evidence/receipt-sha256.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

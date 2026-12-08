@@ -51,7 +51,17 @@ def as_ball(value: Fraction) -> arb:
     return arb(value.numerator) / value.denominator
 
 
-def certify() -> dict:
+def outward_rational_interval(value: arb) -> tuple[Fraction, Fraction]:
+    scale = 10**6
+    scaled = value * scale
+    lower = scaled.lower().floor().unique_fmpz()
+    upper = scaled.upper().ceil().unique_fmpz()
+    if lower is None or upper is None:
+        raise ValueError("could not round enclosure endpoints outward")
+    return Fraction(int(lower), scale), Fraction(int(upper), scale)
+
+
+def certify(*, refined: bool = False) -> dict:
     driver = Path(__file__).resolve()
     proof = driver.parents[1] / "tests/lean/E2AGeometricTraceTest.lean"
     driver_digest = sha256(driver.read_bytes()).hexdigest()
@@ -59,10 +69,11 @@ def certify() -> dict:
         raise ValueError("the fixed G1 proof source differs from the pinned input")
 
     ctx.prec = 106
-    shell_depth = 10
-    negative_depth = 8
-    epsilon = Fraction(1, 2**32)
+    shell_depth, negative_depth, trim_bits = (14, 12, 36) if refined else (10, 8, 32)
+    epsilon = power_two(-trim_bits)
     coefficients = finite_coefficients(shell_depth, negative_depth)
+    if len(coefficients) != (598 if refined else 306):
+        raise ValueError("unexpected number of retained kernels")
     c = arb(2).log()
     e = as_ball(epsilon)
     plateau = 1 / arb(32).sqrt()
@@ -140,7 +151,7 @@ def certify() -> dict:
     if (sha256(driver.read_bytes()).hexdigest() != driver_digest
             or sha256(proof.read_bytes()).hexdigest() != G1_SOURCE_SHA256):
         raise ValueError("an input changed during the quadrature replay")
-    return {
+    report = {
         "status": "POSITIVE_BALANCED_UNFOLDED_LIMIT",
         "cutoff_input_A": 1,
         "shell_depth": shell_depth,
@@ -162,13 +173,27 @@ def certify() -> dict:
         "quadrature_source_sha256": driver_digest,
         "proof_source_sha256": G1_SOURCE_SHA256,
     }
+    if refined:
+        d1_lower, d1_upper = outward_rational_interval(d1)
+        lower, upper = outward_rational_interval(balanced_limit)
+        width = upper - lower
+        if not Fraction(268, 100) < lower < upper < Fraction(1314, 100):
+            raise ValueError("refined bracket does not lie strictly inside the reference bracket")
+        report.update(
+            d1_rational_enclosure=[str(d1_lower), str(d1_upper)],
+            balanced_limit_rational_enclosure=[str(lower), str(upper)],
+            balanced_limit_rational_width=str(width),
+            quadrature_calls=len(coefficients) * len(segments),
+        )
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refined", action="store_true", help="certify the 598-kernel enclosure")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    payload = json.dumps(certify(), sort_keys=True, indent=2) + "\n"
+    payload = json.dumps(certify(refined=args.refined), sort_keys=True, indent=2) + "\n"
     if args.report:
         with args.report.open("x", encoding="utf-8", newline="\n") as report:
             report.write(payload)
