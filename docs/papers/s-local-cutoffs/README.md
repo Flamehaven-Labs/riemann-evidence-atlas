@@ -2,7 +2,7 @@
 
 | Item | Recorded version |
 | --- | --- |
-| Manuscript | 1.2, 9 December 2026 |
+| Manuscript | 1.2.1, 9 December 2026 |
 | Software and preserved evidence | [Atlas v0.4.0](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.0), commit `3ed13c12b6839944ec586683364cff18be0a9d5b` |
 | Fixed-test and cutoff Lean replays | Windows and Colab Linux, Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` |
 | External kernel application | Colab Linux, Lean 4.36.0, reduced import tree. [Receipt](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/blob/v0.4.0/docs/evidence/projected-kernel-colab-fixed.json) |
@@ -52,6 +52,8 @@ Version 1.2 includes this certificate and retains the original
 306-kernel result. The [Linux CI replay](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48120783586)
 matched both saved JSON files. The recorded quadrature times were
 7.696 seconds for the reference and 16.138 seconds for the refinement.
+Version 1.2.1 spells out the derivative bound behind the tail allowance
+and the change of variables used in the stationary-region estimate.
 
 Version 1.1 defines the smooth cutoff average, spells out continuity and
 integration by parts, corrects the Abel boundary argument, and extends the

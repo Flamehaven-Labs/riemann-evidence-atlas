@@ -1,6 +1,6 @@
 # Cutoff manuscript review and replay
 
-9 December 2026 · Manuscript 1.1 · Evidence checkpoint Atlas v0.4.0.
+9 December 2026 · Manuscript 1.2.1 · Reference evidence checkpoint Atlas v0.4.0.
 
 ## Manuscript recheck
 

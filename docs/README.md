@@ -5,8 +5,9 @@ the current research status. The [research log](RESEARCH_LOG.md) records dated
 results and the [research principles](RESEARCH_PRINCIPLES.md) explain when to
 accept a proof, a counterexample, or a certified calculation.
 
-The [v0.4.0 release notes](RELEASE_V0.4.0.md) list the results included in
-this checkpoint and their execution records.
+The [v0.4.1 release notes](RELEASE_V0.4.1.md) cover Paper 01 and its
+refined cutoff certificate. The [v0.4.0 notes](RELEASE_V0.4.0.md) describe
+the preceding research checkpoint and execution records.
 
 ## Research and evidence
 

@@ -1,8 +1,9 @@
 # Riemann Evidence Atlas Research Roadmap
 
-Reviewed on 2026-12-08. Start with [the checklist](#next-research-question).
-The [v0.4.0 release notes](RELEASE_V0.4.0.md) give the scope and replay
-commands for this checkpoint.
+Reviewed on 2026-12-09. Start with [the checklist](#next-research-question).
+The [v0.4.1 release notes](RELEASE_V0.4.1.md) link the cutoff manuscript
+and replay evidence. The [v0.4.0 notes](RELEASE_V0.4.0.md) describe
+the preceding research checkpoint.
 
 ## North Star
 

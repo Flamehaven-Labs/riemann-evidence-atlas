@@ -14,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\AtlasTag}{v0.4.0}
-\newcommand{\PaperVersion}{1.2}
+\newcommand{\PaperVersion}{1.2.1}
 \newcommand{\RefinedCommit}{e4a2e953fb8ef2b73d5600893c107e91597888c5}
 \newcommand{\AtlasURL}{https://github.com/Flamehaven-Labs/riemann-evidence-atlas}
 \newcommand{\artifact}[2]{\href{\AtlasURL/blob/\AtlasTag/#1}{#2}}
@@ -286,8 +286,9 @@ On the test support, \(e^{-t}\in[3/8,2/3]\). For \(n\ge0\) the
 nonstationary values of \(b=\sigma2^{-n}\) have separation at least
 \(1/8\), and for \(n=-m<0\) the separation is at least \(2^{m-1}\).
 For \(b=1/2\) use the inverse-square bound off
-\(\lvert e^{-t}-b\rvert\le1/24\). On this neighborhood the bump is
-constant and \(|f|\le1/2\). For \(|y|\le1/r\) the difference kernel
+\(\lvert e^{-t}-b\rvert\le1/24\). On this neighborhood, use
+\(x=e^{-t}-1\), so \(dy=dx\) and the Jacobian is included in \(f(x)\).
+The bump is constant and \(|f|\le1/2\). For \(|y|\le1/r\) the difference kernel
 is bounded by \(3r\), while outside this interval the sharper
 \(3/(\pi^2 r y^2)\) bound gives a whole-line absolute integral at most
 \(6+6/\pi^2<7\). The near-stationary integral is therefore at most
@@ -298,7 +299,8 @@ For the norm bound used in the sum, the transition satisfies
 On \(0<u\le1/2\) use the odds
 \(\exp(-1/u+1/(1-u))\le e^{2-1/u}\) in the two derivative formulas,
 and on the other half use \(p(u)=1-p(1-u)\).
-This gives \(|k|\le41000\) and
+The chain rule gives \(|h''|\le155\cdot16^2+8\cdot64=40192\).
+Hence \(|k|\le40192+\tfrac14<41000\) and
 \(\|f\|_1=\int |k(t)|e^{-t/2}\,dt<6100\), since the two transition
 intervals have total length below \(3/20\), and the plateau contributes
 at most \(1/8\). In the high-shell tail the nonstationary inverse-square
@@ -364,7 +366,7 @@ the affine map \(d(1)\mapsto C-2d(1)\), outward rounding gives
 \]
 The reported width is \(0.064994\), including finite quadrature
 and final rounding. The refinement is recorded in a
-\href{\AtlasURL/blob/\RefinedCommit/docs/masullo/s-local-equal-ratio-refined-enclosure.json}{separate certificate}.
+\href{\AtlasURL/blob/\RefinedCommit/docs/masullo/s-local-equal-ratio-refined-enclosure.json}{separate certificate at commit \texttt{e4a2e95}}.
 
 \section{Operator boundaries}
 

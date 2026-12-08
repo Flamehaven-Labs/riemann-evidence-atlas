@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.1 — 2026-12-09
+
+- Publish Paper 01, manuscript 1.2.1, with standalone LaTeX, PDF,
+  reproduction instructions, and artifact checksums.
+- Add the 598-kernel certificate for the balanced limit
+  \((7.877108,7.942102)\). Preserve the 306-kernel reference at its
+  original source revision and replay both certificates in Linux CI.
+- Check the manuscript's source, PDF, and guide against their recorded
+  SHA-256 hashes in CI.
+
+See the [v0.4.1 release notes](docs/RELEASE_V0.4.1.md).
+
 ## v0.4.0 — 2026-12-08
 
 - Publish the fixed-cutoff Step III analysis, the exact support criterion for

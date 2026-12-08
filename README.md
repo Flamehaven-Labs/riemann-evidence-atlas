@@ -16,6 +16,17 @@ Atlas studies individual steps in Alpöge’s Lean formalization of the Riemann 
 
 [Mathematical findings](#mathematical-findings-and-proof-work) · [Research principles](docs/RESEARCH_PRINCIPLES.md) · [Connection to Navier–Stokes](#connection-to-navierstokes-research)
 
+## Research paper
+
+**Cutoff Dependence in an Unfolded S-Local Trace Model** · Manuscript 1.2.1.
+The quadratic cutoff schedule tends to zero. The balanced limit lies in
+\((7.877108,7.942102)\), certified by 598-kernel ball quadrature with
+explicit tail and endpoint bounds. The comparison concerns the unfolded
+Fourier model. [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) ·
+[LaTeX](docs/papers/s-local-cutoffs/s-local-cutoffs.tex) ·
+[Reproduction guide](docs/papers/s-local-cutoffs/README.md) ·
+[v0.4.1 release notes](docs/RELEASE_V0.4.1.md)
+
 **v0.4.0 research checkpoint.** For the fixed real-place Step III model,
 Atlas establishes an exact support criterion for the projected space and
 certifies two reflected logarithmic branches of its Mellin numerator.

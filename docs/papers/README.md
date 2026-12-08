@@ -3,7 +3,8 @@
 ## Current manuscript
 
 **Cutoff Dependence in an Unfolded S-Local Trace Model** · Yun Kwansub ·
-manuscript 1.2, 9 December 2026 · reference evidence from Atlas v0.4.0.
+manuscript 1.2.1, 9 December 2026 · release v0.4.1,
+with reference evidence from Atlas v0.4.0.
 [PDF](s-local-cutoffs/s-local-cutoffs.pdf) ·
 [LaTeX](s-local-cutoffs/s-local-cutoffs.tex) ·
 [Reproduction and publishing guide](s-local-cutoffs/README.md) ·
