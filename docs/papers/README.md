@@ -1,6 +1,7 @@
 # Atlas research papers
 
 These preprints report independent research from **Flamehaven Lab**.
+[Paper changelog and version DOIs](CHANGELOG.md)
 
 ## Paper 01 — Cutoff dependence
 

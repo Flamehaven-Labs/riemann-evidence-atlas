@@ -19,6 +19,8 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 
 **Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0 [10.5281/zenodo.24997190](https://doi.org/10.5281/zenodo.24997190)
 
+[Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
+
 ## One integral, two cutoff limits
 
 What happens when two cutoffs in the same Fourier integral go to infinity
@@ -28,6 +30,8 @@ between **7.877108 and 7.942102**. Controlling the omitted series and endpoint
 regions tightened the reported enclosure by about **161×** at the same
 106-bit working precision. The result concerns the unfolded Fourier model.
 Transfer to the weighted quotient trace remains open.
+
+![The quadratic limit is exactly zero. The balanced limit is certified in the refined interval 7.877108 to 7.942102. The original enclosure was 2.68 to 13.14.](docs/papers/figures/cutoff-limits-certified.png)
 
 If your argument relies on a joint limit, the example gives you a concrete test. Identify the cutoff schedule your proof actually uses and ask whether its error bound is uniform in the ratio of the cutoffs. Paper 01 shows where the two schedules separate and how to certify that separation. [Paper 01 on Zenodo](https://zenodo.org/records/24997096) · [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Refined certificate](docs/masullo/s-local-equal-ratio-refined-enclosure.json)
 
@@ -144,13 +148,6 @@ Atlas adapts two MIT-licensed arithmetic and reporting modules from Navier–Sto
 | Weighted quotient trace | At fixed real-place cutoffs the orbit sum of the displayed Step II kernel equals the ambient trace. Its difference from the weighted compression trace is a scalar correction whose value is open. | [Fixed-cutoff comparison](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md) |
 | Reflected Mellin singularities | Two reflected zeros give nonzero logarithmic branches for the fixed projected numerator. The location of the leftmost singularity and the hypotheses needed to infer signed divergence remain open. | [Branch certificates](docs/masullo/S_LOCAL_REFLECTED_BRANCH.md) · [Leftmost boundary analysis](docs/masullo/S_LOCAL_LEFTMOST_SINGULARITY.md) |
 | Rational exterior-zero theorem | Atlas matched the archived Dirichlet nonvanishing premise and compiled its conditional application to the upstream theorem in Colab. The compact edition is the selected proof source for the open direct composition. | [Lean declaration](docs/evidence/rational-exterior/ConditionalApplication.lean) · [Replay and next composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
-
-<details>
-<summary>View the cutoff comparison chart</summary>
-
-![The unfolded integral tends to zero under the quadratic schedule. The balanced schedule has limit strictly between 2.68 and 13.14.](docs/writing/after-the-proof/figures/figure-02-cutoff-limits.svg)
-
-</details>
 
 The Lean CI job replays the baseline, 28 model declarations, and two
 factorization-obstruction declarations with Lean 4.33.1. The research-model job
