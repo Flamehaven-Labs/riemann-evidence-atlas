@@ -40,6 +40,17 @@ is recorded as a metadata update. [Software changelog](../../CHANGELOG.md) ·
 
 [All Zenodo versions](https://doi.org/10.5281/zenodo.24997189)
 
+### 1.0.1 — 2026-12-09
+
+- Clarified which hypotheses the two Lean applications use and why the
+  trace requires equality of operators bundled with nuclearity witnesses.
+- Updated the standalone reproduction guide and deposited a rebuilt PDF,
+  LaTeX source and checksums. Both cases use the archived Atlas v0.4.0
+  executions. The direct Compact GRH composition remains open.
+
+[Version DOI](https://doi.org/10.5281/zenodo.25015261) ·
+[Previous edition](https://doi.org/10.5281/zenodo.24997190)
+
 ### 1.0 — 2026-12-09
 
 - First public preprint. Documents a checked fixed-cutoff kernel

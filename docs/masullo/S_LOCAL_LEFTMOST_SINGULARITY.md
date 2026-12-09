@@ -276,6 +276,34 @@ on a subsequence with positive logarithmic rate $c_*$.
 In particular this includes the case of finitely many actual
 singularities to the left of the certified pairs.
 
+### Using the external Riemann hypothesis
+
+The attained case can be selected if the zeta function has no zeros in
+$1/2<\Re w<13/20$. The externally verified Riemann hypothesis supplies
+this input. For $3/5<\Re s<3/4$, the reflected argument $w=5/4-s$ lies in
+that zero-free strip. The forcing in the
+[projected Mellin equation](S_LOCAL_STEP_III_FIXED_CUTOFF.md#monodromy-at-a-reflected-zeta-zero)
+is holomorphic on the strip in $s$. Solve the equation from the original
+germ on this simply connected strip. The compact-path bounds on the
+solutions and the rapid compact-set decay of the column coefficients
+give normal convergence of the continued scalar series there. This uses
+the numerator $\Phi_{Q_g}$ in the displayed formula for $D_X$.
+
+The resulting extension gives $\sigma_*\ge3/4$. The already certified
+nonremovable branch at $3/4-i\gamma_0$ gives $\sigma_*=3/4$ and attains
+that boundary. The attained-case estimate then gives positive
+subsequence divergence of the fixed scalar difference $D_X$ in
+prime-size order, with
+$$
+\limsup_{X\to\infty}
+\frac{\log(1+|D_X|)}{X^{1/4}/\log X}=|1-s_*|^{-1}.
+$$
+Here $s_*$ is the boundary singularity selected above. The conclusion
+uses the external theorem as an analytic input. The Atlas contour
+argument has no Lean composition recorded for this step. The separate
+identifications of the dual trace with the global and local operators
+are still required. [External RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
 ## When no boundary point is singular
 
 Suppose instead that every point on the line $\Re s=\sigma_*$

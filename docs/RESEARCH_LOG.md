@@ -310,6 +310,21 @@ open.
 [Numerator reduction](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#reduce-the-moving-integral-to-the-numerator) ·
 [Refined exceptional sum](masullo/S_LOCAL_SPECTRAL_REMAINDER.md#retain-only-singularities-of-the-actual-numerator)
 
+## December 9, 2026 Publication Checkpoint and Boundary Selection
+
+Atlas v0.4.1, Paper 01 v1.2.1 and Paper 02 v1.0.1 have separate public
+records. The Paper 02 revision describes the same two archived Lean
+applications. [Publication checklist](ROADMAP.md#phase-1-publication-checkpoint)
+
+The external Riemann hypothesis supplies a zero-free strip for the
+reflected Mellin forcing. Normal convergence extends the actual scalar
+numerator to $\Re s<3/4$ within the continuation range. The certified
+branch on $\Re s=3/4$ then attains the boundary. The existing contour
+estimate gives a positively divergent subsequence for the fixed
+prime-ordered scalar difference under this input. The next comparison
+is to identify the global and local dual-trace relations separately.
+[Argument and scope](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#using-the-external-riemann-hypothesis)
+
 ## December 7, 2026 Leftmost Scalar Singularity
 
 The reflected Mellin ODE gives a normally convergent scalar

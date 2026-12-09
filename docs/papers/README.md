@@ -24,14 +24,14 @@ remains an open question.
 
 ## Paper 02 — Lean proof reuse
 
-**When a Lean Theorem Becomes a Dependency** · Yun Kwansub · preprint 1.0.
+**When a Lean Theorem Becomes a Dependency** · Yun Kwansub · preprint 1.0.1.
 The paper follows an imported fixed-cutoff kernel theorem through a checked
 operator equality and contrasts that application with a rational exterior-zero
 theorem checked under a supplied hypothesis. The direct composition with the
 compact Alpöge proof remains open. Use the case study to inspect the Lean
 adapter or design an evaluation that distinguishes theorem discovery,
 hypothesis matching and actual compiler acceptance.
-[Preprint, source and reproduction guide](https://zenodo.org/records/24997190) ·
+[Preprint, source and reproduction guide](https://zenodo.org/records/25015261) ·
 [Checked adapter](../evidence/AtlasRealProjectedKernel.lean) ·
 [Open composition](../masullo/RH_PROOF_COMPOSITION_REPLAY.md)
 

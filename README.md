@@ -17,7 +17,7 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 
 **Start with a question** · [Does changing the cutoff change the limit?](#one-integral-two-cutoff-limits) · [Can I reuse a Lean theorem from another project?](#when-a-lean-theorem-becomes-a-dependency) · [Where can I contribute?](#work-with-us)
 
-**Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0 [10.5281/zenodo.24997190](https://doi.org/10.5281/zenodo.24997190)
+**Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
 
 [Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
 
@@ -37,9 +37,9 @@ If your argument relies on a joint limit, the example gives you a concrete test.
 
 ## When a Lean theorem becomes a dependency
 
-We needed a trace formula for a weighted compression at a fixed cutoff. An upstream Lean theorem supplied it under explicit analytic assumptions. The proof still had to identify two representations of the operator and transport the trace across that equality. The paper shows the adapter and the Colab receipt. A second application compiled with Dirichlet nonvanishing supplied as a hypothesis. Feeding the actual compact Alpöge proof into that application remains open. [Paper 02 on Zenodo](https://zenodo.org/records/24997190) · [Checked adapter](docs/evidence/AtlasRealProjectedKernel.lean) · [Conditional composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+We needed a trace formula for a weighted compression at a fixed cutoff. An upstream Lean theorem supplied it under explicit analytic assumptions. The proof still had to identify two representations of the operator and transport the trace across that equality. The paper shows the adapter and the Colab receipt. A second application compiled with Dirichlet nonvanishing supplied as a hypothesis. Feeding the actual compact Alpöge proof into that application remains open. [Paper 02 on Zenodo](https://zenodo.org/records/25015261) · [Checked adapter](docs/evidence/AtlasRealProjectedKernel.lean) · [Conditional composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
 
-For mathematicians using Lean, this is a worked example of comparing assumptions, proving the type correspondence and preserving the application. For AI researchers, the two cases give a small evaluation task with observable outcomes. Can a system find a suitable theorem, identify an unmet premise or an unavailable import, and produce an application that Lean accepts? The paper proposes controls. It reports the two proof applications and their execution records. [Paper 02 on Zenodo](https://zenodo.org/records/24997190)
+For mathematicians using Lean, this is a worked example of comparing assumptions, proving the type correspondence and preserving the application. For AI researchers, the two cases give a small evaluation task with observable outcomes. Can a system find a suitable theorem, identify an unmet premise or an unavailable import, and produce an application that Lean accepts? The paper proposes controls. It reports the two proof applications and their execution records. [Paper 02 on Zenodo](https://zenodo.org/records/25015261)
 
 ## Work with us
 
@@ -47,7 +47,7 @@ We welcome independent reproductions, corrections and joint work. Three question
 
 - **Trace formulas and analysis.** Can you give a uniform bound for the projected trace comparison, or isolate a specific hypothesis that fails as the cutoffs grow? Begin with the fixed-cutoff operator and its open trace obligations. [Research checklist](docs/ROADMAP.md#next-research-question)
 - **Lean and theorem reuse.** Can you supply the compact nonvanishing theorem in a common build, or isolate the first import or type boundary with a smaller reproducible case? [Composition record and candidate](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
-- **Scientific computing and AI evaluation.** Can you reproduce the cutoff certificate in a clean environment, or test theorem retrieval and proof adaptation against the paper’s proposed controls? [Numerical replay](#reproduce-the-cutoff-result) · [Case study and controls](https://zenodo.org/records/24997190)
+- **Scientific computing and AI evaluation.** Can you reproduce the cutoff certificate in a clean environment, or test theorem retrieval and proof adaptation against the paper’s proposed controls? [Numerical replay](#reproduce-the-cutoff-result) · [Case study and controls](https://zenodo.org/records/25015261)
 
 Open a GitHub issue with the statement, source revision, or reproduction output you want to discuss. A counterexample or a well-localized failure is useful research evidence. [Discuss or collaborate](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/issues/new)
 

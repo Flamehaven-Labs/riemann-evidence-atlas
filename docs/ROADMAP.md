@@ -24,6 +24,19 @@ calculations. State each target before selecting a proof to reuse.
 | S-local trace analysis | NR-01 records schedule dependence for the unfolded two-sided Fourier model. NR-02 gives a Schwartz–Bruhat domain obstruction. The fixed-cutoff weighted quotient has an integrable trace density in the studied sector. Its joint limit remains open. [Negative results](masullo/NEGATIVE_RESULT_REGISTER.md) · [Weighted quotient](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md) |
 | Rational exterior zeros | The archived Dirichlet premise matched definitionally in Lean 4.33.1 and 4.36.0. The conditional application compiled in Colab on 4.36.0. The compact edition has been selected as the proof source for a new composition. Shared-environment composition remains open. [Proof replay](masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
 
+## Phase 1 publication checkpoint
+
+- [x] Publish the Atlas software baseline at v0.4.1 and verify the release
+  commit, source archive and evidence files. [Software DOI](https://doi.org/10.5281/zenodo.24997196) · [Release CI](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
+- [x] Publish Paper 01 v1.2.1 and verify its manuscript files and pinned
+  306- and 598-kernel certificates. [Paper 01 DOI](https://doi.org/10.5281/zenodo.24997096) · [Replay guide](papers/s-local-cutoffs/README.md)
+- [x] Publish Paper 02 v1.0.1, verify its four deposited files, and preserve
+  the archived checks for both Lean applications. [Paper 02 DOI](https://doi.org/10.5281/zenodo.25015261) · [Paper changelog](papers/CHANGELOG.md)
+
+The public baseline is complete. The signed Euler limit, the two trace
+identifications and the direct Compact GRH composition remain research
+obligations below.
+
 ## Next Research Question
 
 **Start with the first unchecked item in the primary comparison.** Each checked
@@ -180,15 +193,14 @@ blocker in the linked research note and dated log.
   logarithmic rate on the infimum scale.
   [Attained case](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#dominance-when-a-boundary-singularity-exists) ·
   [Nonattained case](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#when-no-boundary-point-is-singular)
-- [ ] Determine whether the fixed actual numerator has an
-  attained left boundary. In the nonattained case, control the
-  signed contributions on a scale that resolves convergence.
-  [Remaining estimate](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#when-no-boundary-point-is-singular)
-- [ ] Control the remaining signed counting tail, or prove the
-  actual paired diagonal tail bound, for the prime schedule in
-  the global-to-local comparison.
+- [x] Select the attained boundary for the fixed numerator using the
+  externally verified RH theorem as an analytic input. This yields
+  positive subsequence divergence for the fixed scalar comparison in
+  prime-size order. [Boundary at \(3/4\)](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#using-the-external-riemann-hypothesis)
 - [ ] Compare the dual trace separately with the original global
   trace and with the local projected trace including the smooth gate.
+  Identify which comparison, if any, contains the fixed scalar
+  difference above.
 - [x] Compile the conditional real-place projected-kernel application
   on Colab under the upstream lock with the reduced import tree,
   and check the axiom lists.
@@ -203,6 +215,10 @@ blocker in the linked research note and dated log.
 - [ ] Establish trace-norm convergence for the two-place upper-only
   mask. Its literal diagonal is integrable and agrees with the limit
   of compact-window traces.
+
+For an argument independent of RH, the boundary choice and the signed
+tail in the nonattained case remain open.
+[Remaining estimate](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#when-no-boundary-point-is-singular)
 
 ### Parallel Lean composition for exterior zeros
 
