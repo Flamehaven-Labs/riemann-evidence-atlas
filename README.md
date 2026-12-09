@@ -7,6 +7,7 @@
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Software v0.4.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24997196.svg)](https://doi.org/10.5281/zenodo.24997196)
 
 **After a proof passes Lean, what can the next researcher do with it?**
 
@@ -15,6 +16,8 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 **Riemann Evidence Atlas** is an independent research project from **Flamehaven Lab**. We read selected steps in Alpöge’s formal proof alongside Masullo’s separate trace-formula approach to Hecke GRH. The comparison gives us places to ask testable questions about hypotheses, cutoffs and proof reuse. We publish the exact statements, source revisions, commands and outcomes so you can examine a step or try it on a problem of your own. [Research principles](docs/RESEARCH_PRINCIPLES.md) · [After the Proof](docs/writing/after-the-proof/README.md)
 
 **Start with a question** · [Does changing the cutoff change the limit?](#one-integral-two-cutoff-limits) · [Can I reuse a Lean theorem from another project?](#when-a-lean-theorem-becomes-a-dependency) · [Where can I contribute?](#work-with-us)
+
+**Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0 [10.5281/zenodo.24997190](https://doi.org/10.5281/zenodo.24997190)
 
 ## One integral, two cutoff limits
 
