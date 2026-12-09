@@ -29,6 +29,8 @@ Transfer to the weighted quotient trace remains open.
 - **Paper 1.2.1** presents the derivation, the error bounds, and the scope of the comparison. [Read the PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [LaTeX source](docs/papers/s-local-cutoffs/s-local-cutoffs.tex)
 - **Software v0.4.1** contains the calculation and its saved certificates. GitHub Actions reproduced both certificates and checked the manuscript files. [Download the release](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.1) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
 
+**Zenodo records** · [Cutoff preprint 1.2.1](https://zenodo.org/records/24997096) · [Atlas software v0.4.1](https://zenodo.org/records/24997196) · [Lean proof reuse preprint 1.0](https://zenodo.org/records/24997190)
+
 ### Reproduce the cutoff result
 
 Run this from a checkout of tag `v0.4.1` with `uv`. Use a new output filename.

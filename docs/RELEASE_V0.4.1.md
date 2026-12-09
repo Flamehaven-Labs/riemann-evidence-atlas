@@ -19,10 +19,12 @@ the manuscript checksums. [Reference certificate](masullo/s-local-equal-ratio-en
 
 ## Archiving and citation
 
-The paper and the software are separate citation targets for Zenodo.
-Cite manuscript **1.2.1** for the cutoff result and software **v0.4.1**
-for the implementation and reproducible certificates. The software tag
-resolves to `2a44d60bcc870130ee4fcc5bae4122da8780300c`.
+Three separate Zenodo records are available.
+
+- **Paper 01, manuscript 1.2.1** gives the cutoff result and the analytic error bounds. [Zenodo preprint](https://zenodo.org/records/24997096)
+- **Atlas software v0.4.1** archives the exact tagged source at `2a44d60bcc870130ee4fcc5bae4122da8780300c`. [Zenodo software](https://zenodo.org/records/24997196)
+- **Paper 02, preprint 1.0** documents two cases of cross-repository Lean proof reuse using the archived evidence. It is a companion publication. [Zenodo preprint](https://zenodo.org/records/24997190)
+
 [Manuscript bundle](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.4.1/paper-01-v1.2.1.zip) ·
 [Tagged source](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/tree/v0.4.1) ·
 [Numerical replay evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.4.1/research-model-evidence.zip) ·
