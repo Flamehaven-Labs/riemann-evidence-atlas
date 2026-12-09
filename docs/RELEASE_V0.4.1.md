@@ -14,7 +14,21 @@ the separate 598-kernel certificate using the refined driver. Each
 generated JSON is compared with its own recorded bytes. CI also verifies
 the manuscript checksums. [Reference certificate](masullo/s-local-equal-ratio-enclosure.json) ·
 [Refined certificate](masullo/s-local-equal-ratio-refined-enclosure.json) ·
-[Workflow](../.github/workflows/checks.yml)
+[Workflow](../.github/workflows/checks.yml) ·
+[Six passing jobs for v0.4.1](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
+
+## Archiving and citation
+
+The paper and the software are separate citation targets for Zenodo.
+Cite manuscript **1.2.1** for the cutoff result and software **v0.4.1**
+for the implementation and reproducible certificates. The software tag
+resolves to `2a44d60bcc870130ee4fcc5bae4122da8780300c`.
+[Manuscript bundle](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.4.1/paper-01-v1.2.1.zip) ·
+[Tagged source](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/tree/v0.4.1) ·
+[Numerical replay evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.4.1/research-model-evidence.zip) ·
+[Lean replay evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.4.1/lean-replay-evidence.zip)
+
+## Research scope
 
 The signed Euler limit and both trace identifications remain open.
 The recorded positive-ray Lean application is conditional, and the

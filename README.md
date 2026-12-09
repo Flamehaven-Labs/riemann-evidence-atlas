@@ -8,24 +8,43 @@
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-**Trace Lean proof dependencies, reproduce exact numerical bounds, and document where mathematical arguments remain open.**
+**Reproduce certified bounds and follow individual Lean proof steps in research on the Riemann hypothesis and trace formulas.**
 
 Atlas studies individual steps in Alpöge’s Lean formalization of the Riemann hypothesis and Masullo’s separate trace-formula approach to Hecke GRH. It records the exact claims a calculation or proof check supports, from fixed Landau tail integrals to a conditional theorem about exterior zeros over the rationals.
 
-**Start here** · [Documentation index](docs/README.md) · [After the Proof](docs/writing/after-the-proof/README.md) · [PDF](docs/writing/after-the-proof/after-the-proof.pdf) · [Research case study](docs/RESEARCH_CASE_STUDY.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+**Start here** · [Read the paper](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Reproduce the calculation](#reproduce-the-cutoff-result) · [Browse the evidence](docs/README.md) · [Download v0.4.1](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.1)
 
 [Mathematical findings](#mathematical-findings-and-proof-work) · [Research principles](docs/RESEARCH_PRINCIPLES.md) · [Connection to Navier–Stokes](#connection-to-navierstokes-research)
 
-## Research paper
+## One integral, two cutoff limits
 
-**Cutoff Dependence in an Unfolded S-Local Trace Model** · Manuscript 1.2.1.
-The quadratic cutoff schedule tends to zero. The balanced limit lies in
-\((7.877108,7.942102)\), certified by 598-kernel ball quadrature with
-explicit tail and endpoint bounds. The comparison concerns the unfolded
-Fourier model. [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) ·
-[LaTeX](docs/papers/s-local-cutoffs/s-local-cutoffs.tex) ·
+What happens when two cutoffs in the same Fourier integral go to infinity
+at different rates? For the test function in the paper, the quadratic
+schedule has limit **zero**. The balanced schedule has a limit strictly
+between **7.877108 and 7.942102**. Controlling the omitted series and endpoint
+regions tightened the reported enclosure by about **161×** at the same
+106-bit working precision. The result concerns the unfolded Fourier model.
+Transfer to the weighted quotient trace remains open.
+
+- **Paper 1.2.1** presents the derivation, the error bounds, and the scope of the comparison. [Read the PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [LaTeX source](docs/papers/s-local-cutoffs/s-local-cutoffs.tex)
+- **Software v0.4.1** contains the calculation and its saved certificates. GitHub Actions reproduced both certificates and checked the manuscript files. [Download the release](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.1) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
+
+### Reproduce the cutoff result
+
+Run this from a checkout of tag `v0.4.1` with `uv`. Use a new output filename.
+
+~~~sh
+uv run --no-project --python 3.14 --with python-flint==0.9.0 python tools/s_local_equal_ratio.py --refined --report refined-replay.json
+git diff --no-index -- docs/masullo/s-local-equal-ratio-refined-enclosure.json refined-replay.json
+~~~
+
+An empty diff means the certificate matches the release copy byte for byte.
+The replay guide also gives the command for the original 306-kernel run.
 [Reproduction guide](docs/papers/s-local-cutoffs/README.md) ·
-[v0.4.1 release notes](docs/RELEASE_V0.4.1.md)
+[Release notes](docs/RELEASE_V0.4.1.md) ·
+[Research case study](docs/RESEARCH_CASE_STUDY.md) ·
+[After the Proof](docs/writing/after-the-proof/README.md) ·
+[Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 **v0.4.0 research checkpoint.** For the fixed real-place Step III model,
 Atlas establishes an exact support criterion for the projected space and
@@ -109,7 +128,7 @@ Atlas adapts two MIT-licensed arithmetic and reporting modules from Navier–Sto
 | Landau tail integrals | Lean proves the exact value and rational enclosure for two fixed cases. The second case’s close threshold is undecided at 128 bits, certified at 256 bits, and covered by the real-integral proof. | [First case](docs/P3_LANDAU_TAIL.md) · [Second case](docs/LANDAU_SECOND_CASE.md) |
 | An assumption in the RH reflection step | For $\operatorname{Re}s<2$, the cosine factor vanishes exactly at $0,-2,-4,\ldots$. It is nonzero on $0<\operatorname{Re}s<2$ and vanishes at $s=2$. The full reflection step uses $\operatorname{Re}s<1/2$ to apply right-half-plane nonvanishing. | [Cosine factor analysis](docs/RH_REFLECTION_COS.md) |
 | Coalescing modes in a weighted space | At fixed positive strip width, the two-mode limit retains a term proportional to the derivative of the Mellin multiplier. The limiting local matrix has a nontrivial Jordan block when that derivative is nonzero. | [Positive-width limit](docs/masullo/POSITIVE_STRIP_GRAM.md) · [Mode confluence](docs/masullo/MODE_CONFLUENCE.md) |
-| Cutoff dependence and loss of regularity | In NR-01, the unfolded two-sided model adds a lower-frequency cutoff absent from the printed Step II mask. The quadratic schedule has limit $0$ and the balanced limit lies in $(2.68,13.14)$. NR-02 gives a separate example of a product-norm frequency cutoff leaving Schwartz–Bruhat space. | [Negative results](docs/masullo/NEGATIVE_RESULT_REGISTER.md) |
+| Cutoff dependence and loss of regularity | In NR-01, the unfolded two-sided model adds a lower-frequency cutoff absent from the printed Step II mask. The quadratic schedule has limit $0$ and the refined balanced enclosure is $(7.877108,7.942102)$. NR-02 gives a separate example of a product-norm frequency cutoff leaving Schwartz–Bruhat space. | [Negative results](docs/masullo/NEGATIVE_RESULT_REGISTER.md) · [Refined certificate](docs/masullo/s-local-equal-ratio-refined-enclosure.json) |
 | Weighted quotient trace | At fixed real-place cutoffs the orbit sum of the displayed Step II kernel equals the ambient trace. Its difference from the weighted compression trace is a scalar correction whose value is open. | [Fixed-cutoff comparison](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md) |
 | Reflected Mellin singularities | Two reflected zeros give nonzero logarithmic branches for the fixed projected numerator. The location of the leftmost singularity and the hypotheses needed to infer signed divergence remain open. | [Branch certificates](docs/masullo/S_LOCAL_REFLECTED_BRANCH.md) · [Leftmost boundary analysis](docs/masullo/S_LOCAL_LEFTMOST_SINGULARITY.md) |
 | Rational exterior-zero theorem | Atlas matched the archived Dirichlet nonvanishing premise and compiled its conditional application to the upstream theorem in Colab. The compact edition is the selected proof source for the open direct composition. | [Lean declaration](docs/evidence/rational-exterior/ConditionalApplication.lean) · [Replay and next composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
