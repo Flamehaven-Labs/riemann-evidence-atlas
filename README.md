@@ -8,13 +8,13 @@
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-**Reproduce certified bounds and follow individual Lean proof steps in research on the Riemann hypothesis and trace formulas.**
+**After a proof passes Lean, what can the next researcher do with it?**
 
-Atlas studies individual steps in Alpöge’s Lean formalization of the Riemann hypothesis and Masullo’s separate trace-formula approach to Hecke GRH. It records the exact claims a calculation or proof check supports, from fixed Landau tail integrals to a conditional theorem about exterior zeros over the rationals.
+Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean FRO and the Mathlib Initiative checked that the formal theorem stated the intended result and that independent checkers accepted the proof. A reader now faces a different question. Which idea does the work, which hypothesis makes it work, and can that step help with another problem? The size of a formal development can make those questions hard to answer even when the proof is available to check. [Alpöge’s account](https://alpo.ge/remark.pdf) · [Joint verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-**Start here** · [Read the paper](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Reproduce the calculation](#reproduce-the-cutoff-result) · [Browse the evidence](docs/README.md) · [Download v0.4.1](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.1)
+**Riemann Evidence Atlas** is an independent research project from **Flamehaven Lab**. We read selected steps in Alpöge’s formal proof alongside Masullo’s separate trace-formula approach to Hecke GRH. The comparison gives us places to ask testable questions about hypotheses, cutoffs and proof reuse. We publish the exact statements, source revisions, commands and outcomes so you can examine a step or try it on a problem of your own. [Research principles](docs/RESEARCH_PRINCIPLES.md) · [After the Proof](docs/writing/after-the-proof/README.md)
 
-[Mathematical findings](#mathematical-findings-and-proof-work) · [Research principles](docs/RESEARCH_PRINCIPLES.md) · [Connection to Navier–Stokes](#connection-to-navierstokes-research)
+**Start with a question** · [Does changing the cutoff change the limit?](#one-integral-two-cutoff-limits) · [Can I reuse a Lean theorem from another project?](#when-a-lean-theorem-becomes-a-dependency) · [Where can I contribute?](#work-with-us)
 
 ## One integral, two cutoff limits
 
@@ -26,12 +26,25 @@ regions tightened the reported enclosure by about **161×** at the same
 106-bit working precision. The result concerns the unfolded Fourier model.
 Transfer to the weighted quotient trace remains open.
 
-- **Paper 1.2.1** presents the derivation, the error bounds, and the scope of the comparison. [Read the PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [LaTeX source](docs/papers/s-local-cutoffs/s-local-cutoffs.tex)
-- **Software v0.4.1** contains the calculation and its saved certificates. GitHub Actions reproduced both certificates and checked the manuscript files. [Download the release](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.4.1) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
+If your argument relies on a joint limit, the example gives you a concrete test. Identify the cutoff schedule your proof actually uses and ask whether its error bound is uniform in the ratio of the cutoffs. Paper 01 shows where the two schedules separate and how to certify that separation. [Paper 01 on Zenodo](https://zenodo.org/records/24997096) · [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Refined certificate](docs/masullo/s-local-equal-ratio-refined-enclosure.json)
 
-**Zenodo records** · [Cutoff preprint 1.2.1](https://zenodo.org/records/24997096) · [Atlas software v0.4.1](https://zenodo.org/records/24997196) · [Lean proof reuse preprint 1.0](https://zenodo.org/records/24997190)
+## When a Lean theorem becomes a dependency
 
-### Reproduce the cutoff result
+We needed a trace formula for a weighted compression at a fixed cutoff. An upstream Lean theorem supplied it under explicit analytic assumptions. The proof still had to identify two representations of the operator and transport the trace across that equality. The paper shows the adapter and the Colab receipt. A second application compiled with Dirichlet nonvanishing supplied as a hypothesis. Feeding the actual compact Alpöge proof into that application remains open. [Paper 02 on Zenodo](https://zenodo.org/records/24997190) · [Checked adapter](docs/evidence/AtlasRealProjectedKernel.lean) · [Conditional composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+
+For mathematicians using Lean, this is a worked example of comparing assumptions, proving the type correspondence and preserving the application. For AI researchers, the two cases give a small evaluation task with observable outcomes. Can a system find a suitable theorem, identify an unmet premise or an unavailable import, and produce an application that Lean accepts? The paper proposes controls. It reports the two proof applications and their execution records. [Paper 02 on Zenodo](https://zenodo.org/records/24997190)
+
+## Work with us
+
+We welcome independent reproductions, corrections and joint work. Three questions are ready for a focused contribution.
+
+- **Trace formulas and analysis.** Can you give a uniform bound for the projected trace comparison, or isolate a specific hypothesis that fails as the cutoffs grow? Begin with the fixed-cutoff operator and its open trace obligations. [Research checklist](docs/ROADMAP.md#next-research-question)
+- **Lean and theorem reuse.** Can you supply the compact nonvanishing theorem in a common build, or isolate the first import or type boundary with a smaller reproducible case? [Composition record and candidate](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
+- **Scientific computing and AI evaluation.** Can you reproduce the cutoff certificate in a clean environment, or test theorem retrieval and proof adaptation against the paper’s proposed controls? [Numerical replay](#reproduce-the-cutoff-result) · [Case study and controls](https://zenodo.org/records/24997190)
+
+Open a GitHub issue with the statement, source revision, or reproduction output you want to discuss. A counterexample or a well-localized failure is useful research evidence. [Discuss or collaborate](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/issues/new)
+
+## Reproduce the cutoff result
 
 Run this from a checkout of tag `v0.4.1` with `uv`. Use a new output filename.
 
@@ -40,13 +53,7 @@ uv run --no-project --python 3.14 --with python-flint==0.9.0 python tools/s_loca
 git diff --no-index -- docs/masullo/s-local-equal-ratio-refined-enclosure.json refined-replay.json
 ~~~
 
-An empty diff means the certificate matches the release copy byte for byte.
-The replay guide also gives the command for the original 306-kernel run.
-[Reproduction guide](docs/papers/s-local-cutoffs/README.md) ·
-[Release notes](docs/RELEASE_V0.4.1.md) ·
-[Research case study](docs/RESEARCH_CASE_STUDY.md) ·
-[After the Proof](docs/writing/after-the-proof/README.md) ·
-[Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+An empty diff means the certificate matches the release copy byte for byte. GitHub Actions reproduced both the 598-kernel refinement and the original 306-kernel calculation. The guide pins the inputs for each run. [Reproduction guide](docs/papers/s-local-cutoffs/README.md) · [Software on Zenodo](https://zenodo.org/records/24997196) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
 
 **v0.4.0 research checkpoint.** For the fixed real-place Step III model,
 Atlas establishes an exact support criterion for the projected space and
