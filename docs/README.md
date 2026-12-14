@@ -1,5 +1,7 @@
 # Atlas documentation index
 
+[v0.5.0](RELEASE_V0.5.0.md) covers the fixed comparison. Sharper bounds on the remaining global modes are needed. Keep the compressed trace separate.
+
 Start with the [roadmap checklist](ROADMAP.md#next-research-question). It owns
 the current research status. The [research log](RESEARCH_LOG.md) records dated
 results and the [research principles](RESEARCH_PRINCIPLES.md) explain when to

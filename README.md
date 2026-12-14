@@ -17,6 +17,8 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 
 **Start with a question** · [Does changing the cutoff change the limit?](#one-integral-two-cutoff-limits) · [Can I reuse a Lean theorem from another project?](#when-a-lean-theorem-becomes-a-dependency) · [Where can I contribute?](#work-with-us)
 
+**[v0.5.0 · Fixed cutoffs](docs/RELEASE_V0.5.0.md)** — Can one pair of Fourier modes determine the trace difference? The contribution from modes ±9 lies in [1.896243, 2.943187]. The remaining bounds still allow either sign for the full difference. [Derivation](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) · [Certificate](docs/masullo/s-local-spectral-trial.json)
+
 **Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
 
 [Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
@@ -149,7 +151,7 @@ Atlas adapts two MIT-licensed arithmetic and reporting modules from Navier–Sto
 | Reflected Mellin singularities | Two reflected zeros give nonzero logarithmic branches for the fixed projected numerator. The location of the leftmost singularity and the hypotheses needed to infer signed divergence remain open. | [Branch certificates](docs/masullo/S_LOCAL_REFLECTED_BRANCH.md) · [Leftmost boundary analysis](docs/masullo/S_LOCAL_LEFTMOST_SINGULARITY.md) |
 | Rational exterior-zero theorem | Atlas matched the archived Dirichlet nonvanishing premise and compiled its conditional application to the upstream theorem in Colab. The compact edition is the selected proof source for the open direct composition. | [Lean declaration](docs/evidence/rational-exterior/ConditionalApplication.lean) · [Replay and next composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md) |
 
-The Lean CI job replays the baseline, 28 model declarations, and two
+The Lean CI job replays the baseline, 45 model declarations, and two
 factorization-obstruction declarations with Lean 4.33.1. The research-model job
 replays the interval certificates and numerical notebook cells. Archived Lean
 4.36.0 Colab runs cover the conditional rational exterior-zero application and

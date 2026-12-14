@@ -1,0 +1,22 @@
+{
+  "absolute_tail_for_direct_series": {
+    "1024": 759,
+    "256": 6069,
+    "64": 29336
+  },
+  "direct_difference_interval": [
+    -22966,
+    22966
+  ],
+  "fourier_l1_upper": 5028,
+  "g1_sha256": "a3ec4fc5e93c99937315a55144822c477f4a4d7f2d35869b7d2ccb07cdb086c0",
+  "global_absolute_upper": 15393,
+  "head_max_abs_index": 168,
+  "kernel_derivative_l2_upper": 57068,
+  "kernel_l2_upper": 412,
+  "kernel_second_derivative_l2_upper": 16444798,
+  "local_absolute_upper": 7573,
+  "precision_bits": 106,
+  "python_flint": "0.9.0",
+  "sign": "UNRESOLVED"
+}

@@ -71,14 +71,23 @@ jobs:
           python -E -S tools/verify_research_models.py --output outputs/model-repeat.json
           cmp "$ATLAS_REPLAY_OUTPUT/numerical-models.json" outputs/model-repeat.json
           sha256sum "$ATLAS_REPLAY_OUTPUT/numerical-models.json" > "$ATLAS_REPLAY_OUTPUT/receipt-sha256.txt"
-      - name: Replay reflected-branch and zero-window interval certificates
+      - name: Replay exact two-place insertion arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -E -S tools/s_local_odd_dilations.py > outputs/ci/models/odd-dilations.json
+          cmp docs/masullo/s-local-odd-dilations-replay.json outputs/ci/models/odd-dilations.json
+          sha256sum tools/s_local_odd_dilations.py docs/masullo/s-local-odd-dilations-replay.json \
+            > outputs/ci/models/odd-dilations-input-sha256.txt
+      - name: Replay trace, reflected-branch and zero-window interval certificates
         shell: bash
         run: |
           set -euo pipefail
           evidence=outputs/ci/models/arb
           mkdir -p "$evidence"
           python -m pip install python-flint==0.9.0 2>&1 | tee "$evidence/setup.log"
-          sha256sum tools/s_local_{projection_energy,reflected_factors,reflected_pairing,remainder_branch,zeta_window}.py \
+          sha256sum tools/s_local_{direct_trace,spectral_trial,projection_energy,reflected_factors,reflected_pairing,remainder_branch,zeta_window}.py \
+            docs/masullo/s-local-{direct-trace,spectral-trial}.json tests/lean/E2AGeometricTraceTest.lean \
             > "$evidence/input-sha256.txt"
           replay() {
             local record="$1"
@@ -86,6 +95,8 @@ jobs:
             python "$@" > "$evidence/$record.json" 2> >(tee "$evidence/$record.stderr" >&2)
             cmp "docs/masullo/$record.json" "$evidence/$record.json"
           }
+          replay s-local-direct-trace tools/s_local_direct_trace.py
+          replay s-local-spectral-trial tools/s_local_spectral_trial.py
           replay s-local-projection-energy tools/s_local_projection_energy.py
           replay s-local-projection-energy-160 tools/s_local_projection_energy.py --precision 160 --cutoff 256 --subdivisions 2
           replay s-local-reflected-factors tools/s_local_reflected_factors.py

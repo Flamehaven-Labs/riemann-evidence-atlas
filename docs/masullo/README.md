@@ -2,6 +2,8 @@
 
 ## Current work
 
+- [Ninth harmonic](S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) bounds one pair and leaves the full sign open. [Replay intervals](s-local-spectral-trial.json)
+
 - [Step III at fixed cutoffs](S_LOCAL_STEP_III_FIXED_CUTOFF.md) gives the
   real-place operator obstruction and the remaining trace transfer.
 - [Reflected logarithmic branch](S_LOCAL_REFLECTED_BRANCH.md) gives the

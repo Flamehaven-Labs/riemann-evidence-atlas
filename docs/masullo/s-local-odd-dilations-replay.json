@@ -1,0 +1,45 @@
+{
+  "arithmetic": "fractions.Fraction",
+  "checks": {
+    "dyadic_fold": 320,
+    "observed_column": 320,
+    "sieve_centering": 1600
+  },
+  "observer_interval": [
+    "1/5",
+    "5"
+  ],
+  "outside_s_prime_sets": [
+    [],
+    [
+      3
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      3,
+      5,
+      7
+    ],
+    [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19
+    ]
+  ],
+  "profile": "(r-1)*(4-r) for 1 < r < 4, zero elsewhere",
+  "profile_integral": "9/2",
+  "radii": {
+    "denominator": 64,
+    "first_numerator": 1,
+    "last_numerator": 320
+  },
+  "status": "PASS",
+  "total_checks": 2240
+}

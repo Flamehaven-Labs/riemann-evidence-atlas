@@ -478,6 +478,41 @@ to §12.4 would require an estimate for the summed diagonal or
 trace-class operators with the cutoff already applied.
 [Global-to-local comparison, Issue #7353](https://github.com/mccorvie/riemann-masullo/issues/7353)
 
+### What the printed restriction determines
+
+On the rational real-place core with the finite ball factors, the
+restriction in (11.3.1.1) and pp. 492–493 has Mellin multiplier $p_E(s)$.
+Represent $J_E f$ and $Jf$ in the log chart by multiplication by
+$e^{t/2}$ after putting $r=e^t$. The restriction is then $L_E$, with
+coefficient $\mu(d)/\sqrt d$ for each dilation by $d$ in its expansion.
+Inserting it on the output of $Q_g$ before spatial multiplication,
+and commuting it with the uncut convolution $A_k$, gives precisely
+$CL_EQ_g$ on that core and by bounded extension for each finite $E$.
+
+Equation (11.3.1.4), p. 494, uses successive differences of stratum
+indicators on the **ideles** and calls for lifts from the successive
+Paley–Wiener subquotients. Multiplication by a stratum indicator on a
+global idele class requires a lift: for nonempty $E$, a representative
+with unit components in $E$ and its rational multiple by $q\in E$
+have the same class and different indicator values. Section 12.3,
+p. 514, does not specify the lift or place the restriction between
+$Q_g$ and the spatial cutoff. The local action in (12.4.1.8)–(12.4.1.10)
+also has a Fourier gate. The proof on p. 520 compares integrated,
+smoothed diagonals. The core restriction identity leaves that operator
+and trace identification open.
+
+The support of the fixed test contains norm $2$, so the requirement
+$|K|\subset(1/T,T)$ and $T<N(\mathfrak p_v)$ outside $S$ on p. 520
+forces $2\in S$. The minimal admissible choice over $\mathbb Q$ is
+$S=\{\infty,2\}$. The outside-$S$ arithmetic product therefore
+excludes the factor $1-2^{-s}$ that appears in the real-place prime
+prefix for $X\ge2$. Changing this one factor leaves the two-place
+kernel, its Fourier gate and the Haar normalization to be accounted for.
+[Manuscript, pp. 492–494](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=492) ·
+[Local cutoff, pp. 514–517](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=514) ·
+[Global comparison, p. 520](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=520) ·
+[Fixed test and its prime term](GEOMETRIC_TRACE_COMPARISON.md#a-test-with-two-vanishing-moments-and-a-nonzero-prime-term)
+
 ## Projected kernel at the real place
 
 On $V_{\infty,Y}$, flat Fourier inversion and $w\ge 1$ give continuous
@@ -679,12 +714,51 @@ so $\beta_E\to0$.
 ### First obstruction for the global input projection
 
 The preceding uniform estimate is for the centered source columns.
-Post-cutoff removal on the actual global operator is stationary:
-$\chi L_E C Q_g=CQ_g$ once all primes up to $b/a$ are in $E$.
-Pre-cutoff removal instead gives the exact candidate $C L_E Q_g$,
+For removal after the compact spatial cutoff, write $a$ for the lower
+radius of the support of the observer $\chi$ and $b$ for the upper
+radius of the support of $M$. Expanding the finite product gives
+$$
+\chi L_E C Q_g
+=\sum_{\substack{d\le b/a\\d\mid\prod_{p\in E}p}}
+\frac{\mu(d)}{\sqrt d}\,\chi\tau_{-\log d} C Q_g.
+$$
+This operator is stationary once $E$ contains all primes up to $b/a$.
+Its constant value retains the small squarefree dilates.
+
+For the fixed compact mask $m_c$ and $\chi=1$ on its support, the
+stationary operator differs from $CQ_g$. At $r=3/2$ its difference
+from $CQ_g$ on a core input $G$ has just the term
+$-2^{-1/2}(CQ_gG)(\log 3)$, since $dr>4$ for $d\ge3$. Take $G$
+to be the half-density theta profile of an even Schwartz $f$.
+Construct its Fourier profile $b(u)$ for $u>0$ by starting with
+$k(\log(3u))$ and subtracting its integral times a mass-one smooth
+bump supported in $(1/8,1/4)$. Extend evenly. The resulting $b$
+vanishes at zero, has zero integral, and is supported inside the
+level $Y=4$. On the support of $k(v)$, $e^v/3$ lies in
+$[2e^{-1/4}/3,2e^{1/4}/3]$, and $je^v/3$ is strictly above that
+interval for $j\ge2$, since $e^{1/2}<2$. Poisson summation and the
+two origin conditions give
+$$
+(A_kG)(\log 3)
+=\int k(v)(3e^{-v})^{-1/2}\sum_{j\ge1} b(je^v/3)\,dv
+=\int (3e^{-v})^{-1/2} k(v)^2\,dv>0.
+$$
+Here $Q_gG=G$ and $m_c(3)>0$. Continuity gives the difference
+on an open interval, hence also in the Hilbert space.
+
+Removal before the spatial cutoff gives $C L_E Q_g$,
 since $L_E$ commutes with $A_k$. Its trace terms are
 $a_{E,n}^{g}=\ell_n(L_E Q_g u_n)$.
-Their convergence follows on genuine global source inputs $JF$
+The exact difference of these two trace-class operators is
+$C L_E Q_g-\chi L_E C Q_g=\chi[M,L_E]A_kQ_g$,
+where $[M,L_E]=ML_E-L_EM$ and $\chi M=M$. In particular the
+[RH-based subsequence divergence](S_LOCAL_LEFTMOST_SINGULARITY.md#using-the-external-riemann-hypothesis)
+of the pre-cutoff trace also holds for the trace of this commutator:
+the post-cutoff trace is eventually constant. This rules out moving
+the Euler removal across the spatial cutoff with a vanishing trace
+error in the fixed real-place model.
+
+The row convergence follows on genuine global source inputs $JF$
 before projection by local uniform convergence on the row annulus.
 There is a trace-class candidate for their limit,
 $B_{\rm dual}=\sum_n u_n\otimes(\Lambda_n Q_g)$.
@@ -2027,6 +2101,745 @@ For each $\epsilon>0$ this is the compact-window argument, with the
 restricted spatial mask. This limiting diagonal calculation leaves
 trace-class convergence of the unrestricted upper-only operator open.
 
+## Transporting the two-place cutoffs and diagonal
+
+Fix $S=\{\infty,2\}$, the trivial angular type, $Y=4$, and the smooth
+masks and test above. There are two source operations at issue.
+The insertion of finite ball factors in (2.1.4.5) acts on test
+functions. Proposition 12.2.2.2, (12.2.2.2)–(12.2.2.7), lifts an
+already specified quotient kernel using an indentation and integrates
+its orbit diagonal. Equations (12.4.1.8)–(12.4.1.12) supply the additive
+cutoff kernel and its orbit sum. Section 12.3 does not specify a lift
+of the projected global kernel that identifies these operations.
+[Manuscript, pp. 72, 508 and 514–517](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=508)
+
+### Insertion and the two mask errors
+
+Use the positive-radius $dr$ chart with normalized angular Haar as
+above. Ball factors outside $S$ restrict rational summation to
+$\mathbb Z[1/2]\setminus\{0\}$. Its nonzero elements decompose uniquely
+as $n\xi$, with $n$ a positive odd integer and $\xi\in\{\pm2^j\}$.
+Absorbing the real signs into the local theta profile $f$ gives
+$J_o f(r)=\sum_{n\ {\rm odd}} f(nr)$, independently of the local tensor
+presentation. Write $\nu(f)=\int_0^\infty f(r)\,dr$ and
+$J_o^\circ f=J_o f-\nu(f)/(2r)$. The factor $1/2$ is the spacing
+of the odd integers; the angular Haar normalization is unchanged.
+For an outside-$S$ prime set $E$ the restriction replaces the sum by
+the terms coprime to $\prod_{p\in E}p$ and the subtracted term by
+$\beta_E\nu(f)/(2r)$, where $\beta_E=\prod_{p\in E}(1-p^{-1})$.
+Equivalently this is $L_E J_o^\circ$ with $L_E=\prod_{p\in E}(I-D_p)$
+and $D_pf(r)=f(pr)$ in radius coordinates.
+
+On the profiles $Ta$ for $a$ even Schwartz, let
+$\mathcal F_S=T C_{\mathbb R}T^{-1}$ with $C_{\mathbb R}$ the even real
+Fourier transform, and let $I f(r)=r^{-1}f(1/r)$. Then
+$J_o^\circ\mathcal F_S=I J_o^\circ$. Indeed $J_o T$ sums over all positive
+integers and $\nu(Ta)=2\nu(a)$. The real Poisson formula for $a$ sends
+$\sum_{n\ge1}a(nr)-\nu(a)/r$ to the corresponding centered sum for
+$C_{\mathbb R}a$ by $I$, including both origin terms. This calculation
+also covers a change of additive mean by a mask. Multiplication by
+either smooth mask preserves $T$ of the even Schwartz space, by the
+finite-shell formula for $T^{-1}M_qT$ above, applied to the relevant
+mask. The centered insertion commutes with $A_k$ by a change of
+variables in $\nu$ and the dilation sum.
+
+For a mask $b$ define $S_b=J_o^\circ M_b-M_bJ_o^\circ$. On these profiles,
+$$
+S_b f(r)=\sum_{n\ {\rm odd}}[b(nr)-b(r)]f(nr)
+             -\frac{\nu(bf)-b(r)\nu(f)}{2r}.
+$$
+Write $\check q(r)=q(1/r)$ and $B_S=M A_kK_q$ with $M=M_m$. The
+inversion identity and $K_q=\mathcal F_S^{-1}M_q\mathcal F_S$ give
+$$
+J_o^\circ K_q-M_{\check q}J_o^\circ=I S_q\mathcal F_S,\qquad
+J_o^\circ B_S-M A_kM_{\check q}J_o^\circ
+ =S_m A_kK_q+M A_k I S_q\mathcal F_S.
+$$
+These are identities on source profiles. They require no bounded
+extension of $J_o^\circ$ to the full weighted Hilbert space. The two
+terms locate the spatial and Fourier errors before any diagonal
+integration. With finite Euler restriction on the output the
+right-hand side is multiplied by $L_E$; comparing instead with
+$M A_kM_{\check q}L_EJ_o^\circ$ further adds
+$[L_E,M] A_kM_{\check q}J_o^\circ+
+ M A_k[L_E,M_{\check q}]J_o^\circ$. This follows by commuting $L_E$
+through $A_k$ and keeping its order relative to both masks.
+
+Both source mask errors occur for these cutoffs. Take a smooth
+even profile $g$ with zero positive-ray integral and positive-ray
+support a proper compact subset of $(15/4,4)$, with $g$ nonzero
+near $39/10$. It is the profile of $g\otimes\mathbf1_U$ using the
+even real extension in this tensor. For $5/4<r<4/3$ only the odd
+integer $3$ can hit this support. For $b=q$ or $b=m_c$, $b(r)=1$
+and $b(3r)=q(3r)<1$. Thus
+$S_b g(r)=(q(3r)-1)g(3r)-\nu(bg)/(2r)$.
+If this vanished on the whole interval, a point outside the support
+would force $\nu(bg)=0$, contradicting the nonzero first term near
+$r=13/10$. Taking $f=\mathcal F_S g$ makes this a Fourier-gate witness
+on the fixed PW core: the source Fourier tensor $g\otimes\mathbf1_U$
+has product-norm support below $4$ and satisfies both origin
+conditions. Separate nonzero operator errors leave their signed
+integrated sum to be determined. The source-profile calculation is
+the rational two-place case of the transport equations discussed
+in the upstream candidate.
+[Semilocal cutoff transport, PR #7882](https://github.com/mccorvie/riemann-masullo/pull/7882)
+
+### The quotient diagonal and the finite-prime correction
+
+For the compact-log mask $m_c$, write $B_S=C_mK_q$ with
+$C_m=M_{m_c}A_k$. The compact-log Fourier expansion gives smooth
+columns $u_n$ on one compact annulus and functionals $\ell_n$ on
+$H=L^2(w(r)dr)$. The column seminorms grow polynomially and
+$\|\ell_n\|_{H^*}$ decays faster than every power. Each $u_n$ lifts
+to the even radial function $u_n(|x|)\mathbf1_U(z)$, extended by
+zero at the real origin. This has fixed finite-place support away
+from zero and is flat along the real origin, as required by
+$\mathcal S_{00}$ in Remark 7.2.1.3. The resulting nuclear series
+with rows $\ell_nK_qP$ factors $B_SP$ through the inclusion of the
+stated small theta image into $H$, as required by Lemma C.3.2.2.
+The same construction with rows $\ell_nK_q$ factors $B_S$.
+[Manuscript, pp. 335, 515 and 695](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=335)
+
+For the projected trace, the row Riesz vectors for $\ell_nK_qP$
+lie in $\operatorname{ran}P$. They have continuous representatives
+on compact positive intervals. In fact an unfolded band-limited profile
+$v$ equals its convolution with a Schwartz function whose Fourier
+transform is one on the band. Weighted Cauchy–Schwarz against that
+convolution gives $|v(x)|\ll_Y\|v\|_H(1+|x|)^{-\alpha}$, since
+$w(y)^{-1}\ll (1+|y|)^{-2\alpha}$ on the even line. The dyadic fold
+$Tv$ thus converges locally uniformly on the positive ray, with an
+evaluation bound there controlled by $\|Tv\|_H$, by boundedness of
+$T^{-1}$. The rapid row bounds give a continuous, locally normally
+convergent kernel for $B_SP$. Its diagonal is integrable by the
+nuclear series. In the normalized quotient Haar chart $dr/r$ the
+kernel has the extra factor $\sqrt{rs}$ relative to its $ds$ kernel
+in the $dr$ chart, so the two diagonal integrals agree. Proposition
+12.2.2.2 therefore lifts this specified projected trace by its
+indentation. Meanwhile the literal Step II orbit sum above
+integrates to $\operatorname{Tr} B_S$. With $P^\perp=I_H-P$ the exact
+correction from the literal integral to the projected trace is
+$-\operatorname{Tr}(P^\perp B_S P^\perp)$. The indentation identity
+here uses the quotient kernel of $B_SP$ and does not identify the
+printed Step II orbit terms with that lift.
+
+There is also a finite-prime trace identity with the local masks and
+input projection retained. Let $\chi$ be a compactly supported
+observer equal to one on the column annulus $[a,b]$ of $C_m$, with
+support of lower endpoint $a_\chi>0$. On compact columns only
+$n\le b/a_\chi$ can contribute to $\chi L_E J_o^\circ$. Once $E$
+contains every odd prime up to this bound, only $n=1$ survives.
+Consequently, for $R=P$ or $R=I_H$,
+$$
+\begin{aligned}
+\chi L_E J_o^\circ B_S R
+ &=B_SR-\frac{\beta_E}{2}(\chi/r)\otimes(\nu B_SR),\\
+\operatorname{Tr}(\chi L_E J_o^\circ B_SR)
+ &=\operatorname{Tr}(B_SR)
+   -\frac{\beta_E}{2}\nu\!\left(B_S R(\chi/r)\right).
+\end{aligned}
+$$
+Here the insertion is applied to the compact output columns; the
+exact identity extends in trace norm, with error $O(\beta_E)$.
+The divergence of the odd harmonic series implies $\beta_E\to0$
+under exhaustion. Thus the choice $R=I_H$ reaches the literal
+orbit integral and $R=P$ reaches the compressed diagonal. This
+gives a trace comparison for a specified placement of the insertion
+and both masks.
+
+For comparison, put $B_g^{\rm rad}=C_m M_{\check q}$ in this same
+radius chart. For each smooth PW core input $f$, the other order
+$B_g^{\rm rad}L_EJ_o^\circ f$ tends in $H$ to $B_g^{\rm rad}f$.
+Indeed the convolution uses a fixed input annulus and the odd
+sieve converges uniformly there by rapid decay at infinity.
+The centered term is $O(\beta_E)$ on that annulus. Hence the
+combined observed transport defect tends on this core to
+$C_m(K_q-M_{\check q})f$. It is nonzero even after combining
+the two mask errors. Use the core $f$ with $K_q f=f$ constructed
+below, and let $a_k>0$ be the lower endpoint of $\operatorname{supp}k$.
+On $1/4<r<e^{a_k}/4$ all arguments $e^{-v}r$ of the convolution
+are below $1/4$, where $\check q=0$. Thus $B_g^{\rm rad}f=0$ there.
+The function $A_k f$ is real analytic and its second derivative
+at zero is nonzero by the calculation below. Because $m_c>0$ on
+this interval, $B_S f$ is nonzero on some subinterval.
+
+For the two fixed limiting operators with the common input
+projection $P$, the signed scalar difference is
+$\operatorname{Tr}(C_m(K_q-M_{\check q})P)$. The core limit alone
+does not give trace convergence of the other ordered family.
+The global rows and a normalized lift are given below. The signed
+trace of the two fixed local operators and their identification with
+the manuscript's additive-cutoff comparison require separate arguments.
+
+For the printed upper-only mask $m_+$, there is a range obstruction
+to the same $\mathcal S_{00}$ factorization. A unit-averaged
+$\mathcal S_{00}$ tensor has finitely many dyadic shells away from
+zero and each real coefficient is flat at zero. Its local theta
+profile is therefore a finite sum of flat real dilates. Take a
+nonzero even smooth $h_0\ge0$ supported in $1<|\xi|<3/2$, and put
+$b=h_0''$, $f=C_{\mathbb R}b$. The unfolded Fourier profile of $f$
+in the local core is $b-\tfrac12 b(\cdot/2)$ since
+$T^{-1}f=f-f(2\cdot)$. It satisfies both origin conditions, and its
+folded support is below $3$. Thus $Pf=f$ and $K_qf=f$. Yet
+$$
+(M_{m_+}A_kK_qf)''(0)=6 M_h(-5/2) f''(0)\ne0
+$$
+by the real-place derivative calculation and the plateau of $m_+$.
+This output cannot lie in the proposed theta image; in particular the
+inclusion in the factorization on p. 515 fails for the literal
+upper-only action on this core. The integrable restricted-window
+diagonal proved above remains available for that mask.
+
+## The global diagonal on p. 520
+
+Let \(G=P^{\mathrm{geom}}_{1/2}\) on the global trivial angular component
+and write \(I-G=P^{\mathrm{spec}}_{1/2}\). The range of \(G\) is the
+weighted closure of the global theta image of test functions satisfying
+both origin conditions. Page 520 invokes the full geometric quotient
+kernel of Definition 10.4.3.7. Equation (10.4.3.48) identifies its
+weighted kernel after multiplying the output by a smooth spatial cutoff
+\(\rho\) with that of \(M_\rho A_k G\). The finite Paley–Wiener
+condenser \(Q_g\) is a separate right factor, with \(GQ_g=Q_g\).
+Definition 10.4.3.7 uses Sobolev order \(s\ge3\). The compactly
+localized row calculation below applies directly also at Atlas's
+order \(s=2\). In both cases \(0<\alpha<1/2\).
+[Manuscript, pp. 456, 473, 489 and 520](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=473)
+
+Use the half-twisted radius chart \(H_s=L^2(w_s(r)\,dr)\) with
+normalized angular mass one and
+\[
+w_s(r)=\max(r^{2\alpha},r^{-2\alpha})(1+\log^2 r)^{s/2},\qquad
+a_k(r,z)=\frac{k(\log(r/z))}{\sqrt{rz}}.
+\]
+The latter is the \(dz\)-kernel of \(A_k\) in this chart. With the
+inner product linear in its first argument, put
+\(b_r(z)=\overline{a_k(r,z)}/w_s(z)\). The actual compactly localized
+global projected row on radius inputs is
+\[
+(M_\rho A_kGf)(r)=\rho(r)\langle f,Gb_r\rangle_{H_s}.
+\]
+In the quotient Haar chart \(dz/z\) the kernel is
+\(\sqrt{rz}\,\rho(r)w_s(z)\overline{(Gb_r)(z)}\), with \(Gb_r\)
+interpreted in the weighted Hilbert space. For the kernel with a
+right Paley–Wiener condenser the corresponding row is \(Q_g b_r\).
+
+The compact-log expansion of \(C_\rho=M_\rho A_k\) gives an
+operator-norm summable nuclear series
+\(C_\rho f=\sum_n u_n\ell_n(f)\),
+\(\ell_n(f)=\int d_n(z)f(z)\,dz\), with smooth columns and rows
+supported on compact annuli. The column seminorms grow at most
+polynomially in \(n\), and the row seminorms decay faster than every
+power. Consequently the projected rows in the series are
+\[
+\ell_n^G=\ell_n G,\qquad
+\operatorname{Tr}(C_\rho G)=\sum_n\ell_n(G u_n).
+\]
+This is also the compactly localized smoothed quotient diagonal.
+On a compact annulus the transformed row
+\(w_s\,\overline{G(\overline{d_n}/w_s)}\) is locally \(L^2\)
+with rapid decay in \(n\) in that norm. Applying a quotient approximate
+identity in the two kernel variables is uniformly bounded in these
+local \(L^2\) norms. The column smoothing converges uniformly on the
+compact output window and the row smoothing converges in local
+\(L^2\). For pointwise diagonal regularity, choose multiplicative
+intervals shrinking in the radius coordinate and compact open
+neighborhoods shrinking in the angular factor. In the trivial
+angular component the averages reduce to one-dimensional averages.
+The localized \(L^2\) maximal inequality applied to the rows and
+the uniform column bounds give an integrable sum of diagonal
+majorants on the compact window. Lebesgue differentiation for each
+row then gives the smoothed diagonal almost everywhere with
+integral equal to the displayed trace.
+If the spatial cutoff is applied after smoothing,
+the same argument uses a slightly larger compact window for the
+columns and then multiplies by \(\rho\). The factor \(\sqrt{rz}\)
+on the diagonal changes \(dr/r\) to \(dr\).
+
+### Transport of the projected row on centered inputs
+
+For \(h=Ta\) with \(a\) even Schwartz, write \(J=J_o^\circ\).
+The centered odd insertion has the full global centered theta image
+\[
+Jh(r)=\sum_{n\ge1} a(nr)-\frac{\nu(a)}r,\qquad GJh=Jh.
+\]
+For the second identity, the centered sum for any even Schwartz \(a\)
+is bounded near zero by Poisson summation and is \(O(r^{-1})\) at
+infinity, hence lies in \(H_s\). Choose even smooth compactly supported
+\(b,c\) with \(b(0)=1\), \(c\) supported away from the origin and
+\(\nu(c)=1\). Subtract \(a(0)b(\cdot/\varepsilon)\) and correct the
+remaining integral by a multiple of \(R^{-1}c(\cdot/R)\).
+The coefficient of the second correction stays bounded as
+\(\varepsilon\downarrow0\). The two centered image norms tend to zero,
+by the weighted dilation estimate, with bounds
+\(O(\varepsilon^{1/2-\alpha}(1+|\log\varepsilon|)^{s/2})\) and
+\(O(R^{-1/2+\alpha}(1+\log R)^{s/2})\), respectively. These bounds
+follow by substituting \(r=\varepsilon x\) and \(r=Rx\) in the
+norms and using submultiplicativity of the exponential weight and
+the corresponding product bound for the logarithmic factor. The
+repaired real test function tensored with the full product of finite
+unit balls satisfies both global origin conditions. Closedness of
+\(\operatorname{ran}G\) gives the assertion.
+
+Changing variables \(z=nr\) in the odd sum gives the transported
+functional on the local radius profiles:
+\[
+\ell_n^G(Jh)=\Lambda_n(h),\qquad
+\Lambda_n(h)=\int_0^\infty
+\left[\sum_{j>0\ \mathrm{odd}}\frac{d_n(z/j)}j
+-\frac12\int_0^\infty d_n(r)\,\frac{dr}{r}\right]h(z)\,dz.
+\]
+The sum under the integral is finite for each \(z\).
+The change of variables is absolutely integrable: the source profile
+\(h=Ta\) is \(O(1+|\log z|)\) at zero and rapidly decreasing
+at infinity, and each \(d_n\) has compact annular support.
+The bracket is constant below that annulus. At infinity it is
+rapidly decreasing by applying Poisson summation to the odd mesh
+of the even extension of \(x\mapsto d_n(1/x)/x\), which is smooth
+and compactly supported away from zero. In the convention
+\(\widehat F(\tau)=\int_{\mathbb R}F(x)e^{-2\pi i x\tau}\,dx\),
+put \(F_n(x)=d_n(1/|x|)/|x|\) for \(x\ne0\) and \(F_n(0)=0\).
+The bracket equals
+\(\tfrac14\sum_{\ell\ne0}(-1)^\ell\widehat F_n(\ell z/2)\).
+Here \(\tfrac14\widehat F_n(0)=\tfrac12\int_0^\infty d_n(r)\,dr/r\).
+For \(z\ge1\), Fourier decay with any integer power \(N>1\)
+bounds the series by \(C_{N,n}z^{-N}\), with \(C_{N,n}\) rapidly
+decreasing in \(n\). Together with the constant formula near zero
+and the finite sum on the intermediate interval, this gives rapid
+decay of \(\|\Lambda_n\|_{H_s^*}\) in \(n\).
+
+In particular, retaining the two masks and testing their transport
+against the actual global row gives the signed pairings
+\[
+\begin{aligned}
+\ell_n^G(S_m A_k K_q h)
+ &=\Lambda_n(M_m A_k K_qh)-\ell_n^G(M_m J A_k K_q h),\\
+\ell_n^G(M_m A_k I S_q\mathcal F_Sh)
+ &=\ell_n^G(M_m A_k J K_q h)
+   -\ell_n^G(M_m A_k M_{\check q}J h).
+\end{aligned}
+\]
+The middle two terms cancel because the centered insertion commutes
+with \(A_k\). Thus the remaining row difference is
+\[
+\Lambda_n(B_Sh)-\ell_n^G(M_m A_kM_{\check q}Jh).
+\]
+This identity on the source core keeps \(G\) on the masked global
+input. In fact the reflected mask alone can leave the range of the
+full \(G\) on this core. To see this, take an interior zeta zero
+\(\rho_0\ne1\) of the strip, for example the certified critical-line
+zero used above. The continuous functional
+\[
+L_{\rho_0}(f)=\int_0^\infty f(r)r^{\rho_0-1}\,dr
+\]
+is the zeroth Mellin evaluation from the manuscript's description
+of the spectral dual, and annihilates \(\operatorname{ran}G\).
+Continuity in radius coordinates follows by Cauchy–Schwarz and
+\(|\Re\rho_0-1/2|<\alpha\).
+[Manuscript, p. 472, equation (10.4.3.39)](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=472)
+
+Choose an even smooth \(a\) with positive-ray support in
+\((4/15,1/2)\), integral \(\nu(a)=0\), and \(L_{\rho_0}(a)\ne0\).
+The difference of two unit-integral bumps about points with distinct
+values of \(r^{\rho_0-1}\) has these properties when their supports
+are small enough. For \(h=Ta\) the centered full insertion is
+\(\sum_{j\ge1}a(jr)\). On the support of \(\check q\), \(r>1/4\),
+so \(a(jr)=0\) for \(j\ge2\). The mask is one on the support of \(a\).
+It follows that \(M_{\check q}Jh=a\), and therefore
+\[
+G M_{\check q}Jh\ne M_{\check q}GJh .
+\]
+This witness is for the centered source core. It does not fix the
+source columns of the manuscript's additive-cutoff trace or
+determine the signed diagonal correction.
+
+### Continuous extension of the signed row
+
+Fix the compact mask $m=m_c$ and use the same order $s$ for both
+radius spaces. Write $C=C_m$, $B_S=CK_q$ and $B_g^{\rm rad}=CM_{\check q}$.
+Let $d_n^G=w_s\overline{G(\overline{d_n}/w_s)}$. Define
+$$
+\widetilde d_n(z)=\check q(z)\int d_n^G(r)m(r)a_k(r,z)\,dr .
+$$
+If the output support is in $[a,b]$ and $\operatorname{supp} k\subset[A,B]$,
+the new row is supported in $[ae^{-B},be^{-A}]$. For every integer
+$j\ge0$, weighted Cauchy–Schwarz and orthogonal contractivity give
+$$
+\|\partial_z^j\widetilde d_n\|_\infty
+\le \|\ell_n\|_{H_s^*}\sup_z
+\|m(\cdot)\partial_z^j[\check q(z)a_k(\cdot,z)]\|_{H_s}.
+$$
+The supremum is finite by smoothness on the fixed compact rectangle.
+The same bound for the next derivative justifies differentiation
+under the row integral. This proves rapid decay in every seminorm
+without differentiating the projected density.
+
+Write $\Lambda_d$ for the centered odd-mesh functional above with
+density $d$. Fubini on the compact rectangle against $Jh$ on the core
+and the odd-mesh formula yield
+$$
+\ell_n^G(B_g^{\rm rad}Jh)=\Lambda_{\widetilde d_n}(h),\qquad
+\Delta_n=\Lambda_{d_n} B_S-\Lambda_{\widetilde d_n}.
+$$
+For rows on a fixed annulus, the odd-mesh estimate at infinity with
+two integrations by parts and the finite sum on bounded intervals
+give $\|\Lambda_d\|_{H_s^*}\le C_{\rm ann}\|d\|_{C^2}$.
+Indeed the density is bounded for $z\le1$ and is $O(z^{-2})$
+for $z\ge1$, and $w_s\ge1$. Thus
+$\|\Delta_n\|_{H_s^*}\le C_N(1+n)^{-N}$ for every $N$.
+The extension is unique since $T$ is boundedly invertible and
+the even Schwartz restrictions are dense. This argument uses
+boundedness of the localized rows only.
+
+### Which columns enter the fixed trace?
+
+Identify the two trivial angular radius charts by their common
+$dr$ coordinate with angular mass one. The quotient half twist is
+$f(r)\mapsto\sqrt r f(r)$ into measure $w_s(r)\,dr/r$.
+On the local side the additive unit mass $1/2$ and the shell
+normalization give $K_q=D R_qD^*/4$ as derived above. Step II puts
+this gate on the **input**. In the common expansion of $C$ the output
+columns are $u_n$ in both charts. The corresponding inputs to
+$\ell_n$ in the trace are $G u_n$ globally, $K_q u_n$ for the literal
+local orbit integral, and $K_q P u_n$ for the local compression.
+With $R=I_H$ or $P$, cyclicity gives at this fixed compact cutoff
+$$
+D_R=\operatorname{Tr}(CG)-\operatorname{Tr}(CK_qR)
+=\sum_{n\ge0}\ell_n((G-K_qR)u_n).
+$$
+In particular $D_P-D_{I_H}=\operatorname{Tr}(P^\perp B_S P^\perp)$.
+For $\|u_n\|\le U(1+n)^a$ and $\|\ell_n\|\le L_N(1+n)^{-N}$,
+the absolute tail after $M$ is bounded for $N>a+1$ by
+$$
+\frac{U L_N(1+\|K_q\|)}{N-a-1}(1+M)^{1+a-N}.
+$$
+This follows by integral comparison. The cutoff cosine columns
+allow $a=0$. The constants and projected entries require enclosures
+before a numerical sign can be assigned.
+
+There is a specific obstacle to using the commutator calculation for
+this difference. Substituting $h_n=u_n$ into $\Delta_n$ pairs
+$\ell_n G$ with $(JB_S-B_g^{\rm rad}J)u_n$. Summing inserts the
+outer $C$ from the rows and columns in addition to the convolution
+already in each $B$. Even if $J$ were bounded, cyclicity would give
+$\operatorname{Tr}(CG(JB_S-B_g^{\rm rad}J))$, whereas $D_R$ contains
+only one $C$ per term. The two series require a separate identity.
+The common radius chart permits subtraction of the two compact
+traces. It supplies no intertwiner identifying the additive cutoff
+with the global stratum restriction or the limiting diagonal on p. 520.
+
+### Direct comparison and a first enclosure
+
+Prioritize the literal compact orbit diagonal, $R=I_H$. Its kernel
+before the frequency gate has diagonal $m_c(r)k(0)/r=0$. The smooth
+compact kernel of $C$ has a normally convergent nuclear expansion
+on the input and output annuli, so integrating this diagonal gives
+$\operatorname{Tr}C=0$. With $Q=I_H-G$ this gives exactly
+$$
+D_I=-\operatorname{Tr}(CQ)-\operatorname{Tr}(CK_q).
+$$
+Each term retains the spatial mask. No identification of the
+commutator sum is needed. Even in two dimensions, taking
+$G=J=I$, $C=\operatorname{diag}(1,-1)$ and
+$K_q=M_{\check q}=\operatorname{diag}(1,0)$ gives $D_I=-1$
+and zero commutator. This excludes a proof by cyclicity alone.
+
+For the local term we can use flat $L^2(dr)$. Indeed $B^*B=BB^*=I/2$
+for $Bf(r)=f(2r)$. The identity $D=(2B-I)[B(I-B)]^{-1}$
+implies $D^*D=DD^*=4I$ by multiplication. Thus $K_q=D R_q D^*/4$
+is a positive contraction in the flat norm since $0\le q\le1$.
+The flat and weighted local traces agree term by term in the
+expansion of $C$ since each column lies in both spaces and the gate
+agrees there. The global $Q$ stays in the weighted space. Both traces
+are real by conjugation invariance of the radial test, theta range
+and real even multiplier.
+
+Here is a computable alternative to the cosine tail. In log coordinates
+$x=\log r$, $y=\log z$ after the half twist, put $b=\log4$,
+$X=[-b,b]$, $Y=X-[\log2-1/4,\log2+1/4]$ (interval difference).
+The kernel is $m_c(e^x)k(x-y)$ on $X\times Y$ and zero outside.
+Periodize $k$ with period four. No other translate contributes on
+$X-Y$ since $2b+1/2<4$. Put
+$c_j=\frac14\int k(t)e^{-i\pi jt/2}\,dt$ for $j\in\mathbb Z$.
+Each separated exponential term without its coefficient has trace
+norm at most $F=\sqrt{2b(2b+1/2)}$ in the flat space and at most
+$W=F e^{b/8}\sqrt{1+b^2}$ in the weighted space at order two and
+$\alpha=1/8$. This uses $\sup_X\sqrt{w_s(e^x)}$ on the output and
+$w_s^{-1}\le1$ on the input.
+
+For $M\ge1$, Parseval and Cauchy–Schwarz give
+$$
+\sum_{|j|>M}|c_j|\le t_M=
+\min_{p=1,2}\frac{\|k^{(p)}\|_2}{2}
+\left(\frac{2}{\pi}\right)^p
+\sqrt{\frac{2M^{1-2p}}{2p-1}},\qquad
+\sum_j|c_j|\le H_M=\frac{\sqrt{2M+1}}{2}\|k\|_2+t_M.
+$$
+The direct series has absolute tail at most $(W+F)t_M$.
+For the whole series subtract half the identity from each positive
+contraction, using the zero trace of $C$ in both spaces. This yields
+$|D_I|\le(W+F)H_M/2$. Centering a finite head separately would
+require retaining its trace.
+
+The [Arb replay](../../tools/s_local_direct_trace.py) bounds the
+three derivative norms by integrating upper rectangles in
+$u=2-32(t-\log2)^2$ on both transition arcs. The speed is
+$\sqrt{128(2-u)}$. The plateau contributes at most $1/32$ to
+$\|k\|_2^2$. For $y=\min(u,1-u)\le1/128$, put $v=1/y$.
+The log odds $L=-1/y+1/(1-y)$ have derivatives bounded by
+$2j!v^{j+1}$ for $1\le j\le4$. The logistic derivatives through
+order four at $L$ have magnitude at most $2e^{2-v}$, by their
+explicit polynomials in the logistic value. The chain rule therefore
+bounds each transition derivative through order four by
+$1000v^8e^{2-v}<1$ for $v\ge128$. On the other cells the script
+evaluates the derivative formulas by ball arithmetic. The search
+over head sizes only selects an index for the proven bound.
+
+At 106 bits the bounds for $\|k\|_2,\|k'\|_2,\|k''\|_2$ are
+412, 57068 and 16444798. Using the unrounded balls at $M=168$
+gives $|\operatorname{Tr}(CK_q)|\le7573$,
+$|\operatorname{Tr}(CQ)|\le15393$ and $|D_I|\le22966$.
+The uncentered absolute tail for $M=1024$ is at most 759.
+This coarse estimate uses no trial-space information and leaves the
+sign open. [Saved result](s-local-direct-trace.json)
+
+~~~sh
+uv run --no-project --with python-flint==0.9.0 python tools/s_local_direct_trace.py
+~~~
+
+### Signed finite head with trial spaces
+
+For a finite head $A$ of $C$, choose certified finite spans
+$E\subseteq\operatorname{ran}Q$ and $F_0\subseteq\ker Q$.
+Mellin Riesz vectors at proven interior zeros and repaired geometric
+theta inputs supply candidates. With $U=I-P_E-P_{F_0}$,
+$Q_0=Q-P_E$ is a projection dominated by $U$. Write
+$Z=U(A+A^*)U/2$. Then
+$$
+-\operatorname{Tr}Z_-\le
+\Re\operatorname{Tr}(AQ)-\Re\operatorname{Tr}(AP_E)
+=\operatorname{Tr}(ZQ_0)\le\operatorname{Tr}Z_+.
+$$
+Both inequalities follow from positivity on the two spectral parts.
+They are sharp over unrestricted choices of the unknown projection
+on $U H_s$, by taking the respective spectral projections of $Z$.
+
+For $A=XY^*$ with finite column maps (coefficients absorbed in $X$),
+put $V=[X,Y]$, $L=\tfrac12\left(\begin{smallmatrix}0&I\\I&0\end{smallmatrix}\right)$.
+For a basis map $B_0$ of $E\oplus F_0$, the projected Gram matrix is
+$$
+H=V^*V-V^*B_0(B_0^*B_0)^{-1}B_0^*V.
+$$
+By polar decomposition the nonzero spectrum of $Z$ equals that of
+$H^{1/2}LH^{1/2}$, including multiplicities. This works even when
+$H$ is singular. A verified Gram solve and eigenvalue enclosures
+would bound both endpoints. Existing local packet Gram entries use
+different trial spaces. The first missing numerical inputs are
+certified global cross pairings and the spectral and geometric Gram
+blocks. The interval above uses the full norm bound only.
+
+### A spectral trial at the ninth harmonic
+
+The [106-bit replay](../../tools/s_local_spectral_trial.py) uses the
+[saved input and output intervals](s-local-spectral-trial.json).
+Divide integer interval endpoints by one million. The previous
+$[-22966,22966]$ enclosure remains the reference.
+
+In log coordinates put $W(t)=e^{|t|/4}(1+t^2)$. The replay checks
+opposite Hardy signs and nonvanishing of the zeta derivative in
+the existing bracket near $\gamma=14.13472514$. The two Riesz
+vectors $e^{\pm i\gamma t}/W(t)$ belong to the spectral complement
+by interior Mellin annihilation. This uses only the selected zero
+and conjugation. Their Gram diagonal is in $[2.153101,2.153102]$
+and the cross term in $[0.000630,0.000631]$. Indeed the entries are
+$2\int_0^\infty \cos(\delta t)e^{-t/4}/(1+t^2)\,dt$ with
+$\delta=0,2\gamma$. At 64 add a symmetric tail of radius
+$8e^{-16}/4097$. The real cosine and sine directions divided by
+$W$ are orthogonal with positive squared norms given by half the
+sum and half the difference. Both directions use the same zero pair.
+
+Choose $\omega=9\pi/2$, the closest period-four frequency to
+$\gamma$. In the real Gram matrix the first two columns are cosine
+and sine at $\omega$ multiplied by $m_c(e^t)$, the next two are
+cosine and sine multiplied by $\mathbf1_Y/W$, and the last two are
+the trial directions. The mixed integration interval $X\cap Y$
+ends at $\log 2+1/4$. The replay integrates the smooth bulk with
+Arb and elementary primitives, bounding both mask transitions by
+interval rectangles using monotonicity. For $c_9=a+ib$ it integrates
+the even bump about $\log 2$ and uses the multiplier
+$-(\omega^2+1/4)/4$ with phase $e^{-i\omega\log 2}$.
+Multiplying the first column pair on the right by
+$2\left(\begin{smallmatrix}a&b\\ -b&a\end{smallmatrix}\right)$
+gives the output map $X_9$. With the next pair $Y_9$ the real
+operator $A=X_9Y_9^*$ contains precisely the two modes $\pm9$.
+
+For zero, one or two trial directions, subtract their orthogonal
+Gram contributions to obtain $H$ above. Write $p=\operatorname{Tr}(AP_E)$.
+The plain product estimate has center $p$ and radius
+$\sum_i\|UX_{9,i}\|\|UY_{9,i}\|$. Centering at
+$p+\operatorname{tr}(LH)/2$ halves this radius because
+$\|2Q_0-U\|\le1$. At that same center balanced polarization gives
+radius $\|UX_9\|_{HS}\|UY_9\|_{HS}/2$ by reciprocal rescaling of
+the two maps. This radius always dominates the centered row radius
+by Cauchy–Schwarz. The moment radius is
+$\sqrt{4\operatorname{tr}(LHLH)}/2$ since the rank is at most four.
+The best bound uses the smallest upper radius. The trace of this
+finite pair is retained throughout.
+
+| Known directions | Plain product | Balanced polarization | Moment | Best centered pair |
+|---|---|---|---|---|
+| None | [-3.550832, 3.550832] | [-0.516989, 3.061014] | [-0.872804, 3.416828] | [-0.516978, 3.061002] |
+| Cosine | [-1.067393, 3.418599] | [0.713352, 3.006276] | [0.326116, 3.393512] | [0.728809, 2.990819] |
+| Cosine and sine | [1.259626, 3.331183] | [1.896179, 2.943250] | [1.883227, 2.956202] | [1.896243, 2.943187] |
+
+### Direct orbit estimate and full interval
+
+Use the two-place orbit kernel above, $a=-j,b=-l\ge-1$, and
+$x=e^{-v}$. The spatial integral of each signed kernel is
+$F(d)=\int m_c(r)\kappa(dr)\,dr$ with $d=2^a x\pm2^b$.
+Represent the two spatial edges and the even frequency gate by
+averages of sharp cutoffs using the monotone transition. Then $F$
+is the average of
+$$
+\frac{\operatorname{Si}(2\pi |d|B)-\operatorname{Si}(2\pi |d|A)}
+{\pi |d|},\qquad
+15/16\le A\le16/15,\quad225/16\le B\le16.
+$$
+Here $A,B$ are the products of the frequency edge with the two
+spatial endpoints. Their dependence is allowed. The absolute bound
+is $\min(30,1/|d|,0.4/d^2)$ by support, the alternating lobes
+$0\le\operatorname{Si}(t)\le\pi$ for $t\ge0$, and the integrated
+tail bound $|\operatorname{Si}(t)-\pi/2|\le2/t$. Differentiating
+the sharp expression gives $|F'|\le3/d^2$. Differentiating under
+the Fourier integral also gives $|F'|\le 2\pi\int_{-4}^4|\xi|d\xi
+\int_{1/4}^4 r\,dr<1700$. For $0<|d|\le2$ the code evaluates
+the endpoint products at their midpoints with derivative bounds
+$\min(2\pi|d|,1/A_{\min})$ for the lower sine integral and the
+corresponding upper-edge bound, then includes variation in $d$.
+Intervals touching zero use the support bound.
+
+Keep both signs on $-1\le a,b\le3$ and the minus terms $a=b+1$
+for $4\le a\le9$. Include the unit signs and factor $1/4$.
+Integrate in the transition coordinate of the direct replay with
+2048 cells per arc, retaining the sign of $k$ in the interior.
+At either end the derivative bounds above give $|h''|\le320$.
+On the plateau $\int |k(v)|e^{-v/2}dv<1/10$. The finite enclosure
+includes this contribution symmetrically.
+
+For $n=\max(a,b)\ge4$ outside the exceptional minus terms,
+$|d|\ge2^n/8$ since $e^{-1/4}/2\le x\le e^{1/4}/2$.
+There are at most $4n+6$ terms per level. Thus the omitted
+nonstationary absolute sum is at most
+$$
+\frac{0.4\cdot64}{4}\|ke^{-v/2}\|_1
+\sum_{n\ge4}(4n+6)4^{-n}\le63.398236.
+$$
+For the remaining minus terms Minkowski and Plancherel give
+$\|F\|_2\le\sqrt8\int_{1/4}^4r^{-1/2}dr=\sqrt{72}$.
+Changing variables from $v$ to $x$ sends
+$k(v)e^{-v/2}dv$ to a density of norm $\|k\|_2$ in $dx$.
+The remaining bound is $\|k\|_2\sqrt{72}\sum_{n\ge10}2^{-n/2}/4
+\le93.166113$. The resulting local trace lies in
+$[-244.488285,256.431905]$.
+
+For the remaining global modes use $M=168$, replace the Parseval
+head by $\sqrt{(2M-1)(\|k\|_2^2/4-2|c_9|^2)}$ and retain the
+second-derivative tail. The unscaled complex column norm product
+is the square root of the product of the first and second diagonal
+block traces of the original real Gram matrix. Center the remainder
+at $-\operatorname{Tr}(A)/2$ because $\operatorname{Tr} C=0$.
+This yields the following outward bounds on $D_I$ with identical
+local data and identical bounds on all other modes.
+
+| Known directions | Direct interval |
+|---|---|
+| None | [-7680.826646, 7668.883026] |
+| Cosine | [-7680.756466, 7667.637242] |
+| Cosine and sine | [-7680.708830, 7666.469805] |
+
+The trial information reduces the pair width by 70.74% and the
+full width by only 0.0165%. The residual global modes dominate.
+The positive pair alone gives no sign for the full difference.
+
+~~~sh
+uv run --no-project --with python-flint==0.9.0 python tools/s_local_spectral_trial.py
+~~~
+
+### An exact cancellation on the normalized idele lift
+
+On the rational idele group take
+\(D=\mathbb R_{>0}\times\prod_p\mathbb Z_p^\times\).
+Every rational idele class has a unique representative in \(D\):
+the finite valuations determine a rational multiplier up to sign,
+and the positive real coordinate fixes that sign. The indicator
+\(u_0=\mathbf1_D\) is locally constant with
+\(\sum_{\eta\in\mathbb Q^\times}u_0(\eta x)=1\). Its support is
+proper over the quotient because the quotient map restricts to
+a homeomorphism on \(D\). Use the lift of the
+convolution test supported on \(D\) obtained by pulling \(\varphi\)
+back to \(D\) and extending it by zero. This is a smooth compact
+lift of the test in the trivial angular component.
+
+For \(x\in D\) and \(\xi\in\mathbb Q^\times\), the orbit factor of
+the diagonal indentation on \(k^{\mathrm{spec}}\) is
+\[
+\sum_{\eta\in\mathbb Q^\times}u_0(\eta x)u_0(\eta \xi x)
+=\mathbf1_{\{\xi=1\}} .
+\]
+The lifted convolution on the same orbit vanishes for \(\xi\ne1\)
+since \(\xi^{-1}\notin D\). Its \(\xi=1\) term is
+\(\varphi(1)=k(0)=0\) for the fixed test. Hence every nonidentity
+orbit diagonal vanishes for this lift. For each finite set \(E\)
+of primes outside \(S\), the input restriction
+\(\alpha_E(y)=\prod_{p\in E}\mathbf1_{\mathbb Z_p^\times}(y_p)\)
+is one on the surviving identity term. The indentation and these
+restrictions are locally constant, so they have the same factors on
+the smoothed orbit diagonal by Proposition 12.2.2.2. The compact
+spatial cutoff acts on the output leg in both versions. The orbit
+integral of this normalized lifted kernel is therefore independent of
+\(E\), already before a cutoff limit in \(E\).
+[Manuscript, pp. 24, 495, 508 and 520](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=24)
+
+This proves cancellation of the outside-\(S\) input stratum
+restriction for the stated lift. Independence of the full orbit mass
+from the uncut lift does not by itself give independence of each
+piece for another indentation or test lift. In particular, the
+calculation does not identify the additive Fourier gate on
+pp. 515–517 with a restriction on this global kernel. The
+outside-\(S\) Euler restriction on centered theta profiles and the
+input stratum on the normalized lifted diagonal are different
+operations. The fixed real-place numerator with prime 2 removed is
+unbounded along a subsequence under the stated RH input. It therefore
+cannot represent this normalized finite-stratum global diagonal up to
+\(o(1)\) as the excluded-prime set exhausts the outside places.
+
+The upstream cutoff-transport PRs
+[#7878](https://github.com/mccorvie/riemann-masullo/pull/7878) and
+[#7882](https://github.com/mccorvie/riemann-masullo/pull/7882)
+closed without merge. The
+[closing comment on #7882](https://github.com/mccorvie/riemann-masullo/pull/7882#issuecomment-7263829144)
+points to
+[#7862](https://github.com/mccorvie/riemann-masullo/pull/7862),
+inspected at head `6fb86f283cc362140eb67333edf80c1e26d91aaf`.
+Two related candidates are the rational norm-section shell
+cancellation in
+[#7922](https://github.com/mccorvie/riemann-masullo/pull/7922)
+at `2353d95eda4bca2557129644d9b200bb135b7609` and the
+isolated p. 520 result in
+[#7934](https://github.com/mccorvie/riemann-masullo/pull/7934)
+at `f0b3f7efa83f61367f9b0a966f036862ab28cb7d`.
+The latter uses an enlarged saturated set of places, order at least
+three, and a specified cutoff path. An application to the fixed
+two-place additive-cutoff pairing has yet to be justified. The
+candidate pins record source inspection.
+
+At the [later #7862 revision](https://github.com/mrshu/riemann-masullo/blob/c2d780a102293a9a02d4d71d513aca42ad655e8b/RiemannMasullo/Ch12_TraceGeometric/Sec5_Isolated.lean)
+the Abel calculation concerns the weighting of the inverse theta
+factor. In [the pinned #7934 source](https://github.com/thierryaaron/riemann-masullo/blob/f0b3f7efa83f61367f9b0a966f036862ab28cb7d/RiemannMasullo/Ch12_TraceGeometric/Sec3_Page520_Isolated.lean),
+`traceFormula_exteriorZeros_iff_page520_actual` quantifies over all
+admissible tests and widths and allows an existential choice of datum.
+For a fixed test and width, `exists_page520Datum_comparisonStep_iff`
+also assumes `hedge`, excluding zeros on both strip edges for every
+specified character. Neither statement directly evaluates $D_R$.
+
 ## First remaining obligation
 
 The centered-source transfer at a fixed compact cutoff now has
@@ -2074,9 +2887,17 @@ a reflected point obstructs holomorphic continuation of the actual
 numerator. This exceptional sum remains open.
 
 At two places the literal orbit sum equals the ambient trace for the
-compact-log control. The upper-only trace-norm convergence, the summed
-comparison with the actual indentation lift, and the joint cutoff
-limit remain separate obligations.
+compact-log control. The local projected kernel has its own indentation
+lift and its exact correction to that ambient trace. The two mask
+errors have a nonzero combined core limit under outside-$S$ exhaustion.
+The actual global projected rows now have an explicit transport on
+centered source profiles. Outside-\(S\) input strata leave the
+normalized global diagonal unchanged for the lift above. The fixed
+trace columns give $D_R$. The remaining comparison needs a proof
+relating the compact traces to the manuscript's limiting diagonal,
+including the choice of local projection. Upper-only trace-norm convergence and the
+joint cutoff limit are separate obligations.
+[Global diagonal and projected rows](#the-global-diagonal-on-p-520)
 
 An exact real-place reduction keeps the fixed test and can be used to
 study the correction without changing the Galerkin basis. In the radius
@@ -2100,8 +2921,12 @@ estimated.
 
 ## Checks for this comparison
 
-At this checkpoint the local Python baseline passed 51 regression tests and matched all
-ten saved numerical cases. The MICA package check closed its contract.
+At the earlier phase checkpoint the local Python baseline passed 51
+regression tests and matched all ten saved numerical cases. The MICA
+package check closed its contract at that checkpoint. The current
+Windows replays with Python 3.10.22 and 3.14.10 each passed 52 tests,
+matched all ten saved numerical cases, and produced the same bytes
+for the two-place insertion receipt.
 Four pairs of Windows and Colab receipts, covering 17 existing Lean
 declarations, match after normalizing the host banner. Each pair binds
 the current proof source and Mathlib lock. The balanced unfolded
@@ -2111,7 +2936,22 @@ The subsequent two-place comparison checked 165 shell and orbit
 index pairs with the exact character integrator in
 [`s_local_dyadic_shell_check.py`](../../tools/s_local_dyadic_shell_check.py).
 These finite checks cover the signed unit average and the factor $1/4$.
-The kernel, summability and trace arguments are analytic.
+The exact-rational insertion replay covers 320 dyadic-fold, 1,600
+finite-sieve and 320 observed-column cases. Run it from the repository
+root and compare its stdout byte for byte with the saved receipt.
+[Replay script](../../tools/s_local_odd_dilations.py) ·
+[Receipt](s-local-odd-dilations-replay.json)
+
+```sh
+python -E -S tools/s_local_odd_dilations.py > odd-dilations.json
+git diff --no-index docs/masullo/s-local-odd-dilations-replay.json odd-dilations.json
+```
+
+The CI model verifier now includes the four active geometric-test,
+cutoff-schedule, quotient-core and trace-split modules and checks their
+axiom reports against the saved Windows and Colab receipts.
+The projected-row, summability and lifted-diagonal arguments above
+are analytic.
 
 The [Lean certificate](../../tests/lean/E2ASLocalFactorizationObstruction.lean)
 replayed on Windows with Lean 4.33.1 at commit
@@ -2129,10 +2969,17 @@ Replay from the repository root with the pinned binary:
 lean -j 1 tests/lean/E2ASLocalFactorizationObstruction.lean
 ```
 
-Fresh Windows Lean replay of the earlier geometric-test and quotient-core
-files is unresolved. Lean reported version 4.33.1,
-and the dependency checkouts matched the pinned revisions. The test
-function replay hit a 55-second limit and a separate retry of the quotient
-core hit a 100-second limit. The earlier receipts support the scoped
-results above. The operator obstruction, real-place trace identity and
-nonzero complementary block are analytic arguments.
+The December 11 Windows TraceSplit replay recovered after cache
+repair and matched the corresponding Colab run. The Colab replay also
+covered the geometric test, cutoff schedule and quotient core.
+[TraceSplit replay](S_LOCAL_TRACE_SPLIT.md#lean-declarations)
+
+On December 13, all 17 archived axiom lines for these four
+modules matched across Windows and Colab, and both sets of saved
+receipts matched the current sources and Mathlib lock. The new
+Windows attempt through the CI driver timed out during its baseline
+Landau compilation after 240 seconds. A separate one-thread replay
+of the four modules timed out at the geometric test after 240 seconds.
+The fresh workflow replay remains unverified. These Lean 4.33.1
+timeouts are separate from the full upstream Lean 4.36.0 replay
+recorded in the [projected-kernel section](#projected-kernel-at-the-real-place).

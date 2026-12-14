@@ -304,6 +304,43 @@ argument has no Lean composition recorded for this step. The separate
 identifications of the dual trace with the global and local operators
 are still required. [External RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
+### Omitting 2 with the fixed real-place numerator
+
+For $X\ge2$ take $E_X^{(2)}=\{p\le X:p\ne2\}$ and keep $Q_g$, $C$,
+and the numerator of the real-place calculation fixed. The exact
+finite trace integral on $(3/5)$ is
+$$
+T_{E_X^{(2)}}=\frac{1}{2\pi i}\int_{(3/5)}
+ p_X(s)\,(1-2^{-s})^{-1}\Phi_{Q_g}(s)\,ds.
+$$
+The multiplier $h_2(s)=(1-2^{-s})^{-1}$ is holomorphic and nonzero
+for $\Re s>0$, with $|h_2|\le(1-2^{-3/5})^{-1}$ on the entire
+deformation region. It commutes with conjugation and preserves the
+singular set, the highest pole order, and the vanishing order of each
+logarithmic coefficient. In particular the attained boundary and
+the selected smallest absolute ordinate are unchanged under RH.
+
+Use $h_2\Phi_{Q_g}$ in the local pole and logarithm subtractions.
+On the vertical tails and the original and deformed horizontals,
+the numerator estimates are preserved by boundedness of $h_2$.
+The replacement localized transforms retain the same Gevrey
+bounds, since their coefficients on the low window have the same
+local analytic form and use the same time smoothing. The Euler
+estimates are unchanged because the contour argument still uses
+$p_X$. Consequently the same dominance proof gives, under the
+same RH input,
+$$
+\limsup_{X\to\infty}
+\frac{\log(1+|T_{E_X^{(2)}}|)}{X^{1/4}/\log X}
+=|1-s_*|^{-1},\qquad T_{E_{X_n'}^{(2)}}\longrightarrow+\infty .
+$$
+The phase alignment is chosen again with the leading coefficient
+multiplied by $h_2(s_*)$. Subtracting any fixed finite scalar gives the
+same conclusions. This concerns the real-place numerator with the
+arithmetic factor modified. The
+[two-place diagonal comparison](S_LOCAL_STEP_III_FIXED_CUTOFF.md#transporting-the-two-place-cutoffs-and-diagonal)
+has its own projection and cutoff terms.
+
 ## When no boundary point is singular
 
 Suppose instead that every point on the line $\Re s=\sigma_*$

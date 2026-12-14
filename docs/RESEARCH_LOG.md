@@ -325,6 +325,84 @@ prime-ordered scalar difference under this input. The next comparison
 is to identify the global and local dual-trace relations separately.
 [Argument and scope](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#using-the-external-riemann-hypothesis)
 
+## December 11, 2026 Two-Place Cutoffs and Diagonal
+
+For $S=\{\infty,2\}$ the insertion of finite ball factors becomes
+the odd-dilation sum on source profiles. Its centered form transports
+the spatial mask and the reflected Fourier mask with two explicit
+commutators. A fixed core input shows the combined observed defect
+does not vanish after the finite Euler exhaustion. At the compact
+cutoff the projected operator factors through the manuscript's small
+theta image and its quotient diagonal has an indentation lift. The
+literal orbit integral differs from the projected trace by the
+complementary block. With the local masks retained, the centered
+finite-prime comparison has an exact rank-one correction. The
+printed upper-only action fails the small-space range condition on
+a two-place PW core input. The global smoothed diagonal still
+requires the actual lifted rows and their signed comparison.
+[Proof](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#transporting-the-two-place-cutoffs-and-diagonal)
+
+Omitting 2 in the prime product preserves the RH-based growth rate
+and positive subsequence divergence with the fixed real-place
+numerator and a newly selected phase alignment.
+[Proof](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#omitting-2-with-the-fixed-real-place-numerator)
+
+## December 13, 2026 Global Rows and the Two-Place Lift
+
+The uncondensed global kernel invoked on p. 520 uses the full
+geometric projection on its input row. The compact spatially
+localized lift has absolute trace pairings. A centered two-place
+insertion belongs to the range of the full projection by repairing
+the two origin conditions in the weighted closure. Odd Poisson
+summation gives an explicit transported row. The two mask
+commutators' intermediate pairings cancel, leaving a signed
+difference with the projection still on the masked input. A Mellin
+evaluation at an interior zeta zero detects that the reflected mask
+can send a centered source profile outside the full geometric range.
+
+For the positive rational norm section with finite unit coordinates,
+the smoothed global lift has only the identity orbit term.
+Restricting the input at any finite collection of outside places
+leaves its compact diagonal unchanged. Localizing the projected row
+before applying the odd-mesh formula gives continuous extensions of
+both signed terms. The fixed trace series compares $G u_n$ with
+$K_q R u_n$ and has a summable tail. Substituting the same columns
+into the commutator pairings introduces an extra convolution.
+Identification with the limiting comparison remains open.
+The exact-rational two-place check now has a reproducible
+2,240-case receipt, and CI is configured to compile the four active
+Lean modules and compare their axiom reports. Windows replay through
+the CI driver timed out before completing the selected modules.
+Python 3.10.22 and 3.14.10 each passed all 52 regression tests.
+[Derivation and replay](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-global-diagonal-on-p-520)
+
+## December 13, 2026 Direct Ambient Comparison
+
+The unfiltered compact kernel has zero diagonal. The direct difference
+therefore uses the negative masked spectral trace and the negative
+local orbit integral. The latter admits a flat-space positive
+contraction estimate. A 106-bit Arb replay gives a coarse interval
+of $[-22966,22966]$ at the fixed two-place cutoff. A period-four
+expansion bounds the absolute tail beyond index 1024 by 759. The
+finite Hermitian reduction still needs certified global Gram data.
+The sign and passage to the manuscript's limiting path remain open.
+[Proof and replay](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#direct-comparison-and-a-first-enclosure)
+
+## December 14, 2026 Spectral trial and local orbit
+
+The pre-release calculation conjugated the coefficient in the real block.
+For c = i, phases π/2 and 0, the kernel must give −2. The replay now
+checks both orders and regenerates all three enclosures.
+
+The first certified critical-line zero and its conjugate bound the
+spectral contribution of modes ±9 between 1.896243 and 2.943187.
+The two real directions reduce the width for this pair by 70.74%.
+With the other estimates held fixed, the full width decreases by
+0.0165%. The local orbit estimate and sharper column norms account
+for most of the improvement over the original symmetric bound.
+The fixed direct interval still includes zero.
+[Derivation and receipts](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic)
+
 ## December 7, 2026 Leftmost Scalar Singularity
 
 The reflected Mellin ODE gives a normally convergent scalar

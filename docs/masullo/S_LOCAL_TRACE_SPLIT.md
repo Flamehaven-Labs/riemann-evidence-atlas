@@ -132,3 +132,15 @@ A finite Galerkin calculation now evaluates the lower trace for both place sets 
 The Lean file verifies the normal-equation characterization of the image projection, the bound for the polar pairing in terms of the spatial cutoff defect, and the upper-minus-low form of the unfolded four-term identity. The weighted closure, analytic trace identities, and strong limits above are analytic arguments. [Lean source](../../tests/lean/E2ASLocalTraceSplit.lean)
 
 All three declarations replayed on Windows and Colab Linux with Lean 4.33.1 and Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. The Colab receipt was decoded from the emitted Base64 and checked against its SHA-256. The receipts agree apart from the host target. Python regression tests passed 51/51 under both Python 3.10 and Python 3.14. [Windows receipt](s-local-trace-split-windows-replay.json) · [Colab receipt](s-local-trace-split-colab-replay.json) · [Colab notebook](https://colab.research.google.com/drive/1DRC7-5rixEXsu3tCWMLHmG1Cxfe6a1A8)
+
+The 2026-12-11 audit reran these declarations on the same Lean and
+Mathlib versions at Atlas commit `f9d0ae577af2279784a59ff3548a4f8c09986a5f`.
+The Windows invocation used the compiled package paths from the nine
+pinned dependencies, with one thread and warnings treated as errors.
+It exited zero. The fresh Colab run matched the three axiom lists and
+also passed the quotient core, cutoff schedule and geometric test
+checks, for 17 declarations in all. These Lean checks cover the
+listed declarations and their dependencies. The
+[comparison with the printed restriction](S_LOCAL_STEP_III_FIXED_CUTOFF.md#what-the-printed-restriction-determines)
+uses a separate analytic argument.
+[Colab audit](https://colab.research.google.com/drive/1mSuOxaSXIlBJJW4eEuRRKCJU_eeFU6zF)

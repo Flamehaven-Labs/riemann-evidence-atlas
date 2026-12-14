@@ -1,6 +1,8 @@
 # Riemann Evidence Atlas Research Roadmap
 
-Reviewed on 2026-12-09. Start with [the checklist](#next-research-question).
+[v0.5.0](RELEASE_V0.5.0.md) covers the fixed comparison. Sharper bounds on the remaining global modes are needed. Keep the compressed trace separate.
+
+Reviewed on 2026-12-14. Start with [the checklist](#next-research-question).
 The [v0.4.1 release notes](RELEASE_V0.4.1.md) link the cutoff manuscript
 and replay evidence. The [v0.4.0 notes](RELEASE_V0.4.0.md) describe
 the preceding research checkpoint.
@@ -200,7 +202,15 @@ blocker in the linked research note and dated log.
 - [ ] Compare the dual trace separately with the original global
   trace and with the local projected trace including the smooth gate.
   Identify which comparison, if any, contains the fixed scalar
-  difference above.
+  difference above. The printed restriction gives the Atlas Euler
+  multiplier on the rational real-place core. The finite operator
+  placement is specified only for Atlas, and the fixed test on p. 520
+  requires inclusion of the place at 2 in $S$.
+  [Comparison with the printed restriction](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#what-the-printed-restriction-determines)
+- [x] Omit 2 from the Euler product with the fixed real-place numerator.
+  Under the same RH input the growth rate is unchanged, with a newly
+  selected phase-aligned subsequence.
+  [Real-place calculation](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md#omitting-2-with-the-fixed-real-place-numerator)
 - [x] Compile the conditional real-place projected-kernel application
   on Colab under the upstream lock with the reduced import tree,
   and check the axiom lists.
@@ -212,6 +222,31 @@ blocker in the linked research note and dated log.
   [First remaining obligation](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#first-remaining-obligation)
 - [x] Identify the two-place literal orbit sum with the ambient trace for
   the compact-log spatial mask. [Two-place kernel](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#two-place-orbit-sum-with-a-compact-spatial-window)
+- [x] Compute the two-place insertion and both mask errors on the core.
+  Construct the compact-cutoff projected quotient diagonal and the
+  centered finite-prime trace correction. The printed upper-only
+  action has a range obstruction to the stated small-space factorization.
+  [Transport and diagonal](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#transporting-the-two-place-cutoffs-and-diagonal)
+- [x] Identify the full global projected rows on p. 520 and their
+  centered two-place transport. Derive the two signed row pairings and
+  show that outside-place input strata leave the normalized lifted
+  compact diagonal unchanged.
+  [Global diagonal](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#the-global-diagonal-on-p-520)
+- [x] Extend both signed row terms continuously and identify the compact
+  trace columns for the literal and projected local operators. Bound
+  the absolute tail of the fixed comparison in terms of row seminorms.
+  [Fixed columns](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#which-columns-enter-the-fixed-trace)
+- [x] Reduce the literal compact comparison to the masked spectral
+  complement and ambient orbit trace. Bound its period-four tail
+  and obtain a first symmetric enclosure containing zero.
+  [Direct comparison](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#direct-comparison-and-a-first-enclosure)
+- [x] Certify the first Mellin pair, cross Gram entries at modes ±9
+  and a direct local orbit enclosure. [Trial](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic)
+- [ ] Bound the remaining global modes more sharply. The first pair
+  reduces the full width by 0.0165%. Keep the compressed trace separate.
+- [ ] Relate the fixed comparison to the actual limiting diagonal.
+  The commutator sum requires its own identity if used for this purpose.
+  [Remaining row difference](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#transport-of-the-projected-row-on-centered-inputs)
 - [ ] Establish trace-norm convergence for the two-place upper-only
   mask. Its literal diagonal is integrable and agrees with the limit
   of compact-window traces.

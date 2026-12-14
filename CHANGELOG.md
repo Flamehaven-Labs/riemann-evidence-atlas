@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.5.0](docs/RELEASE_V0.5.0.md) — 2026-12-14
+
+- Separate the literal fixed trace from the compressed trace. Add exact odd-dilation arithmetic and two interval replays.
+- Correct the imaginary sign in the pre-release ninth-harmonic block and check both phase orders. The full interval contains zero.
+- Extend Lean CI to the geometric test, cutoff schedules, quotient core and trace split. Preserve the published paper versions.
+
 ## v0.4.1 — 2026-12-09
 
 - Publish Paper 01, manuscript 1.2.1, with standalone LaTeX, PDF,
