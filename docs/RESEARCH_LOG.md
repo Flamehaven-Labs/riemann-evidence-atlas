@@ -1,9 +1,5 @@
 # Riemann Evidence Atlas Research Log
 
-[Archived software v0.5.0](https://doi.org/10.5281/zenodo.25177238) · [Companion note 1.0](mathematical-notes/cutoff-paths/proof-guide.md)
-
-The post-release note proves a uniform profile estimate and shows why the limit fails to be uniform near equal growth. It uses the archived inputs and ships separately from the software ZIP. The weighted trace limit remains open.
-
 This log records the order of the investigation, the scope of each result, and the obligations left at that point. The [roadmap](ROADMAP.md) gives current priorities.
 
 ## Research Sequence

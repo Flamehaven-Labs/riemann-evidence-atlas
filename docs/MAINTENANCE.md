@@ -79,7 +79,3 @@ record their location and digest in the corresponding research note.
 
 [Current proof obligations](ROADMAP.md#next-research-question) ·
 [Proof composition record](masullo/RH_PROOF_COMPOSITION_REPLAY.md)
-
-## Software deposits
-
-Check the question in the release title, the creators in .zenodo.json and the changes since the preceding tag in the release body before publishing. For v0.5.0 the GitHub integration imported the release text without a separate changelog. Check the public author, affiliation, version, ZIP checksum and related works after each deposit. The v0.5.0 GitHub archive uses concept DOI 10.5281/zenodo.25177237. The earlier manual archive has a different parent. Link the previous version explicitly when needed. Never duplicate the deposit to repair metadata.
