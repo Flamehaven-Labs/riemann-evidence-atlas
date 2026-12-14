@@ -1,0 +1,153 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{sea}{HTML}{006E63}
+\usepackage[colorlinks,urlcolor=sea,pdftitle={When does a cutoff limit cease to be uniform?},pdfauthor={Yun Kwansub}]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\newcommand{\topline}[1]{{\sffamily\small\color{sea} FLAMEHAVEN LAB\quad / \quad MATHEMATICAL NOTES\hfill #1}\par\hrule\medskip}
+\newcommand{\head}[1]{\par\medskip{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\deposit}{\href{https://doi.org/10.5281/zenodo.25177238}{Atlas v0.5.0}}
+\begin{document}
+\color{ink}
+\topline{01 \quad / \quad THE RATIO}
+{\huge\bfseries\raggedright When does a cutoff limit cease to be uniform?\par}
+Yun Kwansub \quad / \quad Flamehaven Lab \hfill Companion note 1.0, 14 December 2026
+
+For every fixed $p>1$, the difference studied here tends to zero along $(L^p,L)$.
+Can we choose one threshold for $L$ that works for \emph{all} $p>1$?
+A single certified value will rule this out.
+
+\head{Four evaluations of one function}
+Suppose an upper-cutoff quantity with positive thresholds $a,b$ has the form
+$d(ab)$. Restrict each coordinate to the band between its reciprocal threshold
+and its upper threshold. Subtract the two lower pieces and add their intersection
+back once. Writing $P=ab$ and $R=a/b$ for $a,b\ge1$ gives
+\[
+\begin{array}{c|cc}
+ & b & b^{-1}\\ \hline
+ a & +d(P)&-d(R)\\
+ a^{-1} & -d(R^{-1}) &+d(P^{-1})
+\end{array}
+\qquad Q(a,b)=d(P)-d(R)-d(R^{-1})+d(P^{-1}).
+\]
+Assume $d:(0,\infty)\to\mathbb R$ is continuous and there are $K,M\ge0$ and
+$C\in\mathbb R$ such that for $x>0$
+\[
+ |d(x)|\le K\sqrt x,\qquad |d(x)-C|\le M/x .
+\]
+\tagline{Proposition 1} Set $F(c)=C-d(e^c)-d(e^{-c})$.
+For $L>1$, $p>0$ and $c=(p-1)\log L$,
+\[
+\boxed{|Q(L^p,L)-F(c)|\le M L^{-(p+1)}+K L^{-(p+1)/2}.}
+\]
+In particular, the error tends to zero uniformly over all $p>0$.
+The profile $F$ is continuous, even, and satisfies
+$|F(c)|\le M e^{-|c|}+K e^{-|c|/2}$.
+
+\tagline{Proof} The two middle arguments equal $e^c,e^{-c}$ exactly.
+The difference on the left before taking absolute values is
+$d(P)-C+d(1/P)$. Apply the two bounds and use $P=L^{p+1}\ge L$.
+Continuity and evenness follow from the formula. Apply the large-argument
+estimate at $e^{|c|}$ and the small-argument estimate at its reciprocal.
+\hfill$\square$
+
+\tagline{What is uniform?} The approximation by the moving profile is uniform.
+Replacing the profile by zero loses information precisely when the ratio can
+remain near one or another finite value with nonzero profile.
+\newpage
+\topline{02 \quad / \quad THE LIMIT}
+\head{A moving exponent defeats a uniform limit}
+\tagline{Corollary} For every $\delta>0$, convergence to zero is uniform on
+$p>0$ with $|p-1|\ge\delta$. If $F(0)\ne0$, convergence to zero fails to be
+uniform even on $1<p<1+\delta$.
+
+\tagline{Proof} In the first region $|c|\ge\delta\log L$. Proposition 1 bounds
+$|Q|$ by $M/L+K/\sqrt L+M L^{-\delta}+K L^{-\delta/2}$.
+In the second region take $p_L=1+1/(\log L)^2$ for sufficiently large $L$.
+Then $c_L=1/\log L\to0$ and $Q(L^{p_L},L)\to F(0)$ by continuity.
+Consequently the lower limit of the supremum of $|Q|$ on that interval
+is at least $|F(0)|$. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Exponent & Ratio $L^{p-1}$ & Limit of $Q$\\\midrule
+$2$ & $L$ & $0$\\
+$1+c/\log L$ for fixed real $c$ & $e^c$ & $F(c)$\\
+$1+1/(\log L)^2$ & $e^{1/\log L}$ & $F(0)$\\
+$1$ & $1$ & $F(0)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Where computation enters}
+In the unfolded Fourier integral of \href{https://doi.org/10.5281/zenodo.24997096}{Paper 01, v1.2.1},
+$d$ is the two-place upper integral minus the real-place upper integral,
+with the same smooth test $k=h''-h/4$ about $\log 2$. We use its band
+identity and Proposition 1 for the hypotheses on page 1. Theorem 2 and
+the 598-kernel interval calculation supply
+\[
+ C=-\frac{\log 2}{4\sqrt2},\qquad
+ -4.032317\le d(1)\le-3.999820,\qquad
+ 7.877108<F(0)<7.942102 .
+\]
+The last enclosure uses the unrounded interval before display rounding.
+The analytic argument above needs only $F(0)\ne0$. No values at intermediate
+ratios have been interpolated.
+
+\tagline{A test for a proposed transfer} Suppose a second quantity $H$ has
+the same finite limit along $(L^2,L)$ and $(L,L)$. Subtracting the two
+limits of $H-Q$ in that order gives $F(0)$. Thus at least one limiting
+correction has magnitude greater than $3.938554$, by the triangle inequality.
+This conclusion is conditional on the common limit. The weighted quotient
+trace has yet to meet that hypothesis.
+\newpage
+\topline{03 \quad / \quad THE PROJECTION}
+\head{What can a single spectral pair decide?}
+A separate fixed-cutoff calculation illustrates why comparing traces requires
+the actual input projection. On a complex Hilbert space let $C_0$ be trace
+class with trace zero, $G,P$ orthogonal projections and $K_q$ a bounded
+gate. Set $Q_0=I-G$. For $R=I,P$, define
+\[
+ D_R=\Tr(C_0G)-\Tr(C_0 K_q R).
+\]
+Linearity gives $D_I=-\Tr(C_0 Q_0)-\Tr(C_0K_q)$ and
+$D_P-D_I=\Tr(C_0 K_q(I-P))$. Even if all factors commute, the second
+difference can survive. Take $C_0=\mathrm{diag}(1,-1)$, $G=I$,
+$K_q=\mathrm{diag}(1,0)$ and $P=\mathrm{diag}(0,1)$. Then $D_I=-1$ and $D_P=0$.
+
+\tagline{Proposition 2} Let $A$ be a finite-rank part of $C_0$ and $E$ a known
+orthogonal projection with $E\le Q_0$. Put $U=I-E$ and
+$Z=U(A+A^*)U/2$. With $Z_\pm$ the positive and negative parts,
+\[
+ -\Tr Z_-\le\Re\Tr(AQ_0)-\Re\Tr(AE)\le\Tr Z_+ .
+\]
+Both endpoints are attained if the only restriction on $Q_0$ is $E\le Q_0$.
+
+\tagline{Proof} $B=Q_0-E$ is a projection with $UB=BU=B$.
+Cyclicity and conjugation identify the middle expression with $\Tr(ZB)$.
+In an orthonormal eigenbasis on the finite-dimensional range of $Z$ this is
+$\sum_j z_j\|Be_j\|^2$. Each weight is in $[0,1]$. Taking $B$ to project
+onto the negative or positive eigenspace attains the corresponding endpoint.
+\hfill$\square$
+
+\head{A sign check before compression}
+For $c=a+ib$ and $r(x)=(\cos x,\sin x)$, expansion of the exponential gives
+\[
+ 2\Re(c e^{i(x-y)})=2r(x)
+ \begin{pmatrix}a&b\\-b&a\end{pmatrix}r(y)^{\mathsf T}.
+\]
+At $(c,x,y)=(i,\pi/2,0)$ the result must be $-2$. Reversing the phases gives
+$+2$. The \href{https://github.com/Flamehaven-Labs/riemann-evidence-atlas/blob/v0.5.0/docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md}{Atlas v0.5.0 fixed-cutoff calculation}
+uses the selected conjugate zero pair and a centered bound for modes $\pm9$.
+Its spectral term $\Re\Tr(AQ_0)$ lies in $[1.896243,2.943187]$.
+The full $D_I$ interval $[-7680.708830,7666.469805]$ still allows both signs.
+This fixed comparison supplies no limit for $H$ on page 2.
+
+\tagline{Reproduction} In \deposit, run \texttt{tools/s\_local\_spectral\_trial.py}
+with python-flint 0.9.0. Divide the endpoints in the last direction's
+\texttt{best} and \texttt{direct} fields by $10^6$.
+\end{document}

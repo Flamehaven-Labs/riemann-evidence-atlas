@@ -1,0 +1,16 @@
+{
+  "creators": [
+    {
+      "name": "Yun, Kwansub",
+      "affiliation": "Flamehaven Lab"
+    }
+  ],
+  "keywords": [
+    "Fourier analysis",
+    "trace formula",
+    "interval arithmetic",
+    "Lean 4",
+    "proof reuse",
+    "analytic number theory"
+  ]
+}

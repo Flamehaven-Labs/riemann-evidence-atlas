@@ -1,5 +1,9 @@
 # Changelog
 
+## After v0.5.0
+
+- Add [companion note 1.0](docs/mathematical-notes/cutoff-paths/proof-guide.md) with the moving-exponent proof, interactive schedules and a guide to the five Lean declarations. Link the new software DOI.
+
 ## [v0.5.0](docs/RELEASE_V0.5.0.md) — 2026-12-14
 
 - Separate the literal fixed trace from the compressed trace. Add exact odd-dilation arithmetic and two interval replays.

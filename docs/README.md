@@ -1,5 +1,9 @@
 # Atlas documentation index
 
+[Archived software v0.5.0](https://doi.org/10.5281/zenodo.25177238) · [Companion note 1.0](mathematical-notes/cutoff-paths/proof-guide.md)
+
+The post-release note proves a uniform profile estimate and shows why the limit fails to be uniform near equal growth. It uses the archived inputs and ships separately from the software ZIP. The weighted trace limit remains open.
+
 [v0.5.0](RELEASE_V0.5.0.md) covers the fixed comparison. Sharper bounds on the remaining global modes are needed. Keep the compressed trace separate.
 
 Start with the [roadmap checklist](ROADMAP.md#next-research-question). It owns

@@ -1,5 +1,9 @@
 # Riemann Evidence Atlas v0.5.0
 
+[Archived software v0.5.0](https://doi.org/10.5281/zenodo.25177238) · [Companion note 1.0](mathematical-notes/cutoff-paths/proof-guide.md)
+
+The post-release note proves a uniform profile estimate and shows why the limit fails to be uniform near equal growth. It uses the archived inputs and ships separately from the software ZIP. The weighted trace limit remains open.
+
 Can a positive Fourier contribution settle the sign of a trace difference?
 At fixed cutoffs, the two trial directions from a conjugate zero pair give
 [1.896243, 2.943187] for modes ±9. They reduce the width for this pair

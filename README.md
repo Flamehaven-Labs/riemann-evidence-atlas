@@ -7,7 +7,7 @@
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Software v0.4.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24997196.svg)](https://doi.org/10.5281/zenodo.24997196)
+[![Software v0.5.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177238.svg)](https://doi.org/10.5281/zenodo.25177238)
 
 **After a proof passes Lean, what can the next researcher do with it?**
 
@@ -19,7 +19,9 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 
 **[v0.5.0 · Fixed cutoffs](docs/RELEASE_V0.5.0.md)** — Can one pair of Fourier modes determine the trace difference? The contribution from modes ±9 lies in [1.896243, 2.943187]. The remaining bounds still allow either sign for the full difference. [Derivation](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) · [Certificate](docs/masullo/s-local-spectral-trial.json)
 
-**Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
+**[When does a cutoff limit cease to be uniform?](docs/mathematical-notes/cutoff-paths/note.pdf)** Every fixed exponent above one gives zero. Let the exponent approach one as the cutoffs grow and the limit can exceed seven. [Download the offline explorer, PDF and Lean source](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/download/v0.5.0/cutoff-paths-v1.0.zip) · [Read the proof term](docs/mathematical-notes/cutoff-paths/proof-guide.md)
+
+**Version DOIs** · Software v0.5.0 [10.5281/zenodo.25177238](https://doi.org/10.5281/zenodo.25177238) · Previous software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
 
 [Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
 
