@@ -13,3 +13,4 @@
 /tools/s_local_low_galerkin.py -text whitespace=-blank-at-eof
 /tools/s_local_low_nested.py -text whitespace=-blank-at-eof
 /tools/s_local_projection_upper.py -text whitespace=-blank-at-eof
+/docs/mathematical-notes/cutoff-paths/index.html -text whitespace=-blank-at-eof

@@ -7,7 +7,7 @@
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Software v0.4.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24997196.svg)](https://doi.org/10.5281/zenodo.24997196)
+[![Software v0.5.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177575.svg)](https://doi.org/10.5281/zenodo.25177575)
 
 **After a proof passes Lean, what can the next researcher do with it?**
 
@@ -19,7 +19,7 @@ Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean
 
 **[v0.5.0 · Fixed cutoffs](docs/RELEASE_V0.5.0.md)** — Can one pair of Fourier modes determine the trace difference? The contribution from modes ±9 lies in [1.896243, 2.943187]. The remaining bounds still allow either sign for the full difference. [Derivation](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) · [Certificate](docs/masullo/s-local-spectral-trial.json)
 
-**Version DOIs** · Software v0.4.1 [10.5281/zenodo.24997196](https://doi.org/10.5281/zenodo.24997196) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
+**Version DOIs** · Software v0.5.0 [10.5281/zenodo.25177575](https://doi.org/10.5281/zenodo.25177575) · [All software versions](https://doi.org/10.5281/zenodo.24997195) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
 
 [Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
 
@@ -36,6 +36,18 @@ Transfer to the weighted quotient trace remains open.
 ![The quadratic limit is exactly zero. The balanced limit is certified in the refined interval 7.877108 to 7.942102. The original enclosure was 2.68 to 13.14.](docs/papers/figures/cutoff-limits-certified.png)
 
 If your argument relies on a joint limit, the example gives you a concrete test. Identify the cutoff schedule your proof actually uses and ask whether its error bound is uniform in the ratio of the cutoffs. Paper 01 shows where the two schedules separate and how to certify that separation. [Paper 01 on Zenodo](https://zenodo.org/records/24997096) · [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Refined certificate](docs/masullo/s-local-equal-ratio-refined-enclosure.json)
+
+### Follow one term into Lean
+
+**[When does a cutoff limit cease to be uniform?](https://doi.org/10.5281/zenodo.25203585)** · Mathematical Note v1.0 · [Read the PDF](docs/mathematical-notes/cutoff-paths/cutoff-uniformity.pdf) · **[Download Cutoff Lab](https://zenodo.org/records/25203585/files/cutoff-lab.html?download=1)**
+
+Open the downloaded HTML in a browser. The experiments, PDF and Python notebook work offline.
+
+What changes in the proof when the cutoff ratio grows without bound? Select **−d(1/R)** in [Cutoff Lab](docs/mathematical-notes/cutoff-paths/README.md) and switch between the two limits. The highlighted step changes from continuity at a positive point to a one-sided limit at zero. Both arguments fit on one screen.
+
+[![The selected reciprocal term uses continuity at 1/q on Lean line 48. The last line subtracts the result.](docs/mathematical-notes/cutoff-paths/images/lean.png)](docs/mathematical-notes/cutoff-paths/README.md)
+
+[Offline reader and experiments](docs/mathematical-notes/cutoff-paths/README.md) · [Compare the two Lean proofs](tests/lean/E2ASLocalCutoffSchedule.lean#L38-L65)
 
 ## When a Lean theorem becomes a dependency
 
@@ -62,7 +74,7 @@ uv run --no-project --python 3.14 --with python-flint==0.9.0 python tools/s_loca
 git diff --no-index -- docs/masullo/s-local-equal-ratio-refined-enclosure.json refined-replay.json
 ~~~
 
-An empty diff means the certificate matches the release copy byte for byte. GitHub Actions reproduced both the 598-kernel refinement and the original 306-kernel calculation. The guide pins the inputs for each run. [Reproduction guide](docs/papers/s-local-cutoffs/README.md) · [Software on Zenodo](https://zenodo.org/records/24997196) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
+An empty diff means the certificate matches the release copy byte for byte. GitHub Actions reproduced both the 598-kernel refinement and the original 306-kernel calculation. The guide pins the inputs for each run. [Reproduction guide](docs/papers/s-local-cutoffs/README.md) · [Software v0.4.1 on Zenodo](https://zenodo.org/records/24997196) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
 
 **v0.4.0 research checkpoint.** For the fixed real-place Step III model,
 Atlas establishes an exact support criterion for the projected space and

@@ -1,5 +1,7 @@
 # Riemann Evidence Atlas v0.5.0
 
+[Archived software](https://doi.org/10.5281/zenodo.25177575) · [All software versions](https://doi.org/10.5281/zenodo.24997195) · [Separate interactive note](https://doi.org/10.5281/zenodo.25203585)
+
 Can a positive Fourier contribution settle the sign of a trace difference?
 At fixed cutoffs, the two trial directions from a conjugate zero pair give
 [1.896243, 2.943187] for modes ±9. They reduce the width for this pair

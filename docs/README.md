@@ -15,6 +15,7 @@ the preceding research checkpoint and execution records.
 
 | Topic | Source of record |
 | --- | --- |
+| Cutoff Lab | [Interactive reader and illustrated walkthrough](mathematical-notes/cutoff-paths/README.md) · [Lean hypotheses and proofs](../tests/lean/E2ASLocalCutoffSchedule.lean#L38-L65) |
 | Step III geometric trace | [Fixed-cutoff comparison](masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md), [weighted quotient construction](masullo/S_LOCAL_WEIGHTED_QUOTIENT.md), and [negative results](masullo/NEGATIVE_RESULT_REGISTER.md) |
 | Signed Euler limit | [Reflected branch certificates](masullo/S_LOCAL_REFLECTED_BRANCH.md), [projected numerator reduction](masullo/S_LOCAL_SPECTRAL_REMAINDER.md), and [leftmost singularity analysis](masullo/S_LOCAL_LEFTMOST_SINGULARITY.md) |
 | Rational exterior zeros | [Conditional replay and compact proof source](masullo/RH_PROOF_COMPOSITION_REPLAY.md) and [archived execution evidence](evidence/rational-exterior/) |
