@@ -84,7 +84,13 @@ def archive(tag):
 
     source = API + "/deposit/depositions/" + str(int(latest["id"]))
     existing = write(source, method="GET")
-    if existing["links"].get("latest_draft") or not existing["submitted"]:
+    pending = existing["links"].get("latest_draft")
+    if pending and pending != source:
+        if not re.fullmatch(re.escape(API) + r"/deposit/depositions/[0-9]+", pending):
+            raise ValueError("Unexpected draft URL")
+        info = write(pending, method="GET")
+        print("Deposit status", info["id"], info["submitted"], info["state"], info.get("conceptrecid"), info["metadata"].get("version"), len(info["files"]))
+    if (pending and pending != source) or not existing["submitted"]:
         raise ValueError("Inspect existing draft. No changes made.")
     draft = write(source + "/actions/newversion")["links"]["latest_draft"]
     if not re.fullmatch(re.escape(API) + r"/deposit/depositions/[0-9]+", draft) or draft == source:
