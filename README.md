@@ -13,7 +13,7 @@
 
 In one unfolded Fourier integral, the answer depends on how fast two cutoffs grow relative to each other. Explore the paths, follow the argument into Lean, or check the numerical certificate yourself. Flamehaven Lab publishes the assumptions and open questions alongside the results.
 
-**[Run Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html)** · **[Download Atlas from Zenodo](https://doi.org/10.5281/zenodo.24997195)** · [Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [v0.5.1](docs/RELEASE_V0.5.1.md)
+**[Run Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html)** · **[Download Atlas from Zenodo](https://doi.org/10.5281/zenodo.24997195)** · [Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [v0.5.1](docs/RELEASE_V0.5.1.md) · [Cite v0.5.1](https://doi.org/10.5281/zenodo.25222850)
 
 [![Atlas — compare two cutoff paths from the same starting point](docs/atlas-site.png)](https://flamehaven-labs.github.io/riemann-evidence-atlas/)
 

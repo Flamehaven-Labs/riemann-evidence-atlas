@@ -4,6 +4,10 @@ Explore [two cutoff paths](https://flamehaven-labs.github.io/riemann-evidence-at
 
 The [paper index](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/tree/v0.5.1/docs/papers) connects all three publications. The mathematical results, paper versions and v0.5.0 evidence pins are unchanged.
 
+**Cite this release** · [10.5281/zenodo.25222850](https://doi.org/10.5281/zenodo.25222850) · [Download the software ZIP](https://zenodo.org/records/25222850/files/riemann-evidence-atlas-v0.5.1.zip?download=1)
+
+Archive SHA-256 · `9df5d9a7e1fe7710a077a6de5888d64f70bc8a77b92fc64d42ef9e66113be304`
+
 [Software archive, all versions](https://doi.org/10.5281/zenodo.24997195) · [Fixed-cutoff baseline v0.5.0](https://doi.org/10.5281/zenodo.25177575)
 
 ## Archiving a software update
