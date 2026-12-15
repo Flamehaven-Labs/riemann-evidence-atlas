@@ -73,7 +73,9 @@ def archive(tag):
     if os.getenv("PUBLISH") != "true":
         print("Preflight only")
         return
-    token = os.getenv("ZENODO_TOKEN")
+    token = os.getenv("ZENODO_TOKEN", "").strip()
+    if token and (not token.isascii() or not token.isprintable() or " " in token):
+        raise ValueError("Invalid credential format. Check for embedded whitespace.")
     if not token or os.getenv("GITHUB_REF") not in ("refs/heads/main", "refs/tags/" + tag):
         raise ValueError("Publication requires a Zenodo environment credential and approved ref")
 
