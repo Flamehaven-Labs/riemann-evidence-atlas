@@ -1,5 +1,7 @@
 # Atlas documentation index
 
+[v0.5.1](RELEASE_V0.5.1.md) · [Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [Paper sources](papers/README.md)
+
 [v0.5.0](RELEASE_V0.5.0.md) covers the fixed comparison. Sharper bounds on the remaining global modes are needed. Keep the compressed trace separate.
 
 Start with the [roadmap checklist](ROADMAP.md#next-research-question). It owns

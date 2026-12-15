@@ -1,0 +1,23 @@
+name: Archive Atlas software
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zenodo-atlas-24997195
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref_type == 'tag' && github.repository == 'Flamehaven-Labs/riemann-evidence-atlas'
+    runs-on: ubuntu-latest
+    environment: zenodo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 docs/mathematical-notes/cutoff-paths/check_records.py
+      - run: python3 tools/archive_atlas.py "$GITHUB_REF_NAME"
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}

@@ -7,7 +7,11 @@
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Pinned Lean 4.33.1](https://img.shields.io/badge/Lean-4.33.1-536AC3)](lean-toolchain)
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Software v0.5.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177575.svg)](https://doi.org/10.5281/zenodo.25177575)
+[![Software DOI, all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.24997195.svg)](https://doi.org/10.5281/zenodo.24997195)
+
+**[Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [Run Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html) · [Papers 01–03](docs/papers/README.md) · [v0.5.1](docs/RELEASE_V0.5.1.md)**
+
+[![Atlas — compare two cutoff paths from the same starting point](docs/atlas-site.png)](https://flamehaven-labs.github.io/riemann-evidence-atlas/)
 
 **After a proof passes Lean, what can the next researcher do with it?**
 

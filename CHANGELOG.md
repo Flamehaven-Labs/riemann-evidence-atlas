@@ -1,6 +1,8 @@
 # Changelog
 
-## Documentation — 2026-12-15
+## v0.5.1 — 2026-12-15
+
+- Connect the [research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) to the repository. Index all three papers and include the deposited verification package for Paper 03.
 
 - Link [Atlas v0.5.0](https://doi.org/10.5281/zenodo.25177575) and the separate [Mathematical Note v1.0](https://doi.org/10.5281/zenodo.25203585). Add the PDF, offline reader and illustrated walkthrough to the repository. The tagged software archive is unchanged.
 

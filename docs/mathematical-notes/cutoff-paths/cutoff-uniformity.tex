@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor}
+\usepackage[a4paper,hmargin=21mm,top=19mm,bottom=19mm]{geometry}
+
+\definecolor{ink}{HTML}{162E41}
+\definecolor{sea}{HTML}{006B5C}
+\definecolor{rust}{HTML}{A4411C}
+\definecolor{mist}{HTML}{EAF4F0}
+\definecolor{slate}{HTML}{455F6D}
+\usepackage[colorlinks,urlcolor=sea,pdftitle={When does a cutoff limit cease to be uniform?},pdfauthor={Yun Kwansub},pdfsubject={Analysis of an unfolded Fourier model. Version 1.0.}]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\topline}[2]{\noindent{\sffamily\small\color{sea}\bfseries FLAMEHAVEN LAB\quad / \quad MATHEMATICAL NOTES\hfill #1 \enspace #2}\par\vspace{1pt}\hrule\medskip}
+\newcommand{\sectiongap}{\par\vspace{24pt}}
+\newcommand{\head}[1]{\par\medskip{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\labelp}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\band}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\source}[2]{\vfill\hrule\smallskip{\small\color{slate}#1\par}\smallskip{\sffamily\footnotesize\color{rust}\bfseries MATHEMATICAL NOTE \enspace / \enspace v1.0 / 14 DEC 2026\hfill\color{slate}YUN KWANSUB\qquad #2 / 5}\par}
+\newcommand{\paper}{\href{https://doi.org/10.5281/zenodo.24997096}{Cutoff Dependence in an Unfolded $S$-Local Trace Model}}
+\newcommand{\repo}{https://github.com/Flamehaven-Labs/riemann-evidence-atlas/blob/v0.5.0/}
+\begin{document}\color{ink}
+% CSS reference scale at 96 dpi. 15 pt is approximately 20 px.
+\setlength{\abovedisplayskip}{14pt}\setlength{\belowdisplayskip}{14pt}
+\setlength{\abovedisplayshortskip}{13pt}\setlength{\belowdisplayshortskip}{14pt}
+\topline{01}{THE RATIO}
+\begingroup
+\setlength{\parskip}{0pt}
+\vspace{11pt}
+{\fontsize{25}{29}\selectfont\bfseries\raggedright When does a cutoff limit\\ cease to be uniform?\par}
+\vspace{14pt}
+{\sffamily\textbf{Yun Kwansub}\enspace{\color{slate}/\enspace Flamehaven Lab}\hfill
+{\small\color{slate}Analysis and verified computation}\par}
+\vspace{18pt}
+{\sffamily\small\bfseries\color{sea}ABSTRACT\par}
+\vspace{5pt}
+In an unfolded Fourier model with cutoffs $L^p$ and $L$, the limit is zero for every fixed $p>1$.
+Yet choosing $p=1+(\log L)^{-2}$ gives a limit greater than seven.
+We use the logarithm of the cutoff ratio to characterize uniform convergence.\par
+\endgroup
+
+\sectiongap
+\head{From two cutoffs to one profile}
+Let $d:(0,\infty)\to\mathbb R$ be continuous. For some $K,M\ge0$ and $C\in\mathbb R$, assume
+$|d(x)|\le K\sqrt x$ and $|d(x)-C|\le M/x$ for all $x>0$.
+
+For $a,b\ge1$ set $P=ab$, $R=a/b$. Upper cutoffs contribute $d$ of their product (page 4).
+Inclusion--exclusion for $(1/a,a]$ and $(1/b,b]$ uses $ab,a/b,b/a,1/(ab)$, giving
+\[
+ Q(a,b)=d(P)-d(R)-d(1/R)+d(1/P).
+\]
+Set $F(c)=C-d(e^c)-d(e^{-c})$. This continuous even function satisfies
+$|F(c)|\le B(|c|)$ with $B(t)=Me^{-t}+Ke^{-t/2}$ for $t\ge0$, by bounding
+$C-d(e^{|c|})$ and $d(e^{-|c|})$ separately.
+\band{\labelp{Exact identity}For $L>1$, $p>0$ and $s=\log L$,
+\[
+ Q(L^p,L)=F((p-1)s)-F((p+1)s).
+\]
+Expanding cancels the constants. The second term is bounded by $B(s)$ for every $p>0$.}
+
+\par\vspace{17pt}
+\head{How far must the exponent stay from one?}
+\labelp{Theorem}For $L>1$ and $b_L\ge0$, set $S(t)=\sup_{c\ge t}|F(c)|$. Then
+\[
+ \left|\sup_{p\ge1+b_L}|Q(L^p,L)|-S(b_L\log L)\right|
+ \le \frac{M}{L^2}+\frac K L .
+\]
+\labelp{Proof}Since $(p+1)s\ge2s$, the reverse triangle inequality bounds the difference of
+magnitudes by $B(2s)$. Take suprema as $(p-1)s$ covers $[b_Ls,\infty)$. \hfill$\square$
+
+The supremum tends to zero for $b_L=\delta>0$ fixed and to $S(t)$ for $b_L=t/\log L$, $t\ge0$ fixed.
+Continuity allows a strict lower endpoint in both cases.
+
+\labelp{Criterion}If $F(0)\ne0$ and $\varnothing\ne J\subset(1,\infty)$, convergence to zero on $J$
+is uniform exactly when $\inf J>1$. The fixed gap suffices. For $\inf J=1$, continuity gives
+$\sup_{p\in J}|Q(L^p,L)|\ge |Q(L,L)|\to|F(0)|>0$.
+\source{[1] \href{https://doi.org/10.5281/zenodo.24997096}{Cutoff Dependence}, eq.~(1) and Prop.~1. Pages 1--2 use sharp cutoffs. References on page 5.}{1}
+\newpage
+\topline{02}{THE MOVING EXPONENT}
+\head{The critical scale is $1/\log L$}
+Fix $c\in\mathbb R$. Take $p=1+c/s$ with $s=\log L$ large enough that $p>0$.
+Then $L^p=e^c L$ and the cutoff ratio stays fixed. Page 1 gives
+\[
+ Q(e^c L,L)=F(c)-F(2s+c)\ \longrightarrow\ F(c).
+\]
+For $c>0$ the exponent stays above one. The formula locates the transition
+without assuming that every $F(c)$ is nonzero.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(403,126)
+\small\sffamily
+\color{slate}
+\put(20,120){\makebox(0,0)[l]{$c=\log R$}}
+\put(322,8){\makebox(0,0)[l]{$s=\log L$}}
+\put(12,15){\makebox(0,0)[r]{0}}\put(20,15){\color{ink!20}\line(1,0){280}}
+\put(12,38){\makebox(0,0)[r]{0.5}}\put(20,38){\color{ink!20}\line(1,0){280}}
+\put(12,61){\makebox(0,0)[r]{1}}\put(20,61){\color{ink!20}\line(1,0){280}}
+\put(12,84){\makebox(0,0)[r]{1.5}}\put(20,84){\color{ink!20}\line(1,0){280}}
+\put(12,107){\makebox(0,0)[r]{2}}\put(20,107){\color{ink!20}\line(1,0){280}}
+\put(20,4){\makebox(0,0){1}}
+\put(60,4){\makebox(0,0){2}}
+\put(100,4){\makebox(0,0){3}}
+\put(140,4){\makebox(0,0){4}}
+\put(180,4){\makebox(0,0){5}}
+\put(220,4){\makebox(0,0){6}}
+\put(260,4){\makebox(0,0){7}}
+\put(300,4){\makebox(0,0){8}}
+\linethickness{1.4pt}
+\color{sea}\qbezier(20,26.5)(160,66.75)(300,107)
+\put(309,107){\makebox(0,0)[l]{$p=5/4$}}
+\color{rust}
+\put(309,19){\makebox(0,0)[l]{$p=1+s^{-2}$}}
+\qbezier(20.00,61.00)(23.00,57.79)(26.00,55.00)
+\qbezier(28.00,53.33)(31.00,51.08)(34.00,49.07)
+\qbezier(36.00,47.86)(39.00,46.19)(42.00,44.68)
+\qbezier(44.00,43.75)(47.00,42.46)(50.00,41.29)
+\qbezier(52.00,40.56)(55.00,39.53)(58.00,38.59)
+\qbezier(60.00,38.00)(63.00,37.17)(66.00,36.40)
+\qbezier(68.00,35.91)(71.00,35.22)(74.00,34.57)
+\qbezier(76.00,34.17)(79.00,33.59)(82.00,33.04)
+\qbezier(84.00,32.69)(87.00,32.20)(90.00,31.73)
+\qbezier(92.00,31.43)(95.00,31.00)(98.00,30.59)
+\qbezier(100.00,30.33)(103.00,29.96)(106.00,29.60)
+\qbezier(108.00,29.38)(111.00,29.05)(114.00,28.73)
+\qbezier(116.00,28.53)(119.00,28.24)(122.00,27.96)
+\qbezier(124.00,27.78)(127.00,27.52)(130.00,27.27)
+\qbezier(132.00,27.11)(135.00,26.87)(138.00,26.65)
+\qbezier(140.00,26.50)(143.00,26.29)(146.00,26.08)
+\qbezier(148.00,25.95)(151.00,25.76)(154.00,25.57)
+\qbezier(156.00,25.45)(159.00,25.28)(162.00,25.11)
+\qbezier(164.00,25.00)(167.00,24.84)(170.00,24.68)
+\qbezier(172.00,24.58)(175.00,24.44)(178.00,24.29)
+\qbezier(180.00,24.20)(183.00,24.06)(186.00,23.93)
+\qbezier(188.00,23.85)(191.00,23.72)(194.00,23.60)
+\qbezier(196.00,23.52)(199.00,23.40)(202.00,23.29)
+\qbezier(204.00,23.21)(207.00,23.11)(210.00,23.00)
+\qbezier(212.00,22.93)(215.00,22.83)(218.00,22.73)
+\qbezier(220.00,22.67)(223.00,22.57)(226.00,22.48)
+\qbezier(228.00,22.42)(231.00,22.33)(234.00,22.24)
+\qbezier(236.00,22.19)(239.00,22.10)(242.00,22.02)
+\qbezier(244.00,21.97)(247.00,21.89)(250.00,21.81)
+\qbezier(252.00,21.76)(255.00,21.69)(258.00,21.62)
+\qbezier(260.00,21.57)(263.00,21.50)(266.00,21.43)
+\qbezier(268.00,21.39)(271.00,21.32)(274.00,21.26)
+\qbezier(276.00,21.22)(279.00,21.15)(282.00,21.09)
+\qbezier(284.00,21.05)(287.00,20.99)(290.00,20.94)
+\qbezier(292.00,20.90)(295.00,20.84)(298.00,20.79)
+\color{slate}\multiput(20,38)(5,0){57}{\circle*{1.7}}
+\put(309,40){\makebox(0,0)[l]{$p=1+1/(2s)$}}
+\color{ink}\put(60,38){\circle*{5}}
+\linethickness{.5pt}\qbezier(60,42)(60,60)(60,80)
+\put(60,92){\makebox(0,0)[l]{Same ratio at $s=2$}}
+\end{picture}
+\end{center}
+{\small\color{slate}\textbf{Figure 1.} Log ratios $s/4$ (solid), $1/2$ (dotted) and $1/s$ (dashed). The paths meet at $(L^p,L)=(e^{5/2},e^2)$. On the dotted path $Q\to F(1/2)$. The vertical axis shows $\log R$.}
+
+\sectiongap
+\head{One interval decides the question}
+For the real and dyadic places in [1] take $k=h''-h/4$. Write $\sigma(u)=e^{-1/u}$ for $u>0$ and zero otherwise. The bump is
+\[
+ h(t)=\tau\bigl(2-32(t-\log 2)^2\bigr),\qquad
+ \tau(v)=\frac{\sigma(v)}{\sigma(v)+\sigma(1-v)} .
+\]
+The analytic constant is $C=-\log 2/(4\sqrt2)$. The 598-kernel computation gives
+\[
+ -4.032317\le d(1)\le-3.999820,\qquad
+ \boldsymbol{7.877108<F(0)=C-2d(1)<7.942102}.
+\]
+The second interval uses unrounded bounds at 106 bits (page 4). On the solid
+path $s/4\to\infty$, so $Q\to0$. On the dashed path $1/s\to0$, so $Q\to F(0)$
+by continuity. Since $1+s^{-2}$ eventually lies in every $(1,1+\delta)$ with
+$\delta>0$, convergence to zero fails to be uniform there.
+
+\band{\labelp{A necessary correction}Suppose a real quantity $H$ tends to the same finite value $h_*$ along the solid and dashed paths. The two limits of $H-Q$ are $h_*$ and $h_*-F(0)$. Their maximum absolute value is at least $F(0)/2>3.938554$ by the triangle inequality. The factor $1/2$ is sharp for unrestricted $H$ by taking $H\equiv F(0)/2$.}
+
+What could supply such a correction? Page 3 isolates a projection term for smooth masks at fixed cutoffs. Identifying it with either limiting correction remains open.
+\source{[1] Theorem 2 and section 4. \href{\repo tools/s_local_equal_ratio.py\#L54-L61}{Outward rounding} \quad / \quad \href{\repo docs/masullo/s-local-equal-ratio-refined-enclosure.json}{Interval certificate} \quad / \quad \href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L38-L76}{Lean limit lemmas}. Lean takes the endpoint limits as inputs. See page 5 for replay records.}{2}
+\newpage
+\topline{03}{THE TRACE COMPARISON}
+
+\setlength{\parskip}{4pt}
+\head{How much can an unknown projection change?}
+On a complex Hilbert space let $T$ be trace class with $\Tr T=0$, $G,P$ orthogonal projections
+and $K_q$ bounded. Set $Q_0=I-G$ and $D_R=\Tr(TG)-\Tr(TK_qR)$ for $R=I,P$. Then
+\[
+ D_I=-\Tr(TQ_0)-\Tr(TK_q),\qquad D_P-D_I=\Tr(TK_q(I-P)).
+\]
+Even commuting factors can change the trace. Take $G=I$, $T=\mathrm{diag}(1,-1)$,
+$K_q=\mathrm{diag}(1,0)$ and $P=\mathrm{diag}(0,1)$. Then $D_I=-1$ and $D_P=0$.
+
+\sectiongap
+\head{A computable interval from known directions}
+Let $A=\sum_{j=1}^r x_jy_j^*$, $y^*v=\langle y,v\rangle$ linear in $v$. For an orthogonal projection $E\le Q_0$ set
+$U=I-E$. Then $B=Q_0-E$ is an orthogonal projection with $BU=UB=B$.
+\band{\labelp{Centered bound}Put $m=\Re\Tr(AE)+\tfrac12\Re\Tr(AU)$. Then
+\[
+ \left|\Re\Tr(AQ_0)-m\right|
+ \le \frac12\sum_{j=1}^r\|Ux_j\|\,\|Uy_j\|.
+\]}
+\labelp{Proof}The self-adjoint $2B-U$ squares to $U$, so its norm is at most one.
+Twice the centered difference is $\Re\sum_j\langle Uy_j,(2B-U)Ux_j\rangle$.
+Apply Cauchy--Schwarz termwise. \hfill$\square$
+
+\sectiongap
+\head{What the fixed computation resolves}
+In $L^2(\mathbb R,W(x)\,dx)$, $W(x)=e^{|x|/4}(1+x^2)$, the level-four kernel of $T$ [2] is
+$m_c(e^x)k(x-y)$ against $dy$ (page 4). Its nuclear expansion gives $\Tr T=0$ by $k(0)=0$.
+The test, closed theta span $\mathrm{ran}\,G$ and real even gate $K_q$ respect conjugation, so $D_I$ is real.
+
+At the nontrivial Riemann zeta zero $\tfrac12+i\gamma$ with $\gamma\approx14.134725$, Mellin annihilation [2]
+puts $\cos(\gamma x)/W(x)$ and $\sin(\gamma x)/W(x)$ in $\mathrm{ran}\,Q_0$. For the period-four pair $A$ at
+modes $\pm9$, set $c_9=a+ib$, $r(\theta)=(\cos\theta,\sin\theta)$ and $(\theta,\phi)=\tfrac{9\pi}2(x,y)$.
+\[
+ 2\Re(c_9\,e^{i(\theta-\phi)})=2r(\theta)
+ \begin{pmatrix} a & b \\ -b & a\end{pmatrix}r(\phi)^{\mathsf T}.
+\]
+At $a=0,b=1$, the phase pairs $(\pi/2,0)$ and $(0,\pi/2)$ give $-2$ and $+2$.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Quantity} & \textbf{No directions} & \textbf{Both directions}\\\midrule
+$\Re\Tr(AQ_0)$ & $[-0.516978,3.061002]$ & $[1.896243,2.943187]$\\
+$D_I$ & $[-7680.826646,7668.883026]$ & $[-7680.708830,7666.469805]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Widths fall by \textbf{70.74\%} for the pair and \textbf{0.0165\%} for $D_I$. Centering $Q_0$ at $I/2$
+gives $\Re\Tr(T-A)/2=-\Re\Tr(A)/2$ for the other modes. Page 4 tracks the sign.
+\source{[2] \href{\repo docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md\#a-spectral-trial-at-the-ninth-harmonic}{Riemann Evidence Atlas v0.5.0, fixed-cutoff derivation}. \href{\repo tools/s_local_spectral_trial.py\#L107-L134}{Centered calculation} \quad / \quad \href{\repo docs/masullo/s-local-spectral-trial.json}{Saved intervals}. Divide the integer endpoints of \texttt{centered\_row} and \texttt{direct} by $10^6$.}{3}
+\newpage
+\topline{A}{FOURIER MODEL AND EVIDENCE}
+\setlength{\parskip}{5pt}
+\head{Which integral enters the theorem?}
+For the unfolding [1, 3] use $k$ from page 2. Define $f(x)=(1+x)^{-1/2}k(-\log(1+x))$ for
+$x>-1$ and zero elsewhere. With Lebesgue measure and $\log^+ u=\max(0,\log u)$ set
+\[
+ g(s)=\int_{\mathbb R} f(x)e^{2\pi isx}\,dx,\qquad
+ I_a(r)=\int_{\mathbb R}g(s)e^{2\pi ias}\log^+(r/|s|)\,ds .
+\]
+Give $\mathbb Z_2$ additive mass one and use a character of conductor $\mathbb Z_2$. Put $B_j(a)=2^j\mathbf{1}_{\{|a|_2\le2^{-j}\}}$,
+$w_j(a)=B_j(a)-B_{j-1}(a)$ and $a_\xi=1-\xi^{-1}$. For $A>0$ the two-place integral minus the real integral is [1, \S2]
+\[
+ d(A)=\frac12\sum_{\xi\in\{\pm 2^n:n\in\mathbb Z\}}
+ \sum_{j\le1}w_j(a_\xi) I_{a_\xi}(A2^{-j})-I_0(A)-I_2(A).
+\]
+Sum the shells first. Proposition 1 of [1] supplies both bounds and continuity.
+Extending $\log A-j\log2-\log|s|$ beyond $|s|<A2^{-j}$ costs $O_f(A^{-1})$ in total.
+The $j$-independent terms cancel the real integrals since $B_1(a_\xi)/2$ selects $\xi=\pm1$.
+
+By support only $\xi=2$ survives Fourier inversion. Since $B_j(1/2)=2^j$ for $j\le-1$ and zero
+otherwise, $C=-(\log2/2)f(-1/2)\sum_{j\le1}j w_j(1/2)=-\log2/(4\sqrt2)$, using $\sum_{j\le1}j w_j(1/2)=-1$.
+
+\sectiongap
+\head{How the interval was obtained}
+Set $J_b(r)=I_{1-b}(r)$. Summation by parts in the shell index gives [1, \S4]
+\begin{align*}
+ d(1)={}&\sum_{b=\pm1}[J_b(1/2)-J_b(1)]\\
+ &+\frac12\sum_{n\in\mathbb Z}\sum_{\sigma=\pm1}
+ \sum_{j\ge\max(0,n)}2^{-j}
+ [J_{\sigma2^{-n}}(2^j)-J_{\sigma2^{-n}}(2^{j-1})].
+\end{align*}
+By [1, \S4], $J_b(r)=\int k(t)e^{-t/2}K_r(e^{-t}-b)\,dt$ with
+$K_r(y)=\operatorname{Si}(2\pi r y)/(\pi y)$ for $y\ne0$ and $K_r(0)=2r$. Since $|K_r|\le 2r$, $|k|\le41000$ and
+$t>0$ on the support, the integrand at $r=2^j$ is bounded by $82000\cdot2^j$.
+
+For $n\ge-12$, $j<14$, Arb [4] encloses six $t$-intervals per kernel at 106 bits. The 598 weights satisfy $\sum|c_{b,j}|2^j=327/2$. Before rounding $C-2d(1)$, add to the radius for $d(1)$
+the series bound $54271/4194304$ and endpoint bound $82000(8\cdot2^{-36}+2^{-96})(327/2)<0.001561$.
+
+\sectiongap
+\head{Why refining one pair alone cannot fix the sign}
+Set $X=[-\log4,\log4]$ and $Y=\{x-t:x\in X,\ |t-\log2|\le1/4\}$.
+For $r>0$ put $q(r)=\tau(4(4-r))$ and $m_c(r)=q(r)q(1/r)$. On $X\times Y$ the pair kernel is
+$2m_c(e^x)\Re(c_9e^{9\pi i(x-y)/2})$, with $c_9=\frac14\int k(t)e^{-9\pi it/2}\,dt$.
+Since $0<a<0.556$ [2], $0\le m_c\le1$ and $|X\cap Y|\le|X|=\log16$, its diagonal gives
+$0\le h_A=\Tr(A)/2=a\int_{X\cap Y}m_c(e^x)\,dx<2$.
+
+Write $z=\Re\Tr(AQ_0)$ and $R_*=\tfrac12\Re\Tr((T-A)(2Q_0-I))$.
+Then $D_I=h_A-z-\Tr(TK_q)-R_*$. Since $|h_A-z|<3$ for every $z$ in the two-direction interval,
+subtracting $[-244.488285,256.431905]$ for $\Tr(TK_q)$ spans zero even before adding $-R_*$.
+\source{[1] \href{\repo docs/papers/s-local-cutoffs/s-local-cutoffs.tex}{Full estimates and normalization} \quad / \quad
+\href{\repo tools/s_local_equal_ratio.py}{Balanced calculation} \quad / \quad
+\href{\repo tools/s_local_spectral_trial.py\#L215-L217}{Fourier sign check}. }{4}
+\newpage
+\topline{B}{VERIFICATION AND REFERENCES}
+\head{What did Lean check?}
+The module \href{\repo tests/lean/E2ASLocalCutoffSchedule.lean}{\texttt{E2ASLocalCutoffSchedule.lean}} [2] works in a normed additive
+commutative group. Here $d$ is real-valued. The endpoint limits below are
+$d(0^+)=0$ and $d(+\infty)=C$. Each name links to the corresponding proof.
+
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.39\linewidth}p{.58\linewidth}@{}}
+\toprule
+\textbf{Lean declaration} & \textbf{Hypotheses and conclusion}\\\midrule
+\href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L20-L28}{\texttt{small\_limit\_of\_sqrt\_bound}} &
+The square-root bound on $x>0$ gives $d(0^+)=0$.\\
+\href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L38-L50}{\texttt{band\_limit\_finite\_ratio}} &
+Given both endpoint limits, $P\to\infty$, $R\to q>0$ and continuity at $q,1/q$, the limit is $C-d(q)-d(1/q)$.\\
+\href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L54-L65}{\texttt{band\_limit\_diverging\_ratio}} &
+Given both endpoint limits and $P,R\to\infty$, the two large terms cancel and the difference tends to zero.\\
+\href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L67-L70}{\texttt{band\_difference\_inv\_ratio}} &
+Replacing $R$ by $1/R$ leaves the four-term sum unchanged.\\
+\href{\repo tests/lean/E2ASLocalCutoffSchedule.lean\#L72-L76}{\texttt{quadratic\_cutoff\_limit}} &
+The endpoint limits give zero for $P=L^3$, $R=L$.\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\band{\labelp{Scope}The Fourier estimates come from [1]. The uniform bound on page 1 and
+the projection arguments on pages 3--4 are analytic proofs. The interval calculations
+use Arb [4]. These steps lie outside the five Lean declarations.}
+
+\sectiongap
+\head{Where the checks ran}
+On 26 November 2026, \href{\repo docs/masullo/s-local-cutoff-schedule-windows-replay.json}{Windows} and \href{\repo docs/masullo/s-local-cutoff-schedule-colab-replay.json}{Colab Linux} recorded five matching axiom reports
+under Lean 4.33.1 and \href{\repo formal/landau/lake-manifest.json}{Mathlib \texttt{0df444a360ea}}. Each \texttt{\#print axioms} lists only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} [5]. The \href{\repo docs/masullo/S_LOCAL_BAND_LIMITS.md\#lean-replay}{\texttt{S\_LOCAL\_BAND\_LIMITS.md}} note records the import correction and retry.
+
+On 14 December 2026, \href{https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/49217694096/job/151411859311}{GitHub Actions run 49217694096} matched all five declarations
+at commit \texttt{4484a47fc985}. The \href{\repo tools/verify_model_proofs.py\#L56-L112}{replay driver} compiles with warnings treated as
+errors and compares source, dependency lock and axiom output against both records.
+Commands appear in \texttt{proof-guide.md}.
+
+\labelp{Relation to earlier work}We reuse the model, endpoint estimates and balanced certificate
+from [1]. Its finite-ratio limit gives the critical scaling. This note quantifies uniformity
+over sets of exponents and examines the later spectral calculation in [2].
+
+\sectiongap
+\head{References}
+\begingroup\small
+\setlength{\parskip}{6pt}
+\noindent[1] Yun Kwansub. \emph{Cutoff Dependence in an Unfolded $S$-Local Trace Model}.
+Preprint, v1.2.1 (2026), \S\S1--4. \href{https://doi.org/10.5281/zenodo.24997096}{doi:10.5281/zenodo.24997096}.\par
+[2] Flamehaven Lab. \href{https://github.com/Flamehaven-Labs/riemann-evidence-atlas/releases/tag/v0.5.0}{\emph{Riemann Evidence Atlas}, v0.5.0} (2026).
+Fixed-cutoff comparison, Lean module, replay scripts and interval certificates.\par
+[3] A. M. Masullo. \href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf}{\emph{The Music of the Primes}}. Manuscript, 20 November 2026,
+\S12.4, equations (12.4.1.16)--(12.4.1.24). Source of the unfolding studied in [1].\par
+[4] F. Johansson. \emph{Numerical integration in arbitrary-precision ball arithmetic}.
+ICMS (2018). \href{https://arxiv.org/abs/1802.07942}{arXiv:1802.07942}.\par
+[5] Lean project. \href{https://lean-lang.org/doc/reference/latest/Axioms/}{\emph{The Lean Language Reference}, Axioms.} Background on axiom
+dependencies. The archived receipts identify the compiler used here.\par
+\endgroup
+\source{The comparison with the weighted quotient trace remains open.}{5}
+\end{document}

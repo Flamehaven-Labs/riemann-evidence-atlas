@@ -1,0 +1,1 @@
+Lean 4.33.1 and pinned Mathlib	Replay additional Lean models against Windows and Colab records	2026-12-14T05:14:36.3671682Z s-local-cutoff-schedule: 5 declarations matched

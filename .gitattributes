@@ -14,3 +14,8 @@
 /tools/s_local_low_nested.py -text whitespace=-blank-at-eof
 /tools/s_local_projection_upper.py -text whitespace=-blank-at-eof
 /docs/mathematical-notes/cutoff-paths/index.html -text whitespace=-blank-at-eof
+/docs/mathematical-notes/cutoff-paths/evidence/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+/docs/mathematical-notes/cutoff-paths/*.py -text whitespace=cr-at-eol
+/docs/mathematical-notes/cutoff-paths/*.tex -text whitespace=cr-at-eol
+/docs/mathematical-notes/cutoff-paths/proof-guide.md -text whitespace=cr-at-eol
+/docs/mathematical-notes/cutoff-paths/REVIEW.md -text whitespace=cr-at-eol

@@ -39,3 +39,16 @@ Rotate both vectors by 30°. Their phase difference stays fixed. Exchange the an
 The [306-kernel certificate](../../masullo/s-local-equal-ratio-enclosure.json) omits the number of quadrature calls. The [original loop](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/blob/v0.4.0/tools/s_local_equal_ratio.py#L70-L119) gives 306 × 6 = 1,836. The [598-kernel certificate](../../masullo/s-local-equal-ratio-refined-enclosure.json) records 3,588 calls. Both use 106-bit working precision.
 
 The notebook checks identities and saved arithmetic. For a fresh interval calculation, follow the [Paper 01 replay guide](../../papers/s-local-cutoffs/README.md). The certified limits concern the unfolded Fourier integral. Their transfer to the weighted quotient trace remains open.
+
+## Check the deposited source
+
+[TeX](cutoff-uniformity.tex) · [Proof guide](proof-guide.md) · [Manifest](SHA256SUMS)
+
+From the repository root with tag v0.5.0 available, run
+
+```sh
+python docs/mathematical-notes/cutoff-paths/check_records.py
+uv run --no-project --with pymupdf python docs/mathematical-notes/cutoff-paths/check_draft.py .
+```
+
+The second command passes the repository root explicitly to the archived checker. Both checks inspect saved evidence. They do not rerun Lean or interval quadrature.

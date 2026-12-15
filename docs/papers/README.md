@@ -35,6 +35,17 @@ hypothesis matching and actual compiler acceptance.
 [Checked adapter](../evidence/AtlasRealProjectedKernel.lean) ·
 [Open composition](../masullo/RH_PROOF_COMPOSITION_REPLAY.md)
 
+## Paper 03 — Mathematical Note 01
+
+**When does a cutoff limit cease to be uniform?** · Kwansub Yun · v1.0 · 14 December 2026.
+The note bounds the worst error over moving exponent sets and shows why refining a single Fourier pair cannot settle the sign with the remaining intervals.
+
+[PDF](../mathematical-notes/cutoff-paths/cutoff-uniformity.pdf) ·
+[TeX](../mathematical-notes/cutoff-paths/cutoff-uniformity.tex) ·
+[Proof guide](../mathematical-notes/cutoff-paths/proof-guide.md) ·
+[Checksums](../mathematical-notes/cutoff-paths/SHA256SUMS) ·
+[Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html) · [Zenodo](https://doi.org/10.5281/zenodo.25203585)
+
 ## Choose a route
 
 | Task | Start here |
