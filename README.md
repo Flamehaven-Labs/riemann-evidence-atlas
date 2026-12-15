@@ -9,23 +9,25 @@
 [![MIT license](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![Software DOI, all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.24997195.svg)](https://doi.org/10.5281/zenodo.24997195)
 
-**[Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [Run Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html) · [Papers 01–03](docs/papers/README.md) · [v0.5.1](docs/RELEASE_V0.5.1.md)**
+**How can every fixed exponent above one give a limit of zero, yet a moving exponent give a limit above seven?**
+
+In one unfolded Fourier integral, the answer depends on how fast two cutoffs grow relative to each other. Explore the paths, follow the argument into Lean, or check the numerical certificate yourself. Flamehaven Lab publishes the assumptions and open questions alongside the results.
+
+**[Run Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html)** · **[Download Atlas from Zenodo](https://doi.org/10.5281/zenodo.24997195)** · [Research site](https://flamehaven-labs.github.io/riemann-evidence-atlas/) · [v0.5.1](docs/RELEASE_V0.5.1.md)
 
 [![Atlas — compare two cutoff paths from the same starting point](docs/atlas-site.png)](https://flamehaven-labs.github.io/riemann-evidence-atlas/)
 
-**After a proof passes Lean, what can the next researcher do with it?**
+## Choose a starting point
 
-Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean FRO and the Mathlib Initiative checked that the formal theorem stated the intended result and that independent checkers accepted the proof. A reader now faces a different question. Which idea does the work, which hypothesis makes it work, and can that step help with another problem? The size of a formal development can make those questions hard to answer even when the proof is available to check. [Alpöge’s account](https://alpo.ge/remark.pdf) · [Joint verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+| Question | Publication | Try it |
+| --- | --- | --- |
+| Can two cutoff schedules give different limits? | [01 · Cutoff dependence](https://doi.org/10.5281/zenodo.24997096) | [Replay the certificate](#reproduce-the-cutoff-result) |
+| Which assumptions travel with a Lean theorem? | [02 · Proof reuse](https://doi.org/10.5281/zenodo.25015261) | [Inspect the adapter](docs/evidence/AtlasRealProjectedKernel.lean) |
+| When does a single threshold work for every exponent? | [03 · Uniformity](https://doi.org/10.5281/zenodo.25203585) | [Change the exponent range](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html#uniform) |
 
-**Riemann Evidence Atlas** is an independent research project from **Flamehaven Lab**. We read selected steps in Alpöge’s formal proof alongside Masullo’s separate trace-formula approach to Hecke GRH. The comparison gives us places to ask testable questions about hypotheses, cutoffs and proof reuse. We publish the exact statements, source revisions, commands and outcomes so you can examine a step or try it on a problem of your own. [Research principles](docs/RESEARCH_PRINCIPLES.md) · [After the Proof](docs/writing/after-the-proof/README.md)
+**Working offline?** [Download the standalone reader](https://zenodo.org/records/25203585/files/cutoff-lab.html?download=1) and open it in a browser. It includes the five-page note and a Python notebook. For the source code and verification scripts, download the software ZIP under Files on [Zenodo](https://doi.org/10.5281/zenodo.24997195).
 
-**Start with a question** · [Does changing the cutoff change the limit?](#one-integral-two-cutoff-limits) · [Can I reuse a Lean theorem from another project?](#when-a-lean-theorem-becomes-a-dependency) · [Where can I contribute?](#work-with-us)
-
-**[v0.5.0 · Fixed cutoffs](docs/RELEASE_V0.5.0.md)** — Can one pair of Fourier modes determine the trace difference? The contribution from modes ±9 lies in [1.896243, 2.943187]. The remaining bounds still allow either sign for the full difference. [Derivation](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) · [Certificate](docs/masullo/s-local-spectral-trial.json)
-
-**Version DOIs** · Software v0.5.0 [10.5281/zenodo.25177575](https://doi.org/10.5281/zenodo.25177575) · [All software versions](https://doi.org/10.5281/zenodo.24997195) · Paper 01 v1.2.1 [10.5281/zenodo.24997096](https://doi.org/10.5281/zenodo.24997096) · Paper 02 v1.0.1 [10.5281/zenodo.25015261](https://doi.org/10.5281/zenodo.25015261)
-
-[Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md)
+[Quick start](#quick-start) · [Paper sources](docs/papers/README.md) · [Software changelog](CHANGELOG.md) · [Paper changelog](docs/papers/CHANGELOG.md) · [Open questions](#work-with-us)
 
 ## One integral, two cutoff limits
 
@@ -41,23 +43,44 @@ Transfer to the weighted quotient trace remains open.
 
 If your argument relies on a joint limit, the example gives you a concrete test. Identify the cutoff schedule your proof actually uses and ask whether its error bound is uniform in the ratio of the cutoffs. Paper 01 shows where the two schedules separate and how to certify that separation. [Paper 01 on Zenodo](https://zenodo.org/records/24997096) · [PDF](docs/papers/s-local-cutoffs/s-local-cutoffs.pdf) · [Refined certificate](docs/masullo/s-local-equal-ratio-refined-enclosure.json)
 
+### Try a moving exponent
+
+Set the gap δ to 0.12 and the clock *s* = log *L* to 4. The moving exponent *p* = 1 + 1/*s*² is now 1.0625. It lies inside the interval (1, 1.12). Advance the clock. The exponent stays inside, but the log ratio (*p* − 1)*s* tends to zero. The limit along this path exceeds 7.877108.
+
+[![Cutoff Lab at s = 4. Switch ranges to exclude the moving exponent.](docs/mathematical-notes/cutoff-paths/images/uniformity.png)](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html#uniform)
+
+Switch to *p* ≥ 1 + δ. A single threshold now works for every exponent in that range. The panel checks membership in the range. It does not compute the integral at finite *L*. [Read the uniform bound on page 1](docs/mathematical-notes/cutoff-paths/cutoff-uniformity.pdf#page=1).
+
 ### Follow one term into Lean
 
-**[When does a cutoff limit cease to be uniform?](https://doi.org/10.5281/zenodo.25203585)** · Mathematical Note v1.0 · [Read the PDF](docs/mathematical-notes/cutoff-paths/cutoff-uniformity.pdf) · **[Download Cutoff Lab](https://zenodo.org/records/25203585/files/cutoff-lab.html?download=1)**
+What changes in the proof when the cutoff ratio grows without bound? Select **−d(1/R)** in [Cutoff Lab](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html#lean) and switch between the two limits. The highlighted step changes from continuity at a positive point to a one-sided limit at zero. Both arguments fit on one screen.
 
-Open the downloaded HTML in a browser. The experiments, PDF and Python notebook work offline.
-
-What changes in the proof when the cutoff ratio grows without bound? Select **−d(1/R)** in [Cutoff Lab](docs/mathematical-notes/cutoff-paths/README.md) and switch between the two limits. The highlighted step changes from continuity at a positive point to a one-sided limit at zero. Both arguments fit on one screen.
-
-[![The selected reciprocal term uses continuity at 1/q on Lean line 48. The last line subtracts the result.](docs/mathematical-notes/cutoff-paths/images/lean.png)](docs/mathematical-notes/cutoff-paths/README.md)
+[![The selected reciprocal term uses continuity at 1/q on Lean line 48. The last line subtracts the result.](docs/mathematical-notes/cutoff-paths/images/lean.png)](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html#lean)
 
 [Offline reader and experiments](docs/mathematical-notes/cutoff-paths/README.md) · [Compare the two Lean proofs](tests/lean/E2ASLocalCutoffSchedule.lean#L38-L65)
+
+Lean combines the assumed endpoint estimates. The analytic estimates and Arb interval calculations have separate evidence. [Inspect the proof guide](docs/mathematical-notes/cutoff-paths/proof-guide.md).
+
+### Can one Fourier pair settle the sign?
+
+In a separate fixed-cutoff trace comparison, two trial directions reduced the interval width for modes ±9 by **70.74%**. The full interval narrowed by **0.0165%**. Even an exact value for that pair within its enclosure would leave both signs possible with the current independent bounds.
+
+[Explore the projection](https://flamehaven-labs.github.io/riemann-evidence-atlas/lab.html#trace) · [Derivation](docs/masullo/S_LOCAL_STEP_III_FIXED_CUTOFF.md#a-spectral-trial-at-the-ninth-harmonic) · [Certificate](docs/masullo/s-local-spectral-trial.json) · [Software v0.5.0](https://doi.org/10.5281/zenodo.25177575)
 
 ## When a Lean theorem becomes a dependency
 
 We needed a trace formula for a weighted compression at a fixed cutoff. An upstream Lean theorem supplied it under explicit analytic assumptions. The proof still had to identify two representations of the operator and transport the trace across that equality. The paper shows the adapter and the Colab receipt. A second application compiled with Dirichlet nonvanishing supplied as a hypothesis. Feeding the actual compact Alpöge proof into that application remains open. [Paper 02 on Zenodo](https://zenodo.org/records/25015261) · [Checked adapter](docs/evidence/AtlasRealProjectedKernel.lean) · [Conditional composition](docs/masullo/RH_PROOF_COMPOSITION_REPLAY.md)
 
 For mathematicians using Lean, this is a worked example of comparing assumptions, proving the type correspondence and preserving the application. For AI researchers, the two cases give a small evaluation task with observable outcomes. Can a system find a suitable theorem, identify an unmet premise or an unavailable import, and produce an application that Lean accepts? The paper proposes controls. It reports the two proof applications and their execution records. [Paper 02 on Zenodo](https://zenodo.org/records/25015261)
+
+<details>
+<summary>How the Riemann hypothesis and trace formulas enter this project</summary>
+
+Levent Alpöge developed a proof of the Riemann hypothesis with Claude. The Lean FRO and the Mathlib Initiative checked that the formal theorem stated the intended result and that independent checkers accepted the proof. A reader now faces a different question. Which idea does the work, which hypothesis makes it work, and can that step help with another problem? The size of a formal development can make those questions hard to answer even when the proof is available to check. [Alpöge’s account](https://alpo.ge/remark.pdf) · [Joint verification statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+**Riemann Evidence Atlas** is an independent research project from **Flamehaven Lab**. We read selected steps in Alpöge’s formal proof alongside Masullo’s separate trace-formula approach to Hecke GRH. The comparison gives us places to ask testable questions about hypotheses, cutoffs and proof reuse. We publish the exact statements, source revisions, commands and outcomes so you can examine a step or try it on a problem of your own. [Research principles](docs/RESEARCH_PRINCIPLES.md) · [After the Proof](docs/writing/after-the-proof/README.md)
+
+</details>
 
 ## Work with us
 
@@ -79,20 +102,6 @@ git diff --no-index -- docs/masullo/s-local-equal-ratio-refined-enclosure.json r
 ~~~
 
 An empty diff means the certificate matches the release copy byte for byte. GitHub Actions reproduced both the 598-kernel refinement and the original 306-kernel calculation. The guide pins the inputs for each run. [Reproduction guide](docs/papers/s-local-cutoffs/README.md) · [Software v0.4.1 on Zenodo](https://zenodo.org/records/24997196) · [CI evidence](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/actions/runs/48129169285)
-
-**v0.4.0 research checkpoint.** For the fixed real-place Step III model,
-Atlas establishes an exact support criterion for the projected space and
-certifies two reflected logarithmic branches of its Mellin numerator.
-The signed Euler limit and the two trace identifications remain open.
-[Release notes](docs/RELEASE_V0.4.0.md) · [Current proof obligations](docs/ROADMAP.md#next-research-question)
-
-## MICA and research maintenance
-
-**Atlas MICA package v1.0.0** uses contract `mica_spec 0.2.9`. The manifest
-selects the archive and playbook for each session. The maintenance guide
-defines the standing audit, the next proof obligations, and the evidence
-required to update their status. [Manifest](mica.yaml) ·
-[Maintenance guide](docs/MAINTENANCE.md)
 
 ## Quick start
 
@@ -176,11 +185,30 @@ the reduced projected-kernel import. [CI workflow](.github/workflows/checks.yml)
 [Exterior-zero replay](docs/evidence/rational-exterior/) ·
 [Projected-kernel receipt](docs/evidence/projected-kernel-colab-fixed.json)
 
+<details>
+<summary>Earlier results, research connections and maintenance</summary>
+
+**v0.4.0 research checkpoint.** For the fixed real-place Step III model,
+Atlas establishes an exact support criterion for the projected space and
+certifies two reflected logarithmic branches of its Mellin numerator.
+The signed Euler limit and the two trace identifications remain open.
+[Release notes](docs/RELEASE_V0.4.0.md) · [Current proof obligations](docs/ROADMAP.md#next-research-question)
+
+## MICA and research maintenance
+
+**Atlas MICA package v1.0.0** uses contract `mica_spec 0.2.9`. The manifest
+selects the archive and playbook for each session. The maintenance guide
+defines the standing audit, the next proof obligations, and the evidence
+required to update their status. [Manifest](mica.yaml) ·
+[Maintenance guide](docs/MAINTENANCE.md)
+
 ## Connection to Navier–Stokes research
 
 Atlas already uses NSRW’s exact rational arithmetic and verification methods. The shared mathematical question is how to preserve domain, normalization, and limit assumptions when moving from a source expression to a certified bound. The Landau work connects a tail enclosure to an exact real integral. [Existing code and MB-06 evidence](docs/evidence/nsrw/README.md)
 
 After the fixed-cutoff checkpoint, the first candidate for transfer is to connect the saved MB-06 enclosure to an inequality for NSRW’s real-valued Lean definition. The existing shifted-interval case supplies a negative control for the numeric check. [Proposed NSRW comparison](docs/ROADMAP.md#longer-term-connections)
+
+</details>
 
 ## Repository guide
 
