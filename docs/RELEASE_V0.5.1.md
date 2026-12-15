@@ -10,6 +10,8 @@ The [paper index](https://github.com/Flamehaven-Labs/riemann-evidence-atlas/tree
 
 The [series DOI](https://doi.org/10.5281/zenodo.24997195) follows the latest published software. Cite the version DOI for exact reproduction.
 
-Before enabling publication, turn off the separate native Zenodo release integration for this repository to prevent a duplicate series. Restrict the GitHub environment named `zenodo` to trusted release tags and store a Zenodo token with deposit write and publish scopes as its `ZENODO_TOKEN` secret. Never commit the token.
+The native Zenodo release webhook is disabled. Keep it off to avoid parallel deposits. Store a token with deposit:write and deposit:actions as ZENODO_TOKEN in the zenodo environment. Limit that environment to main and trusted version tags.
 
-After CI passes, push a version tag matching pyproject.toml and docs/RELEASE_Vx.y.z.md. Archive Atlas software runs on tags only. Without the secret it checks the public series and creates a local archive without depositing it. To retry after setup, run that workflow on the same tag. Inspect any outstanding draft first. The workflow stops on a wrong series, existing version, unexpected files or checksum mismatch. Confirm the issued DOI in the log and on Zenodo. The publication step has not yet been tested against a live deposit.
+After CI passes on main, push a fresh vMAJOR.MINOR.PATCH tag matching pyproject.toml and docs/RELEASE_Vx.y.z.md. The first heading after the dash and the first paragraph supply the new history entry. The workflow preserves the latest published title and description. It archives the tagged commit and publishes a new version in series 24997195. Ordinary commits and paper releases do not trigger it.
+
+For v0.5.1 or a retry, select Archive Atlas software, Run workflow, **main**, then enter the tag. Leave publish off for a dry run. Never rerun the original v0.5.1 tag workflow, which predates the metadata fix. Inspect any outstanding draft before retrying. Check the resulting DOI and archive checksum against the run log.

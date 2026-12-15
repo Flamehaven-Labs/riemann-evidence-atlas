@@ -19,7 +19,7 @@ SERIES = "24997195"
 def request(url, method="GET", data=None, token=None):
     if not url.startswith(API + "/"):
         raise ValueError("Unexpected API host")
-    headers = {}
+    headers = {"User-Agent": "RiemannEvidenceAtlas/1.0 (https://github.com/Flamehaven-Labs/riemann-evidence-atlas)"}
     if token:
         headers["Authorization"] = "Bearer " + token
     if isinstance(data, dict):
@@ -36,9 +36,16 @@ def archive(tag):
     if not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", tag):
         raise ValueError("Expected vMAJOR.MINOR.PATCH")
     version = tag[1:]
-    if tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"] != version:
+    commit = subprocess.check_output(["git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}"], text=True).strip()
+    subprocess.run(["git", "merge-base", "--is-ancestor", commit, "origin/main"], check=True)
+
+    def read(path):
+        return subprocess.check_output(["git", "show", f"{commit}:{path}"]).decode("utf8")
+
+    print("Archiving", tag, commit)
+    if tomllib.loads(read("pyproject.toml"))["project"]["version"] != version:
         raise ValueError("Version mismatch")
-    notes = Path(f"docs/RELEASE_V{version}.md").read_text(encoding="utf8")
+    notes = read(f"docs/RELEASE_V{version}.md")
     latest = request(API + "/records/25177575/versions/latest")
     if str(latest["conceptrecid"]) != SERIES:
         raise ValueError("Wrong software series")
@@ -52,45 +59,69 @@ def archive(tag):
     name = f"riemann-evidence-atlas-{tag}"
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / (name + ".zip")
-        subprocess.run(["git", "archive", "--prefix=" + name + "/", "-o", str(target), "HEAD"], check=True)
+        subprocess.run(["git", "archive", "--prefix=" + name + "/", "-o", str(target), commit], check=True)
         payload = target.read_bytes()
     print(target.name, hashlib.sha256(payload).hexdigest())
-    token = os.getenv("ZENODO_TOKEN")
-    if token and os.getenv("GITHUB_REF") != "refs/tags/" + tag:
-        raise ValueError("Only the matching tag workflow may publish")
-    if not token:
-        print("::warning::Preflight only. No Zenodo credential. Nothing published.")
+    heading = "<h2>Version history</h2>"
+    if old["description"].count(heading) != 1 or tag + " " in old["description"]:
+        raise ValueError("Review the version history before archiving")
+    summary = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", notes.split("\n\n")[1])
+    label = notes.splitlines()[0].split(" — ", 1)[-1]
+    entry = f"<ul><li><strong>{tag} — {html.escape(label)}</strong></li></ul><p>{html.escape(summary)}</p>"
+    description = old["description"].replace(heading, heading + "\n" + entry)
+    print(old["title"], entry)
+    if os.getenv("PUBLISH") != "true":
+        print("Preflight only")
         return
+    token = os.getenv("ZENODO_TOKEN")
+    if not token or os.getenv("GITHUB_REF") not in ("refs/heads/main", "refs/tags/" + tag):
+        raise ValueError("Publication requires a Zenodo environment credential and approved ref")
 
     def write(url, body=None, method="POST"):
         return request(url, method, body, token)
 
     source = API + "/deposit/depositions/" + str(int(latest["id"]))
+    existing = write(source, method="GET")
+    if existing["links"].get("latest_draft") or not existing["submitted"]:
+        raise ValueError("Inspect existing draft. No changes made.")
     draft = write(source + "/actions/newversion")["links"]["latest_draft"]
-    if not re.fullmatch(re.escape(API) + r"/deposit/depositions/[0-9]+", draft):
+    if not re.fullmatch(re.escape(API) + r"/deposit/depositions/[0-9]+", draft) or draft == source:
         raise ValueError("Unexpected draft link")
     record = write(draft, method="GET")
-    if str(record["conceptrecid"]) != SERIES or record["submitted"] or record["files"]:
-        raise ValueError("Inspect the draft and its files before continuing")
+    if str(record["conceptrecid"]) != SERIES or record["submitted"]:
+        raise ValueError("Inspect the draft")
+    inherited = record["files"]
+    if inherited:
+        prior = latest["files"]
+        if (len(inherited) != 1 or len(prior) != 1
+                or inherited[0]["filename"] != prior[0]["key"]
+                or inherited[0]["checksum"].removeprefix("md5:") != prior[0]["checksum"].removeprefix("md5:")):
+            raise ValueError("Unexpected draft files. Inspect manually.")
     metadata = {key: old[key] for key in ("creators", "keywords", "license", "access_right")}
     metadata["license"] = metadata["license"]["id"]
     url = "https://github.com/Flamehaven-Labs/riemann-evidence-atlas/tree/" + tag
     metadata.update(upload_type="software", version=version,
-                    title=notes.splitlines()[0].removeprefix("# "),
+                    title=old["title"],
                     publication_date=datetime.date.today().isoformat(),
-                    description=(
-                        "<p>Riemann Evidence Atlas connects mathematical arguments to Lean proofs, "
-                        "interval certificates and reproducible code. Explore how two cutoff paths "
-                        "give different limits in an unfolded Fourier model.</p>"
-                        '<p><a href="https://flamehaven-labs.github.io/riemann-evidence-atlas/">Research site and Cutoff Lab</a></p>'
-                        "<p>" + html.escape(re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", notes.split("\n\n")[1])) + "</p>"
-                        f'<p><a href="{url}">Versioned source and documentation</a></p>'),
+                    description=description,
                     related_identifiers=[dict(identifier=url, relation="isSupplementTo", scheme="url")])
     write(draft, {"metadata": metadata}, "PUT")
     uploaded = write(record["links"]["bucket"] + "/" + target.name, payload, "PUT")
     if uploaded["checksum"] != "md5:" + hashlib.md5(payload).hexdigest():
         raise ValueError("Upload checksum mismatch")
+    if inherited:
+        from uuid import UUID
+        file_id = str(UUID(inherited[0]["id"]))
+        write(draft + "/files/" + file_id, method="DELETE")
     check = write(draft, method="GET")
+    def plain(value):
+        return " ".join(html.unescape(re.sub("<[^>]+>", "", value)).split())
+
+    if (check["metadata"]["title"] != old["title"]
+            or plain(check["metadata"]["description"]) != plain(description)
+            or check["files"][0]["filename"] != target.name
+            or check["files"][0]["checksum"].removeprefix("md5:") != hashlib.md5(payload).hexdigest()):
+        raise ValueError("Draft content mismatch")
     if len(check["files"]) != 1 or check["metadata"]["version"] != version or str(check["conceptrecid"]) != SERIES:
         raise ValueError("Inspect draft")
     published = write(draft + "/actions/publish")

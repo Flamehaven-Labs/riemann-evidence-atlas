@@ -3,6 +3,15 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing software tag to archive from main
+        type: string
+        required: true
+      publish:
+        description: Publish the verified archive
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,14 +19,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive:
-    if: github.ref_type == 'tag' && github.repository == 'Flamehaven-Labs/riemann-evidence-atlas'
+    if: (github.ref_type == 'tag' && github.event_name == 'push' || github.ref == 'refs/heads/main') && github.repository == 'Flamehaven-Labs/riemann-evidence-atlas'
     runs-on: ubuntu-latest
     environment: zenodo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 docs/mathematical-notes/cutoff-paths/check_records.py
-      - run: python3 tools/archive_atlas.py "$GITHUB_REF_NAME"
+      - run: python3 tools/archive_atlas.py "$TAG"
         env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
