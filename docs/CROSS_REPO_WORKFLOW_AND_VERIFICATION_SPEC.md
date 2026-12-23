@@ -3,6 +3,7 @@
 **Document ID** FH-E2A-CROSS-REPO-RFC-2026-11-23
 **Version** 1.0 / DESIGN_AND_AUDIT_SPEC
 **As of** 2026-11-23 (Asia/Bangkok)
+**Corrected** 2026-12-23. The Eguchi–Hanson target \(-2\) was wrong; the value is \(-3\). See 7.1 and 7.2.
 **Scope** `D:\Sanctum\research-sidequests\riemann-lean-2026-11-22`, NSRW, and Flamehaven TOE
 **Source material** `docs/idea1.txt`, `docs/idea2.txt`, `docs/ENGINEERING_RESEARCH_REPORT.md`, and `docs/unit_test_receipt.json`
 **Authority** `claim_authority = NONE`. New Lean compilation, independent kernel checking, reproof of the original theorems, and physical validation of TOE are outside this design record.
@@ -45,7 +46,7 @@ The following observations were made through Flamehaven MCP on 2026-11-23.
 | NSRW `src/nsrw/m5/lean_export.py` | Type-expression indexing and a `value_expression_id` field | The documented exporter does not traverse proof values |
 | NSRW `docs/momentbound/FIXED_PROFILE_THRESHOLD_FINDING_2026-11-14.md` | Obstruction to an existing sufficient condition at the fixed tuple | The obstruction applies to that route |
 | NSRW `docs/momentbound/MB08_SOURCE_CUTOFF_BOUND_DECISION_2026-11-14.md` | Missing explicit numerical jet bound for the chosen cutoff | Existence of a finite bound is a separate question |
-| TOE `docs/PHYSICS_CONTRACTS.md` | Open gaps `C_prec` and `G3` | Dated document status |
+| TOE `docs/PHYSICS_CONTRACTS.md` | Open gaps `C_prec` and `G3` | Dated document status. `C_prec` closed 2026-12-23 as a wrong target (7.1) |
 | TOE `toe-scrutiny-suite` | Ricci tolerance of 0.5, Pontryagin rounding checks, and a Gödel discriminant threshold | HTTP regression and diagnostics |
 
 Source identifiers
@@ -238,18 +239,26 @@ An alternative is to prove the actual reset's small jets directly. Specify the a
 
 ### 7.1 C_prec: Eguchi–Hanson Pontryagin integral
 
-The documented `C_prec` gap concerns quantitative error, for example \(|I+2|<0.1\) for \(h\) near \(10^{-4}\). The HTTP flag `is_2z_integer` and rounding \(\mathrm{round}(I/2)\cdot2\) provide diagnostics.
+**Correction, 2026-12-23.** Earlier versions of this section used the target \(I=-2\) and assumed that \(I\) is even. Both were wrong. In the coordinate order \((r,\theta,\phi,\psi)\), with \(\psi\) of period \(2\pi\),
+
+\[
+\mathrm{tr}(R\wedge R)=-\frac{24a^8\sin\theta}{r^9}\,dr\,d\theta\,d\phi\,d\psi,
+\qquad
+I=\frac{1}{8\pi^2}\int_{r\ge a}\mathrm{tr}(R\wedge R)=-3.
+\]
+
+Reversing the orientation changes only the sign. The space is non-compact, so the evenness known for closed spin 4-manifolds does not apply. The `C_prec` gap, stated as \(|I+2|<0.1\), measured the distance to a wrong target. Rounding to the nearest even integer is not evidence for the value.
 
 Proposed checks
 1. Pin the metric, orientation, normalization, radial integrand, integration domain, and numerical tail and boundary conditions.
 2. Use rigorous interval quadrature and bound the truncation remainder.
 3. Record the exact interval \([L,U]\) and precision budget.
-4. If a separate theorem gives integrality in \(2\mathbb Z\) and \([L,U]\subset(-3,-1)\), isolate the value \(-2\).
-5. Report `NUMERIC_ENCLOSURE_ONLY` without an integrality theorem, and `UNRESOLVED` when domain or numerical requirements fail.
+4. Derive the target independently of the tested code, then compare it with \([L,U]\). An interval that excludes \(-3\) rejects the calculation or the derivation.
+5. Report `NUMERIC_ENCLOSURE_ONLY` without an independent derivation of the target, and `UNRESOLVED` when domain or numerical requirements fail.
 
 ### 7.2 G3 — Gödel CTC
 
-The `ctc_discriminant < 0.9` test in `toe_p3.py` is a regression heuristic. A closed timelike curve theorem requires the metric signature, \(\phi\)-periodicity, the tangent norm sign on the fixed-time curve, the coordinate domain, and global closure.
+The `ctc_discriminant < 0.9` test in `toe_p3.py` was a regression heuristic and was removed on 2026-12-23. In the standard Gödel metric, the circle with \(t\), \(r\), and \(z\) fixed is timelike exactly when \(r>\log(1+\sqrt2)\) (Hawking and Ellis, section 5.7). This covers that circle only. A closed timelike curve theorem requires the metric signature, \(\phi\)-periodicity, the tangent norm sign on the fixed-time curve, the coordinate domain, and global closure.
 
 - Extract the exact proposition and hypotheses into an independent Lean Challenge.
 - Compare `ctc_status`, `ctc_discriminant`, and `ctc_order_parameter` with the exact formal binders.
@@ -299,7 +308,7 @@ Dimensional consistency supplies a necessary check where applicable. Evaluate fo
 | NSRW | formal/p2/P2_RationalExpm1Bridge.lean | λ assumptions → exact ratio lower | clean Lean compile + #print axioms |
 | NSRW | formal/p2/P2_Challenge.lean | proof-free source statement | comparator + lock |
 | NSRW | `src/nsrw/m5/lean_value_dependencies.py` | NDJSON export to proof closure and choice sites | Deterministic output on an actual source fixture |
-| TOE | `scrutiny/rigorous_pontryagin.py` | Integrand and interval certificate to enclosure | Separate tail and integrality checks |
+| TOE | `scrutiny/rigorous_pontryagin.py` | Integrand and interval certificate to enclosure | Separate tail check and comparison with the derived value \(-3\) |
 | TOE | scrutiny/godel_scope_audit.py | code heuristic ↔ theorem binder | evidence-based gap report |
 | TOE | `scrutiny/rh1_probe.py` | Finite arithmetic test to research-only result | Keep SPAR advisory |
 
@@ -344,7 +353,7 @@ Record each check as `PASS`, `FAIL`, `HELD`, `UNRESOLVED`, `NOT_RUN`, or `UNSUPP
 - Keep both results traceable. Require a proof of equality before promoting the source claim on the basis of its companion.
 
 **M4 / TOE**
-- Obtain a rigorous interval for `C_prec` and a separate integrality theorem.
+- `C_prec` closed 2026-12-23 as a wrong target (7.1). A rigorous interval around \(-3\) remains optional.
 - G3 exact CTC scope audit.
 - RH1 research-only non-gating fixture.
 - For each experiment, record inputs, assumptions, baseline, negative results, and a reproducible end-to-end run.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Correct the [cross-repository specification](docs/CROSS_REPO_WORKFLOW_AND_VERIFICATION_SPEC.md). The Eguchi–Hanson Pontryagin integral is \(-3\), not \(-2\), and it is not required to be even.
+
 ## v0.5.1 — 2026-12-15
 
 [Zenodo software archive](https://doi.org/10.5281/zenodo.25222850) · Git commit `aa771ab`
